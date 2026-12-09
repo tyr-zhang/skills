@@ -55,7 +55,7 @@
     "size_body": 14,
     "size_caption": 11
   },
-  "layout": "LAYOUT_16x9",
+  "layout": "LAYOUT_WIDE",
   "page_size": { "width": 13.33, "height": 7.5 },
   "supported_slide_types": [
     "cover",
