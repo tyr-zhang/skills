@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "title": "腾讯集团 PPT 模板",
+    "subtitle": "PowerPoint Template",
+    "author": "Tencent Brand Design",
+    "date": "v1.0",
+    "template": "tencent",
+    "description": "本样例来自原文件《腾讯模版.pptx》：13 页结构 — 封面 / 目录 / 3 个章节 / 5 个内容型页面（版式说明 + 色彩体系 + 4 种图表样式参考）/ 结束页。配色取自原文件 image26.png 色板图。"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "腾讯集团 PPT 模板",
+      "subtitle": "PowerPoint Template · Holdings",
+      "date": "v1.0 · 2026",
+      "tagline": "采用腾讯新视觉系统配色方案"
+    },
+    {
+      "type": "agenda",
+      "title": "目录",
+      "items": [
+        { "num": "1", "name": "版式设计", "page": "P03" },
+        { "num": "2", "name": "色彩体系", "page": "P06" },
+        { "num": "3", "name": "图表系统", "page": "P08" }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "01",
+      "title": "版式设计",
+      "subtitle": "Layout Design",
+      "scheme": "blue"
+    },
+    {
+      "type": "content",
+      "title": "内容标题，建议 30 字以内",
+      "kicker": "1 版式设计",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 1.2,
+          "text": "内容区域可根据需求填入文本及表格，*图表样式参考，可根据实际需求选择样式。建议每张幻灯片核心信息控制在 80 字以内，重点信息放大，次级信息弱化。"
+        },
+        {
+          "type": "bullets",
+          "h": 2.2,
+          "items": [
+            "顶部小标签：蓝色方块数字 + 灰文字标题",
+            "大标题：22pt Bold 主蓝 #0052D9",
+            "正文区：14pt 黑色，行距 1.5，留白克制",
+            "底部分割线 + 资料来源 + 页码"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "two_column",
+      "title": "图文版式",
+      "kicker": "1 版式设计",
+      "left": {
+        "title": "图片区域",
+        "scheme": "blue",
+        "text": "使用此页请将右侧底图替换为自选图片。如遇图片变形，请点击所选图片 → 图片格式（顶部栏）→ 裁剪（右侧箭头）→ 填充 → 裁剪。"
+      },
+      "right": {
+        "title": "内容文本",
+        "scheme": "cyan",
+        "text": "内容标题，建议 30 字以内。右侧文本区域可填入说明文字、要点列表或简表。图文比例建议 4:6 或 5:5，根据内容调整。"
+      },
+      "conclusion": "图版式设计要点：图片占主导时文简，文字密集时图作辅。"
+    },
+    {
+      "type": "section",
+      "num": "02",
+      "title": "色彩体系",
+      "subtitle": "Color System",
+      "scheme": "cyan"
+    },
+    {
+      "type": "content",
+      "title": "色彩体系",
+      "kicker": "2 色彩体系",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 0.8,
+          "text": "采用腾讯新视觉系统配色方案 — 图形颜色 5 色 + 文字颜色 3 档。"
+        },
+        {
+          "type": "color_grid",
+          "h": 1.4,
+          "items": [
+            { "cmyk": "C100 M60 Y0 K0",  "rgb": "R0 G82 B217",    "hex": "#0052D9", "scheme": "blue" },
+            { "cmyk": "C62  M3  Y7 K0",  "rgb": "R102 G188 B215", "hex": "#66BCD7", "scheme": "cyan" },
+            { "cmyk": "C38  M0  Y87 K0", "rgb": "R166 G206 B88",  "hex": "#A6CE58", "scheme": "green" },
+            { "cmyk": "C0   M59 Y78 K0", "rgb": "R238 G126 B71",  "hex": "#EE7E47", "scheme": "orange" },
+            { "cmyk": "C13  M9  Y8 K0",  "rgb": "R215 G215 B214", "hex": "#D7D7D6", "scheme": "gray" }
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.5,
+          "text": "图形颜色参考：#0052D9 / #66BCD7 / #A6CE58 / #EE7E47 / #D7D7D6",
+          "scheme": "blue"
+        },
+        {
+          "type": "bullets",
+          "h": 1.5,
+          "items": [
+            "文字颜色参考：#0052D9（蓝）/ #53585F（深灰）/ #97A4AD（浅灰）",
+            "装饰补充：#FBAE40 黄色仅用于图表图例/小标签，不进主色板",
+            "图表色：单色深浅 + 3 色组合，按数据系列区分"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "03",
+      "title": "图表系统",
+      "subtitle": "Chart System",
+      "scheme": "green"
+    },
+    {
+      "type": "content",
+      "title": "折线图样式参考",
+      "kicker": "3 图表系统",
+      "blocks": [
+        {
+          "type": "color_grid",
+          "h": 1.6,
+          "items": [
+            { "rgb": "R0 G82 B217",     "hex": "#0052D9", "color": "0052D9", "bg": "DDE7F8" },
+            { "rgb": "R61 G192 B219",   "hex": "#3DC0DB", "color": "3DC0DB", "bg": "DEF1F6" },
+            { "rgb": "R155 G207 B63",   "hex": "#9BCF3F", "color": "9BCF3F", "bg": "ECF4DD" }
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.5,
+          "text": "图表色彩参考：主蓝 + 浅青 + 绿，用于时间序列、趋势对比",
+          "scheme": "blue"
+        },
+        {
+          "type": "bullets",
+          "h": 1.6,
+          "items": [
+            "主色 #0052D9：核心数据系列",
+            "辅助 #3DC0DB：对比/预测系列",
+            "强调 #9BCF3F：同比/环比系列",
+            "线宽 2pt，节点圆点 4pt"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "柱状图样式参考",
+      "kicker": "3 图表系统",
+      "blocks": [
+        {
+          "type": "color_grid",
+          "h": 1.6,
+          "items": [
+            { "rgb": "R223 G235 B251", "hex": "#DFEBFB", "color": "DFEBFB", "bg": "F4F7FD" },
+            { "rgb": "R149 G198 B60",  "hex": "#95C63C", "color": "95C63C", "bg": "ECF3DA" },
+            { "rgb": "R61 G192 B219",  "hex": "#3DC0DB", "color": "3DC0DB", "bg": "DEF1F6" },
+            { "rgb": "R0 G82 B217",    "hex": "#0052D9", "color": "0052D9", "bg": "DDE7F8" }
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.5,
+          "text": "图表色彩参考：浅蓝渐深 + 强调色，用于分类对比",
+          "scheme": "blue"
+        },
+        {
+          "type": "bullets",
+          "h": 1.6,
+          "items": [
+            "由浅至深：#DFEBFB / #95C63C / #3DC0DB / #0052D9",
+            "柱宽 0.5in，柱间间距 0.2in",
+            "主标柱填 #0052D9，次标柱填 #3DC0DB"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "饼状图样式参考",
+      "kicker": "3 图表系统",
+      "blocks": [
+        {
+          "type": "color_grid",
+          "h": 1.6,
+          "cols": 6,
+          "items": [
+            { "rgb": "R0 G82 B217",     "hex": "#0052D9", "color": "0052D9" },
+            { "rgb": "R61 G192 B219",   "hex": "#3DC0DB", "color": "3DC0DB" },
+            { "rgb": "R137 G184 B56",   "hex": "#89B838", "color": "89B838" },
+            { "rgb": "R255 G117 B53",   "hex": "#FF7535", "color": "FF7535" },
+            { "rgb": "R213 G213 B212",  "hex": "#D5D5D4", "color": "D5D5D4" },
+            { "rgb": "R0 G29 B74",      "hex": "#001D4A", "color": "001D4A" }
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.5,
+          "text": "图表色彩参考：6 色环，用于占比分布",
+          "scheme": "blue"
+        },
+        {
+          "type": "bullets",
+          "h": 1.6,
+          "items": [
+            "主扇区 #0052D9，相邻 #3DC0DB / #89B838 过渡",
+            "强调扇区 #FF7535，中性扇区 #D5D5D4",
+            "深色重音 #001D4A 标记最大占比"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "面积图样式参考",
+      "kicker": "3 图表系统",
+      "blocks": [
+        {
+          "type": "color_grid",
+          "h": 1.6,
+          "items": [
+            { "rgb": "R223 G235 B251", "hex": "#DFEBFB", "color": "DFEBFB", "bg": "F4F7FD" },
+            { "rgb": "R61 G192 B219",  "hex": "#3DC0DB", "color": "3DC0DB", "bg": "DEF1F6" },
+            { "rgb": "R0 G82 B217",    "hex": "#0052D9", "color": "0052D9", "bg": "DDE7F8" }
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.5,
+          "text": "图表色彩参考：浅蓝渐深三段，用于累计/堆叠",
+          "scheme": "blue"
+        },
+        {
+          "type": "bullets",
+          "h": 1.6,
+          "items": [
+            "三层堆叠：#DFEBFB（底层）/ #3DC0DB（中层）/ #0052D9（顶层）",
+            "透明度 60-80%，避免色块过实",
+            "建议 3-5 个数据系列，最多不超过 6 个"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "title": "结语",
+      "kicker": "结语",
+      "quote": "用统一的设计语言承载业务信息 — 让每一份腾讯集团的材料都传递一致的专业气质。",
+      "author": "Tencent Brand Design"
+    },
+    {
+      "type": "closing",
+      "tagline": "Tencent 腾讯集团",
+      "contact": "tyrzhang@tencent.com"
+    }
+  ]
+}

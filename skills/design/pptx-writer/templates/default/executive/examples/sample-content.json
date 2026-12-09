@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "title": "2026 Mid-Year Business Review",
+    "subtitle": "Steady growth · Structural optimization",
+    "author": "Strategy Department",
+    "date": "2026-09",
+    "footer": "Internal | Confidential",
+    "template": "default/executive"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "2026 Mid-Year Business Review",
+      "subtitle": "Steady growth · Structural optimization"
+    },
+    {
+      "type": "agenda",
+      "items": [
+        "Performance overview",
+        "Key business progress",
+        "Risk and compliance",
+        "H2 plan"
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Performance overview",
+      "subtitle": "All core metrics met budget targets"
+    },
+    {
+      "type": "data",
+      "title": "Key business metrics",
+      "kpis": [
+        { "label": "Operating revenue", "value": "¥12.86B", "change": "+12.4%" },
+        { "label": "Net profit", "value": "¥3.82B", "change": "+9.1%" },
+        { "label": "Customers", "value": "18.42M", "change": "+6.8%" },
+        { "label": "NPL ratio", "value": "1.21%", "change": "-0.15pp" }
+      ],
+      "chart": {
+        "type": "bar",
+        "labels": ["Q1", "Q2", "Q3", "Q4", "Q1'26", "Q2'26"],
+        "values": [52, 58, 61, 66, 63, 66]
+      }
+    },
+    {
+      "type": "two_column",
+      "title": "Revenue mix keeps improving",
+      "left": {
+        "bullets": [
+          "Net interest income share down 4.2pp; fee income contribution rising",
+          "Corporate new accounts up 23% year over year",
+          "Retail AUM passed ¥500B; private-banking client count at a record high",
+          "Digital channel transaction substitution rate at 91%"
+        ]
+      },
+      "right": {
+        "chart": {
+          "type": "doughnut",
+          "labels": ["Net interest income", "Fee-based business", "Other"],
+          "values": [58, 31, 11]
+        }
+      }
+    },
+    {
+      "type": "content",
+      "title": "Key business progress",
+      "blocks": [
+        { "header": "Corporate lending", "text": "Focused on advanced manufacturing and green credit; disbursement pace on plan and mix clearly improving" },
+        { "header": "Cross-border finance", "text": "Cross-border settlement volume up 35% year over year; 3 innovation pilots launched in the free trade zone" },
+        { "header": "Wealth management", "text": "Pension product line expanded; distribution scale moved up 2 places in industry rankings" },
+        { "header": "Risk management", "text": "Intelligent risk control platform rolled out bank-wide; approval turnaround cut 40%" }
+      ],
+      "note": "Figures are unaudited; final numbers are subject to the interim report disclosure."
+    },
+    {
+      "type": "timeline",
+      "title": "H2 key priorities",
+      "steps": [
+        { "date": "Q3", "title": "Faster corporate lending", "desc": "Complete 75% of the annual credit plan" },
+        { "date": "Q3", "title": "System upgrade", "desc": "Gradual cutover of the core system" },
+        { "date": "Q4", "title": "Product launch", "desc": "Cross-border finance 2.0 goes live" },
+        { "date": "Q4", "title": "Annual budget", "desc": "Kick off 2027 budget planning" }
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "Thank You",
+      "contact": "Strategy Department  strategy@example.com"
+    }
+  ]
+}

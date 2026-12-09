@@ -1,0 +1,44 @@
+{
+  "id": "tencent",
+  "name": "Tencent Group Brand Template",
+  "version": "1.0.0",
+  "description": "Official Tencent Group brand PPT template: deep blue full background + geometric overlay blocks + diagonal-cut accent bars. Suited for group reports, product launches, tech talks, and annual reviews.",
+  "tags": ["tencent", "tech", "corporate", "blue", "geometric", "minimal"],
+  "industry": ["internet", "technology", "platform"],
+  "mood": ["professional", "trustworthy", "innovative", "clean"],
+  "color_scheme": {
+    "primary": "0052D9",
+    "secondary": "1A1A1A",
+    "accent_cyan": "66BCD7",
+    "accent_green": "A6CE58",
+    "accent_orange": "EE7E47",
+    "accent_gray": "D7D7D6",
+    "accent_yellow_decor": "FBAE40",
+    "background_dark": "0052D9",
+    "background_light": "F5F5F5",
+    "text_primary": "1A1A1A",
+    "text_secondary": "53585F",
+    "text_tertiary": "97A4AD",
+    "text_on_dark": "FFFFFF",
+    "divider": "D7D7D6"
+  },
+  "typography": {
+    "heading": "Microsoft YaHei",
+    "body": "Microsoft YaHei",
+    "latin": "Arial",
+    "size_h1": 48,
+    "size_h2": 30,
+    "size_title": 22,
+    "size_section_num": 72,
+    "size_thanks": 88
+  },
+  "layout": "LAYOUT_WIDE",
+  "supported_slide_types": [
+    "cover", "agenda", "section", "content", "two_column", "three_column",
+    "data", "kpi", "timeline", "team", "comparison", "chart", "quote", "closing"
+  ],
+  "priority": 85,
+  "author": "Tencent Brand Design",
+  "updated": "2026-09-07",
+  "notes": "Colors taken from the official Tencent Group PPT template palette (image26.png): primary palette 5 colors #0052D9 / #66BCD7 / #A6CE58 / #EE7E47 / #D7D7D6, text colors 3 tiers #0052D9 / #53585F / #97A4AD, layout decoration supplement #FBAE40 used only for chart legends / small labels. Visual signature: deep blue full background + geometric block overlays + top-right diagonal-cut accent bar. Preferred font Microsoft YaHei."
+}

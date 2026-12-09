@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "title": "Data Report Style · Page Gallery",
+    "author": "Data Analytics Team",
+    "date": "2026-09",
+    "footer": "Report Template Gallery",
+    "template": "default/report"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Data Report Style",
+      "subtitle": "Page style samples · all layouts at a glance",
+      "footer": "Teal 0F766E · tint block backdrops · data pages are the star"
+    },
+    {
+      "type": "agenda",
+      "title": "Contents",
+      "items": [
+        { "title": "Layout overview", "desc": "Cover / contents / section / content / two-column / data / comparison / closing" },
+        { "title": "Two content-page forms", "desc": "Bullets list form and data card grid form" },
+        { "title": "Data page trio", "desc": "KPI white cards in a row + bar/line/doughnut charts" },
+        { "title": "Comparison layout", "desc": "White-card left/right comparison + tint headers" }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Page style overview",
+      "subtitle": "Teal dark cover · light tint-block section pages · white-card data pages"
+    },
+    {
+      "type": "content",
+      "title": "Content page · list form",
+      "bullets": [
+        "A single teal family around 0F766E: main teal for titles and structure, light tint E6F4F2 for block backdrops",
+        "Calibri throughout, for a crisp data-report feel",
+        "Section pages: light base + bold teal title + tint block, for a brisk rhythm",
+        "Data pages are the star of this template: KPI white cards in a row stacked above charts",
+        "This page uses the bullets list form — good for listing analysis conclusions and recommendations"
+      ],
+      "note": "Note: charts default to a table-like grid (fine gridlines) to reinforce data rigor."
+    },
+    {
+      "type": "content",
+      "title": "Content page · data card form",
+      "blocks": [
+        { "header": "Retention split is stark", "text": "D3 churn for the new feature concentrates in the onboarding flow; recommend A/B testing slimmer first-run steps" },
+        { "header": "Channel efficiency diverging", "text": "Search ad CAC is 38% below feed ads, but the volume ceiling is clear" },
+        { "header": "Strong time-of-day effect", "text": "Weekday 8-10pm contributes 46% of transactions; push windows should align" },
+        { "header": "Order values shifting up", "text": "High-ticket SKU share rose from 12% to 19%; the hero-placement strategy is working" }
+      ],
+      "note": "With blocks >= 4 the layout auto-switches to a two-column white-card grid; headers state conclusions, not topics."
+    },
+    {
+      "type": "two_column",
+      "title": "Two-column · text left, chart right",
+      "left": {
+        "bullets": [
+          "Left column analysis conclusions; right column chart evidence",
+          "The right column supports chart / kpis / bullets content",
+          "The right column here is a line chart — retention curve comparison",
+          "Report reading flow: conclusions first, evidence second"
+        ]
+      },
+      "right": {
+        "chart": {
+          "type": "line",
+          "labels": ["D1", "D3", "D7", "D14", "D30"],
+          "values": [100, 62, 45, 34, 27]
+        }
+      }
+    },
+    {
+      "type": "section",
+      "title": "Data and comparison pages",
+      "subtitle": "KPI white cards in a row · three chart types · VS comparison"
+    },
+    {
+      "type": "data",
+      "title": "Data page · KPI + bar chart",
+      "kpis": [
+        { "label": "Monthly active users", "value": "2.84M", "change": "+9.2%" },
+        { "label": "Next-month retention", "value": "47%", "change": "+3.1pp" },
+        { "label": "Avg time per user", "value": "24.6 min", "change": "+11%" },
+        { "label": "Paid conversion", "value": "4.8%", "change": "+0.6pp" }
+      ],
+      "chart": {
+        "type": "bar",
+        "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+        "values": [231, 244, 252, 263, 271, 284]
+      }
+    },
+    {
+      "type": "data",
+      "title": "Data page · KPI + doughnut chart",
+      "kpis": [
+        { "label": "New-customer share", "value": "38%", "change": "+6pp" },
+        { "label": "Repeat purchase rate", "value": "52%", "change": "+4pp" }
+      ],
+      "chart": {
+        "type": "doughnut",
+        "labels": ["New-customer first purchase", "Repeat purchase", "Win-back"],
+        "values": [38, 52, 10]
+      }
+    },
+    {
+      "type": "comparison",
+      "title": "Comparison · white cards + tint headers",
+      "left": {
+        "title": "Feed ads",
+        "items": [
+          "CAC ¥42, +9% MoM",
+          "Next-month retention 35%",
+          "High volume elasticity",
+          "Creative fatigue window shortening"
+        ]
+      },
+      "right": {
+        "title": "Search ads",
+        "items": [
+          "CAC ¥26, -7% MoM",
+          "Next-month retention 52%",
+          "Limited volume",
+          "Clear intent, high conversion"
+        ]
+      }
+    },
+    {
+      "type": "closing",
+      "title": "Let the data speak",
+      "contact": "Report Template Gallery · single teal family · rigorous data feel",
+      "footer": "All figures are sample data for demonstration"
+    }
+  ]
+}

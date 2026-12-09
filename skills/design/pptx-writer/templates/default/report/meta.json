@@ -1,0 +1,35 @@
+{
+  "id": "report",
+  "name": "Data Report",
+  "version": "1.0.0",
+  "description": "Data report / quarterly review template: light teal theme, chart-friendly, dense data cards; fits quarterly reports, annual reviews, data analysis, and ops retrospectives",
+  "tags": ["report", "quarterly", "data", "charts", "analytics", "review", "light", "retro"],
+  "industry": ["tech", "retail", "finance"],
+  "mood": ["analytical", "professional", "calm"],
+  "color_scheme": {
+    "primary": "0F766E",
+    "secondary": "14B8A6",
+    "accent": "0D9488",
+    "background_dark": "134E4A",
+    "background_light": "F8FAFC",
+    "text_primary": "1E293B",
+    "text_on_dark": "FFFFFF",
+    "text_secondary": "64748B",
+    "text_on_dark_muted": "99B8B4",
+    "surface": "FFFFFF",
+    "tint": "E6F4F2",
+    "gridline": "E2E8F0"
+  },
+  "typography": {
+    "heading": "Calibri",
+    "body": "Calibri",
+    "size_h1": 36,
+    "size_h2": 24,
+    "size_body": 13
+  },
+  "layout": "LAYOUT_16x9",
+  "supported_slide_types": ["cover", "agenda", "section", "content", "two_column", "data", "comparison", "closing"],
+  "priority": 60,
+  "author": "pptx-writer builtin",
+  "updated": "2026-09-07"
+}

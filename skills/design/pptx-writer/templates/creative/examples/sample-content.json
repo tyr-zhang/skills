@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "title": "Creative Marketing Template Spec",
+    "author": "POP! Studio"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Summer Cold-Drink Launch Campaign",
+      "subtitle": "Creative Template — Visual Spec Quick Reference",
+      "date_version": "v1.0 · 2026.09",
+      "tagline": "Four-color clash × geometric collage × large-radius cards"
+    },
+    {
+      "type": "agenda",
+      "title": "Contents",
+      "items": [
+        { "num": "01", "name": "Design Principles", "desc": "Corner collage / four-color discipline / large radii", "page": "P03-04" },
+        { "num": "02", "name": "Color System", "desc": "Four clash colors / soft cards / chart palette", "page": "P05-06" },
+        { "num": "03", "name": "Charts & Components", "desc": "Clash-color charts / circular icons / capsule steps", "page": "P07-18" }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "01",
+      "title": "Design Principles",
+      "subtitle": "Corner collage throughout · four colors clashing without chaos · soft large radii"
+    },
+    {
+      "type": "content",
+      "title": "Three Design Principles",
+      "blocks": [
+        {
+          "type": "card_grid",
+          "h": 2.1,
+          "cols": 3,
+          "cardH": 2.1,
+          "items": [
+            ["Corner collage motif", "Two-color triangles + dot cluster in every page's top-right; light decoration that never fights the content", "coral"],
+            ["Four-color discipline", "Coral / yellow / teal / purple — clash with boundaries or it turns to noise", "yellow"],
+            ["Large-radius language", "0.15 card radius + capsule conclusion bars + circular icons", "teal"]
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.58,
+          "text": "The core of the creative style is daring to use color — with discipline: beyond the four colors, only grayscale",
+          "scheme": "purple"
+        }
+      ],
+      "conclusion": "Lively but ordered: clash colors create memorability, ink black keeps the field"
+    },
+    {
+      "type": "content",
+      "title": "Color System — Four Clash Colors + Soft Backgrounds",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 0.5,
+          "text": "Four accents + ink-black anchor + three text tiers. Clash structure = 2 warm + 1 cool + 1 dark."
+        },
+        {
+          "type": "color_grid",
+          "h": 1.5,
+          "cols": 5,
+          "cardH": 1.45,
+          "items": [
+            { "label": "Coral", "rgb": "R255 G107 B107", "hex": "#FF6B6B", "color": "FF6B6B" },
+            { "label": "Yellow",   "rgb": "R255 G217 B61",  "hex": "#FFD93D", "color": "FFD93D" },
+            { "label": "Teal",   "rgb": "R78 G205 B196",  "hex": "#4ECDC4", "color": "4ECDC4" },
+            { "label": "Purple",   "rgb": "R108 G92 B231",  "hex": "#6C5CE7", "color": "6C5CE7" },
+            { "label": "Ink Black",   "rgb": "R45 G52 B54",    "hex": "#2D3436", "color": "2D3436" }
+          ]
+        },
+        {
+          "type": "color_grid",
+          "h": 1.5,
+          "cols": 4,
+          "cardH": 1.45,
+          "items": [
+            { "label": "coral soft", "rgb": "R255 G227 B227", "hex": "#FFE3E3", "color": "FFE3E3" },
+            { "label": "yellow soft", "rgb": "R255 G246 B214", "hex": "#FFF6D6", "color": "FFF6D6" },
+            { "label": "teal soft",  "rgb": "R223 G247 B245", "hex": "#DFF7F5", "color": "DFF7F5" },
+            { "label": "purple soft", "rgb": "R232 G228 B251", "hex": "#E8E4FB", "color": "E8E4FB" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Color System — Chart Palette & Ink Usage",
+      "blocks": [
+        {
+          "type": "color_grid",
+          "h": 1.5,
+          "cols": 5,
+          "cardH": 1.45,
+          "items": [
+            { "label": "Series 1", "rgb": "R255 G107 B107", "hex": "#FF6B6B", "color": "FF6B6B" },
+            { "label": "Series 2", "rgb": "R255 G217 B61",  "hex": "#FFD93D", "color": "FFD93D" },
+            { "label": "Series 3", "rgb": "R78 G205 B196",  "hex": "#4ECDC4", "color": "4ECDC4" },
+            { "label": "Series 4", "rgb": "R108 G92 B231",  "hex": "#6C5CE7", "color": "6C5CE7" },
+            { "label": "Finishing Ink", "rgb": "R45 G52 B54",  "hex": "#2D3436", "color": "2D3436" }
+          ]
+        },
+        {
+          "type": "bullets",
+          "h": 1.5,
+          "items": [
+            "Chart palette = four clash colors + F5B70A/2BB3AA dark-light variants + ink black finish — 7 series total",
+            "Three ink-black anchors: body text, table header fill, comparison-page VS badge",
+            "Soft cards (saturation <10%) carry long copy; clash colors only for titles and shapes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "02",
+      "title": "Charts & Components",
+      "subtitle": "Clash-color charts × circular icons × capsule step flow"
+    },
+    {
+      "type": "chart",
+      "title": "Multi-series bar chart: blind-test scores for three new products",
+      "chartType": "bar",
+      "labels": ["Taste", "Looks", "Recall", "Repurchase Intent"],
+      "series": [
+        { "name": "Sea Salt Sparkle", "values": [8.2, 9.1, 8.6, 7.9] },
+        { "name": "Bayberry Cold Brew", "values": [9.0, 8.4, 8.8, 8.5] },
+        { "name": "Coconut Mochi", "values": [8.7, 8.9, 7.8, 9.0] }
+      ],
+      "source": "POP! blind test n=300, 2026.08",
+      "conclusion": "Bayberry Cold Brew tops taste, Coconut Mochi leads repurchase intent — push both"
+    },
+    {
+      "type": "chart",
+      "title": "Trend line: pre-launch buzz ramp-up",
+      "chartType": "line",
+      "labels": ["D-14", "D-12", "D-10", "D-8", "D-6", "D-4", "D-2", "D-Day"],
+      "series": [
+        { "name": "Total buzz (10k)", "values": [12, 18, 26, 41, 63, 102, 168, 245] }
+      ],
+      "conclusion": "D-Day buzz at 2.45M — teaser film + KOL matrix detonate from D-4"
+    },
+    {
+      "type": "chart",
+      "title": "Pie + doughnut: budget and audience",
+      "charts": [
+        {
+          "chartType": "pie",
+          "chartTitle": "Budget Split",
+          "labels": ["KOL Placement", "Offline Pop-ups", "Material Production", "Paid Traffic"],
+          "series": [{ "name": "Share", "values": [38, 27, 20, 15] }]
+        },
+        {
+          "chartType": "doughnut",
+          "chartTitle": "Core Audience",
+          "labels": ["Gen Z", "Urban White-Collar", "Students", "Other"],
+          "series": [{ "name": "Share", "values": [48, 31, 14, 7] }]
+        }
+      ],
+      "conclusion": "Gen Z at 48% — all creative built vertical-video-first"
+    },
+    {
+      "type": "content",
+      "title": "Component Combo: Circular Icons × Capsule Step Flow",
+      "blocks": [
+        {
+          "type": "icon_grid",
+          "h": 1.95,
+          "cols": 4,
+          "cardH": 1.9,
+          "items": [
+            { "icon": "★", "label": "Hero Concept", "desc": "Summer chill + guochao packaging", "scheme": "coral" },
+            { "icon": "◆", "label": "KOL Matrix", "desc": "3 head + 30 mid + 200 nano creators", "scheme": "yellow" },
+            { "icon": "●", "label": "Offline Pop-ups", "desc": "Ice-station tour across 5 cities", "scheme": "teal" },
+            { "icon": "✚", "label": "Social Virality", "desc": "AR easter egg on cup sleeves", "scheme": "purple" }
+          ]
+        },
+        {
+          "type": "step_flow",
+          "h": 1.4,
+          "items": [
+            ["Tease", "Suspense posters + seeded topics", "coral"],
+            ["Ignite", "KOL unboxing blitz", "yellow"],
+            ["Spread", "UGC challenge", "teal"],
+            ["Convert", "Limited coupons + livestream", "purple"]
+          ]
+        }
+      ],
+      "conclusion": "Icons = geometric glyphs × circular containers; step flow = capsule cards + clash-color number dots"
+    },
+    {
+      "type": "kpi",
+      "title": "Big-Number KPIs — Clash-Color Rounded Cards",
+      "items": [
+        { "value": "2.45M", "label": "Total Buzz", "change": "143% over KPI", "scheme": "coral" },
+        { "value": "38%", "label": "Engagement Rate", "change": "3.2x industry average", "scheme": "yellow" },
+        { "value": "¥210M", "label": "Campaign Sales", "change": "ROI 1:4.7", "scheme": "teal" },
+        { "value": "120K+", "label": "UGC Remixes", "change": "AR cup-sleeve virality", "scheme": "purple" }
+      ],
+      "conclusion": "Decorative circle top-right + scheme clash-color big numbers, dark/light backgrounds rotating"
+    },
+    {
+      "type": "data",
+      "title": "Data Table — Ink Header, Bright Yellow Text",
+      "headers": ["Channel", "Impressions (10k)", "Engagement", "CPM (¥)", "Grade"],
+      "aligns": ["L", "C", "C", "C", "C"],
+      "rows": [
+        ["Short-video platforms", "8,600", "5.8%", "18", "S"],
+        ["Xiaohongshu", "3,200", "7.2%", "26", "A"],
+        ["Weibo Trending", "9,800", "2.1%", "12", "A"],
+        ["Offline pop-ups", "450", "—", "—", "S"]
+      ],
+      "conclusion": "Short-video + pop-ups both S-grade: online detonation, offline check-ins feeding online remixes"
+    },
+    {
+      "type": "two_column",
+      "title": "Two-Column Clash Cards: Teal vs Coral",
+      "left": {
+        "title": "Playbook: Standard Launch",
+        "scheme": "teal",
+        "bullets": [
+          "Single-platform push; buzz depends on paid traffic",
+          "Standardized materials, little social currency",
+          "Long conversion path: exposure → store visit"
+        ]
+      },
+      "right": {
+        "title": "Playbook: This Campaign",
+        "scheme": "coral",
+        "bullets": [
+          "Three-platform matrix + pop-up check-in loop",
+          "AR cup sleeve = a product with built-in virality",
+          "Short conversion path: see it → play it → buy it"
+        ]
+      },
+      "conclusion": "Building the share moment into the product itself is the highest-leverage move in campaign planning"
+    },
+    {
+      "type": "comparison",
+      "title": "Comparison Layout — Ink VS Badge",
+      "left": {
+        "title": "Plan A: Paid-Traffic-Led",
+        "scheme": "yellow",
+        "bullets": ["60% budget on paid traffic", "Fast to rise, fast to decay", "No lasting assets"]
+      },
+      "right": {
+        "title": "Plan B: Social-Virality-Led",
+        "scheme": "purple",
+        "bullets": ["60% budget on content + pop-ups", "45-day long tail", "UGC asset accumulation"]
+      },
+      "conclusion": "Pick B: ink circular VS badge (yellow text) aligned to the two-column gap center 6.675"
+    },
+    {
+      "type": "timeline",
+      "title": "Campaign Timeline — Three-Color Segments + Dot Nodes",
+      "items": [
+        { "time": "W1", "label": "Tease", "desc": "Suspense posters + seeded topics", "color": "FF6B6B" },
+        { "time": "W2", "label": "Ignite", "desc": "KOL unboxings + first pop-ups", "color": "FFD93D" },
+        { "time": "W3", "label": "Spread", "desc": "UGC challenge + livestream", "color": "4ECDC4" },
+        { "time": "W4", "label": "Wrap", "desc": "Results report + retro", "color": "6C5CE7" }
+      ]
+    },
+    {
+      "type": "team",
+      "title": "Project Team — Rounded Cards + Clash-Color Avatars",
+      "members": [
+        { "name": "Vivi", "role": "Creative Director", "desc": "Concept & visual lead", "scheme": "coral" },
+        { "name": "Kai", "role": "Social Ops", "desc": "KOL matrix piloting", "scheme": "yellow" },
+        { "name": "Momo", "role": "Event Execution", "desc": "5-city pop-up rollout", "scheme": "teal" },
+        { "name": "Bear", "role": "Data Analysis", "desc": "Real-time results tracking", "scheme": "purple" }
+      ]
+    },
+    {
+      "type": "quote",
+      "title": "Voice of the User",
+      "quote": "I shot three videos of that AR cup sleeve and the third one went viral — to collect all three designs I dragged two coworkers back into the queue with me.",
+      "author": "Xiaohongshu user @IcedAmericano4Life, 2026.08"
+    },
+    {
+      "type": "content",
+      "title": "Repurchase Hooks: Three Extensions",
+      "blocks": [
+        {
+          "type": "bullets",
+          "h": 1.4,
+          "items": [
+            "Cup collection: collect all three packs, swap for merch — lifts repurchase frequency",
+            "Member points: AR-interaction points flow into the membership system, building private-domain pools",
+            "Seasonal tease: autumn/winter series suspense slot pre-seeded to keep topic warmth"
+          ]
+        },
+        {
+          "type": "kpi",
+          "h": 0.65,
+          "items": [
+            ["45 Days", "UGC long-tail window", "coral"],
+            ["3.8", "Avg. store visits per person", "yellow"],
+            ["280K", "New members", "teal"]
+          ]
+        }
+      ],
+      "conclusion": "Hero moments fade, but social assets and the member pool don't"
+    },
+    {
+      "type": "closing",
+      "tagline": "Creative marketing style · all 14 layouts ready to use",
+      "contact": "POP! Studio · hello@pop.example"
+    }
+  ]
+}

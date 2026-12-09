@@ -1,0 +1,34 @@
+{
+  "id": "pitch",
+  "name": "Startup Pitch",
+  "version": "1.0.0",
+  "description": "Fundraising pitch / product-launch template: near-black high contrast + vibrant orange accents, oversized numbers, numbered-circle motif; fits pitch decks, business plans, product launches, and growth stories",
+  "tags": ["pitch", "startup", "fundraising", "product-launch", "growth", "bold", "high-contrast", "big-numbers"],
+  "industry": ["tech", "retail"],
+  "mood": ["energetic", "visionary", "modern"],
+  "color_scheme": {
+    "primary": "111827",
+    "secondary": "FF6B35",
+    "accent": "FF6B35",
+    "background_dark": "111827",
+    "background_light": "FFFFFF",
+    "text_primary": "1F2937",
+    "text_on_dark": "FFFFFF",
+    "text_secondary": "6B7280",
+    "text_on_dark_muted": "9CA3AF",
+    "surface": "FFF1EA",
+    "ghost": "F3F4F6"
+  },
+  "typography": {
+    "heading": "Arial",
+    "body": "Calibri",
+    "size_h1": 40,
+    "size_h2": 26,
+    "size_body": 14
+  },
+  "layout": "LAYOUT_16x9",
+  "supported_slide_types": ["cover", "agenda", "section", "content", "two_column", "data", "comparison", "closing"],
+  "priority": 65,
+  "author": "pptx-writer builtin",
+  "updated": "2026-09-07"
+}
