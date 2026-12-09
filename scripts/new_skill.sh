@@ -38,6 +38,7 @@ fi
 
 mkdir "$REPO_ROOT/$NAME"
 cp -R "$REPO_ROOT/templates/skill-template/." "$REPO_ROOT/$NAME/"
+mv "$REPO_ROOT/$NAME/SKILL.md.template" "$REPO_ROOT/$NAME/SKILL.md"
 
 echo "Scaffolded skill: $NAME/"
 echo
