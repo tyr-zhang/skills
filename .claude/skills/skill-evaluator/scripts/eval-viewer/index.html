@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eval Report</title>
+<style>
+body { font-family: -apple-system, sans-serif; max-width: 960px; margin: 2em auto; padding: 0 1em; color: #333; }
+h1 { border-bottom: 2px solid #666; }
+h2 { margin-top: 2em; color: #555; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+th { background: #f5f5f5; }
+.pass { color: #27ae60; font-weight: bold; }
+.fail { color: #c0392b; font-weight: bold; }
+.metric-good { color: #27ae60; }
+.metric-warn { color: #e67e22; }
+.metric-bad { color: #c0392b; }
+.prompt-cell { font-family: monospace; font-size: 0.9em; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+summary { cursor: pointer; color: #666; margin: 0.5em 0; }
+pre { background: #f8f8f8; padding: 1em; border-radius: 4px; overflow-x: auto; font-size: 0.85em; }
+</style>
+</head>
+<body>
+<h1>Eval Report</h1>
+<p>Generated at: <span id="ts"></span></p>
+
+<h2>Overall Metrics</h2>
+<table id="metrics-table">
+  <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<h2>Detailed Results</h2>
+<table id="cases-table">
+  <thead><tr><th>#</th><th>prompt</th><th>Expected Trigger</th><th>Actual Trigger</th><th>assertion</th><th>Pass</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<h2>Failure Details</h2>
+<div id="failures"></div>
+
+<script>
+// Usage: paste the contents of metrics.json and results.json into the variables below
+const METRICS = /* PASTE_METRICS_JSON_HERE */ {};
+const RESULTS = /* PASTE_RESULTS_JSON_HERE */ [];
+
+document.getElementById('ts').textContent = new Date().toISOString();
+
+// Metrics table
+const mt = document.querySelector('#metrics-table tbody');
+if (METRICS.trigger_metrics) {
+  const tm = METRICS.trigger_metrics;
+  mt.innerHTML += `<tr><td>Hit rate (recall)</td><td>${(tm.recall*100).toFixed(1)}% (${tm.correct_triggers}/${tm.total_should_trigger})</td></tr>`;
+  mt.innerHTML += `<tr><td>False positive rate (FPR)</td><td>${(tm.fpr*100).toFixed(1)}% (${tm.wrong_triggers}/${tm.total_should_not_trigger})</td></tr>`;
+}
+if (METRICS.assertion_metrics) {
+  const am = METRICS.assertion_metrics;
+  mt.innerHTML += `<tr><td>Assertion pass rate</td><td>${(am.pass_rate*100).toFixed(1)}% (${am.passed}/${am.total})</td></tr>`;
+}
+if (METRICS.efficiency) {
+  const e = METRICS.efficiency;
+  mt.innerHTML += `<tr><td>Avg tokens</td><td>${e.avg_tokens.toFixed(0)} ± ${e.std_tokens.toFixed(0)}</td></tr>`;
+  mt.innerHTML += `<tr><td>Avg turns</td><td>${e.avg_turns.toFixed(1)} ± ${e.std_turns.toFixed(1)}</td></tr>`;
+}
+
+// Cases table
+const ct = document.querySelector('#cases-table tbody');
+RESULTS.forEach((r, i) => {
+  const pass = r.assertion ? (r.assertion_pass ? '<span class="pass">✓</span>' : '<span class="fail">✗</span>') : '—';
+  ct.innerHTML += `<tr>
+    <td>${i+1}</td>
+    <td class="prompt-cell" title="${r.prompt.replace(/"/g,'&quot;')}">${r.prompt}</td>
+    <td>${r.expected_trigger ? '✓' : '✗'}</td>
+    <td>${r.actual_trigger ? '<span class="pass">✓</span>' : '<span class="fail">✗</span>'}</td>
+    <td>${r.assertion ? 'Yes' : '—'}</td>
+    <td>${pass}</td>
+  </tr>`;
+});
+
+// Failure details
+const fd = document.getElementById('failures');
+const failures = RESULTS.filter(r => r.expected_trigger !== r.actual_trigger || (r.assertion && !r.assertion_pass));
+if (failures.length === 0) {
+  fd.innerHTML = '<p class="pass">✓ No failed cases</p>';
+} else {
+  failures.forEach((r, i) => {
+    fd.innerHTML += `<details><summary>Failure ${i+1}: ${r.prompt.slice(0,60)}</summary>
+      <p><strong>Expected trigger</strong>: ${r.expected_trigger} | <strong>Actual trigger</strong>: ${r.actual_trigger}</p>
+      ${r.assertion ? `<p><strong>assertion</strong>: ${r.assertion}</p>` : ''}
+      ${r.output ? `<pre>${r.output}</pre>` : ''}
+    </details>`;
+  });
+}
+</script>
+</body>
+</html>
