@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "title": "MERIDIAN Consulting Style · Page Style Gallery",
+    "author": "Meridian Consulting Template"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "TEMPLATE GALLERY",
+      "title": "MERIDIAN Consulting Style",
+      "subtitle": "Page style gallery · all layouts quick reference",
+      "date_version": "2026.09 · v1.0",
+      "tagline": "14 page layouts + 5 square-corner panel keys + navy monochrome, one quick-reference deck"
+    },
+    {
+      "type": "agenda",
+      "title": "Contents",
+      "source": "Meridian Template Gallery",
+      "items": [
+        { "num": "01", "name": "Page Style Overview", "desc": "Two-column / three-column / table / chart / KPI / timeline / team / comparison / quote", "page": "P04-14" },
+        { "num": "02", "name": "Icons & Components", "desc": "Square-corner icons · step flow · panel swatch", "page": "P16-18" },
+        { "num": "03", "name": "Design Discipline", "desc": "Nav bar motif / Action Title / monochrome restraint", "page": "P18" }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "01",
+      "title": "Page Style Overview",
+      "subtitle": "Nine content layouts: two-column, three-column, data table, charts (bar/line/pie-doughnut), big KPI numbers, timeline, team, side-by-side comparison, quote"
+    },
+    {
+      "type": "two_column",
+      "title": "Two-Column Layout — Split Panels",
+      "kicker": "Layout quick ref · 01",
+      "source": "Meridian Template Gallery",
+      "left": {
+        "title": "Left column · navy structure",
+        "scheme": "navy",
+        "bullets": [
+          "White panel + 0.05in navy bar on the left",
+          "Titles in bold deep navy, body in secondary gray",
+          "Supports bullets / items / text forms",
+          "Defaults to navy left, blue right; scheme is customizable"
+        ]
+      },
+      "right": {
+        "title": "Right column · blue data",
+        "scheme": "blue",
+        "bullets": [
+          "Square-corner discipline: rectRadius 0, no rounding",
+          "Both columns 6.0in wide with a 0.3in gutter",
+          "A bottom conclusion bar (Takeaway) closes the argument",
+          "Fits \"current-state diagnosis vs. recommendations\" structures"
+        ]
+      },
+      "conclusion": "Takeaway: two-column is the basic unit of consulting narrative — facts on the left, actions on the right"
+    },
+    {
+      "type": "three_column",
+      "title": "Three-Column Cards — Parallel Points",
+      "kicker": "Layout quick ref · 02",
+      "source": "Meridian Template Gallery",
+      "items": [
+        ["Card 1 · navy", "White base + navy left bar 1F3864. Bold deep navy title, secondary gray description. For structural points.", "navy"],
+        ["Card 2 · blue", "White base + accent blue left bar 2E74B5. In parallel, rotate navy-blue-gray for a consistent rhythm.", "blue"],
+        ["Card 3 · gray", "White base + neutral gray left bar 6B7280. Three equal 4.07in columns, closed by a bottom Takeaway.", "gray"]
+      ],
+      "conclusion": "Three-column cards are the go-to layout for \"three pillars\" and \"three phases\" structures"
+    },
+    {
+      "type": "data",
+      "title": "Data Table Layout — Navy Header + Zebra",
+      "kicker": "Layout quick ref · 03",
+      "source": "Meridian Template Gallery",
+      "headers": ["Layout", "Best For", "Content Limit", "Panel Rotation", "Rating"],
+      "aligns": ["L", "L", "C", "C", "C"],
+      "row_h": 0.62,
+      "rows": [
+        ["Two-column two_column", "Diagnosis vs. advice / current state and plan", "2 cols", "navy + blue", { "text": "★★★★★", "options": { "color": "1F3864", "bold": true } }],
+        ["Three-column three_column", "Parallel points / three pillars", "3 cards", "navy-blue-gray rotation", { "text": "★★★★★", "options": { "color": "1F3864", "bold": true } }],
+        ["Table data", "Parameter comparison / checklists", "≤8 rows", "left bar rotation", { "text": "★★★★☆", "options": { "color": "1F3864", "bold": true } }],
+        ["KPI kpi", "Market size / financial big numbers", "≤8 cards", "5 keys available", { "text": "★★★★☆", "options": { "color": "1F3864", "bold": true } }],
+        ["Timeline timeline", "Roadmap / milestones", "≤6 nodes", "square nodes", { "text": "★★★☆☆", "options": { "color": "1F3864", "bold": true } }]
+      ],
+      "conclusion": "Navy header with white text + odd-row zebra F1F5F9 + a 0.05in bar on each row's left edge; the table is the consulting template's default weapon"
+    },
+    {
+      "type": "chart",
+      "title": "Bar Chart Layout — Multi-Series Grouped Comparison",
+      "kicker": "Layout quick ref · 04",
+      "source": "Meridian Template Gallery",
+      "chartType": "bar",
+      "chartTitle": "Go-to-market size by region (¥100M units)",
+      "labels": ["East China", "South China", "North China", "Southwest"],
+      "series": [
+        { "name": "2025 actual", "values": [86, 102, 125, 148] },
+        { "name": "2026 forecast", "values": [112, 134, 156, 172] },
+        { "name": "2027 outlook", "values": [138, 165, 188, 205] }
+      ],
+      "conclusion": "Bar chart series take the navy monochrome gradient (1F3864 → 2E74B5 → 8FA3C4); shades of one hue imply time moving forward"
+    },
+    {
+      "type": "chart",
+      "title": "Line Chart Layout — Time-Series Trends",
+      "kicker": "Layout quick ref · 05",
+      "source": "Meridian Template Gallery",
+      "chartType": "line",
+      "chartTitle": "Enterprise AI platform adoption trend (%)",
+      "labels": ["2022", "2023", "2024", "2025", "2026E"],
+      "series": [
+        { "name": "Leaders", "values": [12, 19, 31, 44, 58] },
+        { "name": "Mid-tier", "values": [5, 8, 14, 23, 34] }
+      ],
+      "conclusion": "Lines are not smoothed (lineSmooth: false) — for data rigor; gridlines are thin light gray E2E8F0"
+    },
+    {
+      "type": "chart",
+      "title": "Pie/Doughnut Layout — Share Structure",
+      "kicker": "Layout quick ref · 06",
+      "source": "Meridian Template Gallery",
+      "chartType": "doughnut",
+      "chartTitle": "Target Customer Budget Mix",
+      "labels": ["Platform procurement", "Implementation services", "Ops subscription", "Training"],
+      "series": [
+        { "name": "Share", "values": [46, 28, 17, 9] }
+      ],
+      "conclusion": "Doughnut hole 50%; the largest share block is always navy, the rest follow a blue gradient"
+    },
+    {
+      "type": "kpi",
+      "title": "Big KPI Numbers Layout — Navy Digits",
+      "kicker": "Layout quick ref · 07",
+      "source": "Meridian Template Gallery",
+      "items": [
+        { "value": "¥52.6B", "label": "2026E market size", "change": "41% CAGR over 3 years", "scheme": "navy" },
+        { "value": "62%", "label": "Top-enterprise adoption", "change": "+18pp YoY", "scheme": "blue" },
+        { "value": "8.4x", "label": "Leader ROI", "change": "vs industry average", "scheme": "green" },
+        { "value": "TOP3", "label": "Target ranking", "change": "Top tier within 3 years", "scheme": "gray" }
+      ],
+      "conclusion": "Big numbers deep navy; blue/green deltas mark positives only; the number is the page's only protagonist"
+    },
+    {
+      "type": "timeline",
+      "title": "Timeline Layout — Square-Node Roadmap",
+      "kicker": "Layout quick ref · 08",
+      "source": "Meridian Template Gallery",
+      "items": [
+        { "time": "M0-M2", "label": "Diagnose & Kickoff", "desc": "Current-state scan / executive interviews", "scheme": "navy" },
+        { "time": "M3-M6", "label": "Solution Design", "desc": "Blueprint co-creation / route review", "scheme": "blue" },
+        { "time": "M7-M12", "label": "MVP Pilot", "desc": "Prove one region / set measurement baseline", "scheme": "gray" },
+        { "time": "M13+", "label": "Scale & Rollout", "desc": "Wave-by-wave replication / organizational embedding", "scheme": "green" }
+      ]
+    },
+    {
+      "type": "team",
+      "title": "Team Layout — Avatar Cards",
+      "kicker": "Layout quick ref · 09",
+      "source": "Meridian Template Gallery",
+      "members": [
+        ["Zhou", "Engagement Partner", "15 years in digital strategy", "navy"],
+        ["Wu", "Project Manager", "Platform selection / implementation path", "blue"],
+        ["Zheng", "Data Analysis", "Market sizing / financial models", "gray"],
+        ["Wang", "Change Management", "Org design / training systems", "green"]
+      ]
+    },
+    {
+      "type": "comparison",
+      "title": "Comparison Layout — Side Cards + VS Badge",
+      "kicker": "Layout quick ref · 10",
+      "source": "Meridian Template Gallery",
+      "left": {
+        "title": "Self-Build",
+        "scheme": "gray",
+        "items": ["CAPEX ¥0.32B", "9-month delivery", "In-house capability", "Scale-out constrained by procurement"]
+      },
+      "right": {
+        "title": "Co-Build Partnership",
+        "scheme": "navy",
+        "items": ["CAPEX ¥0.11B", "6-week delivery", "Capability transfer clauses", "On-demand elastic scale-out"]
+      }
+    },
+    {
+      "type": "quote",
+      "title": "Quote Layout — Big Quotation Mark",
+      "kicker": "Layout quick ref · 11",
+      "source": "Meridian Template Gallery",
+      "quote": "A consulting template persuades through density and order, not color — one argument per page, and every argument carries evidence.",
+      "author": "Meridian Template Design Principles"
+    },
+    {
+      "type": "section",
+      "num": "02",
+      "title": "Icons & Components",
+      "subtitle": "Square-corner icon system · step flow · panel swatch · design discipline"
+    },
+    {
+      "type": "content",
+      "title": "Icon System — Square Containers + 5-Key Rotation",
+      "kicker": "Component quick ref · 01",
+      "source": "Meridian Template Gallery",
+      "blocks": [
+        { "type": "paragraph", "h": 0.5, "text": "Icon containers are square light bases + color-bar borders, using Unicode geometric characters (no emoji), with colors rotating across the 5 scheme keys." },
+        {
+          "type": "icon_grid", "h": 3.9, "cols": 4, "cardH": 1.85,
+          "items": [
+            { "icon": "◆", "label": "Market Insight", "desc": "Demand-side sizing", "scheme": "navy" },
+            { "icon": "▲", "label": "Entry Strategy", "desc": "Build, partner, or acquire", "scheme": "blue" },
+            { "icon": "■", "label": "Organizational Capability", "desc": "Talent and process inventory", "scheme": "gray" },
+            { "icon": "✚", "label": "Financial Modeling", "desc": "ROI and payback period", "scheme": "green" },
+            { "icon": "●", "label": "Risk Identification", "desc": "Compliance and concentration", "scheme": "red" },
+            { "icon": "⊙", "label": "Implementation Path", "desc": "Three-wave progression", "scheme": "navy" },
+            { "icon": "※", "label": "Change Management", "desc": "Executive alignment mechanisms", "scheme": "blue" },
+            { "icon": "§", "label": "Knowledge Transfer", "desc": "Internalized methodology", "scheme": "gray" }
+          ]
+        }
+      ],
+      "conclusion": "Icon containers stay square-cornered, consistent with the deck's no-rounded-corners discipline; no more than 4 colors per page"
+    },
+    {
+      "type": "content",
+      "title": "Step Flow Component — Four-Stage Horizontal Flow",
+      "kicker": "Component quick ref · 02",
+      "source": "Meridian Template Gallery",
+      "blocks": [
+        {
+          "type": "step_flow", "h": 1.4,
+          "items": [
+            ["Diagnose", "2-week current-state scan", "navy"],
+            ["Design", "4-week solution co-creation", "blue"],
+            ["Validate", "6-week MVP pilot", "gray"],
+            ["Scale", "Wave-by-wave rollout", "green"]
+          ]
+        },
+        { "type": "bullets", "h": 1.6, "items": [
+          "Step flow = square numbers + thin connectors + three text lines (step name/description/scheme key)",
+          "Best for linear flows of 4 stages or fewer; beyond that, split across two pages or switch to a timeline",
+          "Colors advance navy→blue→gray→green, with green marking where benefits land"
+        ] }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Panel Swatch — 5-Key Quick Reference",
+      "kicker": "Component quick ref · 03",
+      "source": "Meridian Template Gallery",
+      "blocks": [
+        { "type": "paragraph", "h": 0.55, "text": "The 5 PANEL_SCHEMES keys: white panels + left color bars, square corners, no rounding. navy governs structure, blue governs data, green/red govern semantics, gray carries neutral content." },
+        {
+          "type": "color_grid", "h": 1.7, "cols": 5, "cardH": 1.55,
+          "items": [
+            { "label": "navy",  "rgb": "R31 G56 B100",   "hex": "#1F3864", "bg": "F1F5F9", "color": "1F3864" },
+            { "label": "blue",  "rgb": "R46 G116 B181",  "hex": "#2E74B5", "bg": "F1F5F9", "color": "2E74B5" },
+            { "label": "green", "rgb": "R22 G101 B52",   "hex": "#166534", "bg": "F0FDF4", "color": "166534" },
+            { "label": "red",   "rgb": "R153 G27 B27",   "hex": "#991B1B", "bg": "FEF2F2", "color": "991B1B" },
+            { "label": "gray",  "rgb": "R107 G114 B128", "hex": "#6B7280", "bg": "F9FAFB", "color": "6B7280" }
+          ]
+        },
+        { "type": "bullets", "h": 1.3, "items": [
+          "Navy 1F3864 appears in the nav bar/titles/table headers — the reader's visual anchor",
+          "Accent blue 2E74B5 goes only to data and numbering — the numbers worth remembering",
+          "Green/red mark positive/negative changes only, never decoration; gray carries neutral statements"
+        ] }
+      ],
+      "conclusion": "Design discipline: the left nav bar motif is the deck's only constant · Action Titles state conclusions · monochrome restraint, ≤4 colors total"
+    },
+    {
+      "type": "closing",
+      "tagline": "Thank You",
+      "contact": "MERIDIAN Consulting Template · 2026"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "Project Weekly Report",
+    "subtitle": "opencli plugin ecosystem progress",
+    "author": "Toolchain Team",
+    "date": "2026-09-07",
+    "footer": "Internal communication",
+    "template": "default/minimal"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Project Weekly Report",
+      "subtitle": "opencli plugin ecosystem progress"
+    },
+    { "type": "section", "title": "This week's progress", "subtitle": "Three plugins hit milestone deliveries" },
+    {
+      "type": "content",
+      "title": "Delivery list",
+      "blocks": [
+        { "header": "jenkins", "text": "Docs synced to jenkins/help.md; removed hardcoded credentials in favor of session detection" },
+        { "header": "jumpserver", "text": "opencli-browser integration entered joint debugging; core asset operation flows now pass end to end" },
+        { "header": "dbmanage", "text": "Refactored multi-environment MySQL connection pool config; fixed timeout issues" },
+        { "header": "cep", "text": "cep plugin requirements frozen, awaiting scheduling in the next iteration" }
+      ]
+    },
+    {
+      "type": "two_column",
+      "title": "Numbers at a glance",
+      "left": {
+        "bullets": [
+          "17 PRs merged this week, 1 reverted",
+          "Average CI duration 4m 12s, -8% week over week",
+          "jumpserver plugin automation test coverage at 72%",
+          "6 new articles on the docs site"
+        ]
+      },
+      "right": {
+        "chart": {
+          "type": "bar",
+          "labels": ["W35", "W36", "W37", "W38"],
+          "values": [9, 12, 14, 17]
+        }
+      }
+    },
+    {
+      "type": "data",
+      "title": "Key numbers",
+      "kpis": [
+        { "label": "Total plugins", "value": "6" },
+        { "label": "Active contributors", "value": "9" },
+        { "label": "Weekly merged PRs", "value": "17", "change": "+21%" },
+        { "label": "Open issues", "value": "23", "change": "-11%" }
+      ]
+    },
+    { "type": "section", "title": "Next week's plan", "subtitle": "Focus on wrapping up jumpserver integration and scheduling cep" },
+    {
+      "type": "content",
+      "title": "Risks and asks",
+      "bullets": [
+        "jumpserver integration depends on test-environment resources; need access coordination for 10.116.0.221",
+        "cep scheduling needs PM-side confirmation of requirement priorities; aim to finalize by Wednesday",
+        "Credential rotation mechanism (SOPS+Age) docs pending; session scheduled for next Wednesday"
+      ]
+    },
+    { "type": "closing", "title": "Thank You", "contact": "Toolchain Team  toolchain@example.com" }
+  ]
+}

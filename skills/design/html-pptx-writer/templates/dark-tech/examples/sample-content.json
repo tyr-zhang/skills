@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "title": "Dark-Tech Template Spec",
+    "author": "NEXA"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Dark Tech-Style Template",
+      "subtitle": "Dark-Tech Template — Visual Spec Quick Reference",
+      "date_version": "v1.0 · 2026.09",
+      "tagline": "Deep blue-black base × cyan-purple neon band × square geometry"
+    },
+    {
+      "type": "agenda",
+      "title": "Contents",
+      "items": [
+        { "num": "01", "name": "Design Language", "desc": "Band motif / dark layering / square geometry", "page": "P03-04" },
+        { "num": "02", "name": "Color System", "desc": "Seven neon colors / dark panels / chart palette", "page": "P05-06" },
+        { "num": "03", "name": "Charts & Components", "desc": "Native charts / icons / step flow / comparison", "page": "P07-13" }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "01",
+      "title": "Design Language",
+      "subtitle": "Band motif throughout · high contrast on dark · square geometry"
+    },
+    {
+      "type": "content",
+      "title": "Three Design Principles",
+      "blocks": [
+        {
+          "type": "card_grid",
+          "h": 2.0,
+          "cols": 3,
+          "cardH": 2.0,
+          "items": [
+            ["Band Motif", "A 0.06in cyan→purple dual-color band on top of every page — the deck's only decorative element", "cyan"],
+            ["High Contrast on Dark", "Deep blue-black base 0B1220 + near-white text; neon used only for emphasis", "purple"],
+            ["Square Geometry", "Icons/numbers/nodes are all squares or diamonds (rotate 45°)", "blue"]
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.55,
+          "text": "Design goal: make data the only focus in a dark environment — neon is the spotlight, not the stage",
+          "scheme": "cyan"
+        }
+      ],
+      "conclusion": "Restraint is harder than showing off in a dark template — neon covers no more than 5% of any page"
+    },
+    {
+      "type": "content",
+      "title": "Color System — Neon Accent Colors",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 0.55,
+          "text": "7 graphic colors + 3 text tiers — a neon scale built for dark backgrounds."
+        },
+        {
+          "type": "color_grid",
+          "h": 1.55,
+          "cols": 7,
+          "cardH": 1.5,
+          "items": [
+            { "label": "Neon Cyan",        "rgb": "R34 G211 B238",  "hex": "#22D3EE", "color": "22D3EE" },
+            { "label": "Neon Purple",      "rgb": "R139 G92 B246",  "hex": "#8B5CF6", "color": "8B5CF6" },
+            { "label": "Bright Blue",      "rgb": "R59 G130 B246",  "hex": "#3B82F6", "color": "3B82F6" },
+            { "label": "Fluorescent Green", "rgb": "R52 G211 B153", "hex": "#34D399", "color": "34D399" },
+            { "label": "Neon Red",         "rgb": "R248 G113 B113", "hex": "#F87171", "color": "F87171" },
+            { "label": "Amber",            "rgb": "R245 G158 B11",  "hex": "#F59E0B", "color": "F59E0B" },
+            { "label": "Neon Pink",        "rgb": "R244 G114 B182", "hex": "#F472B6", "color": "F472B6" }
+          ]
+        },
+        {
+          "type": "color_grid",
+          "h": 1.55,
+          "cols": 4,
+          "cardH": 1.5,
+          "items": [
+            { "label": "Body Near-White", "rgb": "R248 G250 B252", "hex": "#F8FAFC", "color": "F8FAFC" },
+            { "label": "Secondary Text",  "rgb": "R203 G213 B225", "hex": "#CBD5E1", "color": "CBD5E1" },
+            { "label": "Muted Text",      "rgb": "R140 G160 B184", "hex": "#8CA0B8", "color": "8CA0B8" },
+            { "label": "Main Background", "rgb": "R11 G18 B32",    "hex": "#0B1220", "color": "0B1220" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Color System — Dark Panel Schemes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 0.55,
+          "text": "Eight dark panels (CARD_SCHEMES): hue-tinted dark bases + neon top bars, replacing the pastel cards of light templates."
+        },
+        {
+          "type": "color_grid",
+          "h": 1.6,
+          "cols": 4,
+          "cardH": 1.55,
+          "items": [
+            { "label": "cyan",   "rgb": "R15 G39 B51",  "hex": "#0F2733", "bg": "0F2733", "color": "22D3EE" },
+            { "label": "purple", "rgb": "R29 G23 B53",  "hex": "#1D1735", "bg": "1D1735", "color": "8B5CF6" },
+            { "label": "blue",   "rgb": "R18 G34 B64",  "hex": "#122240", "bg": "122240", "color": "3B82F6" },
+            { "label": "green",  "rgb": "R15 G43 B34",  "hex": "#0F2B22", "bg": "0F2B22", "color": "34D399" },
+            { "label": "red",    "rgb": "R51 G24 B24",  "hex": "#331818", "bg": "331818", "color": "F87171" },
+            { "label": "amber",  "rgb": "R51 G39 B16",  "hex": "#332710", "bg": "332710", "color": "F59E0B" },
+            { "label": "pink",   "rgb": "R51 G20 B40",  "hex": "#331428", "bg": "331428", "color": "F472B6" },
+            { "label": "slate",  "rgb": "R20 G30 B48",  "hex": "#141E30", "bg": "141E30", "color": "8CA0B8" }
+          ]
+        },
+        {
+          "type": "bullets",
+          "h": 1.4,
+          "items": [
+            "Dark templates skip pastel cards — the hue difference between panel and main background is the hierarchy",
+            "Neon bars gain perceived saturation on dark bases, so subtle hue shifts are enough to tell schemes apart (no wide-ranging clash needed)",
+            "Zebra-striped tables use 0F1828, one step darker than the main background"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "02",
+      "title": "Charts & Components",
+      "subtitle": "Native charts × neon palette × square icons × step flow"
+    },
+    {
+      "type": "chart",
+      "title": "Native Charts — Multi-Series Bar",
+      "chartType": "bar",
+      "labels": ["Q1", "Q2", "Q3", "Q4"],
+      "series": [
+        { "name": "Inference clusters", "values": [128, 356, 620, 945] },
+        { "name": "Training clusters", "values": [96, 210, 388, 572] },
+        { "name": "Edge nodes", "values": [42, 88, 165, 240] }
+      ],
+      "source": "NEXA Infra Stats 2026",
+      "conclusion": "Q4 inference compute reached 7.4x the start-of-year level, becoming the main growth engine"
+    },
+    {
+      "type": "chart",
+      "title": "Native Charts — Trend Line",
+      "chartType": "line",
+      "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"],
+      "series": [
+        { "name": "Daily calls (10k)", "values": [220, 265, 318, 402, 489, 601, 745, 862] }
+      ],
+      "conclusion": "Daily calls averaged 8.62M in August, +15.7% MoM"
+    },
+    {
+      "type": "chart",
+      "title": "Native Charts — Pie + Doughnut Combo",
+      "charts": [
+        {
+          "chartType": "pie",
+          "chartTitle": "Compute Mix",
+          "labels": ["GPU Training", "GPU Inference", "CPU Pool", "Edge"],
+          "series": [{ "name": "Share", "values": [38, 42, 14, 6] }]
+        },
+        {
+          "chartType": "doughnut",
+          "chartTitle": "Customer Mix",
+          "labels": ["Internet", "Finance", "Manufacturing", "Government", "Other"],
+          "series": [{ "name": "Share", "values": [46, 27, 15, 8, 4] }]
+        }
+      ],
+      "conclusion": "Inference compute at 42% now exceeds training; finance customers hold 27% and keep rising"
+    },
+    {
+      "type": "content",
+      "title": "Components — Icon Grid × Step Flow",
+      "blocks": [
+        {
+          "type": "icon_grid",
+          "h": 1.9,
+          "cols": 4,
+          "cardH": 1.85,
+          "items": [
+            { "icon": "◆", "label": "Ultra-Fast Inference", "desc": "First-token latency < 100ms", "scheme": "cyan" },
+            { "icon": "⊕", "label": "Elastic Scaling", "desc": "Second-level scale-out, pay-as-you-go", "scheme": "purple" },
+            { "icon": "✚", "label": "Multimodal", "desc": "One API for text/image/audio/video", "scheme": "blue" },
+            { "icon": "⊙", "label": "Private Deployment", "desc": "Full-stack delivery, data stays in-domain", "scheme": "green" }
+          ]
+        },
+        {
+          "type": "step_flow",
+          "h": 1.35,
+          "items": [
+            ["Onboard", "One line of code with an API key", "cyan"],
+            ["Load Test", "Replay real production traffic", "purple"],
+            ["Canary", "Shift traffic 5% → 50%", "blue"],
+            ["Full Rollout", "Dashboards + SLA coverage", "green"]
+          ]
+        }
+      ],
+      "conclusion": "Icons = Unicode geometric characters × square neon containers; step flow = panel cards + square number blocks"
+    },
+    {
+      "type": "kpi",
+      "title": "Big KPI Numbers — Neon on Dark",
+      "items": [
+        { "value": "99.99%", "label": "Service availability", "change": "Met for 18 straight months", "scheme": "cyan" },
+        { "value": "8.62M", "label": "Daily calls", "change": "+240% YoY", "scheme": "purple" },
+        { "value": "98ms", "label": "P95 latency", "change": "-31% vs last quarter", "scheme": "blue" },
+        { "value": "4.2x", "label": "Cost-efficiency gain", "change": "Inference cost down", "scheme": "green" }
+      ],
+      "conclusion": "KPI numbers take their scheme's neon color and become the visual focus on the dark base"
+    },
+    {
+      "type": "data",
+      "title": "Data Table — Dark Panel Header + Neon Left Bars",
+      "headers": ["Cluster", "Nodes", "GPUs", "Utilization", "Status"],
+      "aligns": ["L", "C", "C", "C", "C"],
+      "rows": [
+        ["train-a100", "32", "256", "94%", "Running"],
+        ["infer-h800", "64", "512", "88%", "Running"],
+        ["infer-l40s", "48", "192", "76%", "Running"],
+        ["edge-arm", "120", "—", "41%", "Scaling"]
+      ],
+      "conclusion": "Dark panel header 1E2A44 with white text + zebra 0F1828 + a rotating 0.06in neon bar on each row's left edge"
+    },
+    {
+      "type": "two_column",
+      "title": "Two-Column Panels",
+      "left": {
+        "title": "Self-Built Clusters",
+        "scheme": "slate",
+        "bullets": [
+          "Full control over data",
+          "High one-time CAPEX",
+          "Ops team on duty 7×24",
+          "Elasticity limited by procurement cycles"
+        ]
+      },
+      "right": {
+        "title": "NEXA Cloud",
+        "scheme": "cyan",
+        "bullets": [
+          "Minute-level elastic scaling",
+          "Pay-as-you-go, predictable cost",
+          "99.99% SLA guarantee",
+          "Dedicated VPC data isolation"
+        ]
+      },
+      "conclusion": "Hybrid deployment: self-built training + cloud inference gives the best overall cost"
+    },
+    {
+      "type": "comparison",
+      "title": "Comparison Layout — Centered Diamond Arrow",
+      "left": {
+        "title": "Option A: Fully Self-Built",
+        "scheme": "purple",
+        "bullets": ["CAPEX ¥0.32B", "9-month delivery", "Data stays in-domain"]
+      },
+      "right": {
+        "title": "Option B: Hybrid Cloud",
+        "scheme": "cyan",
+        "bullets": ["CAPEX ¥0.11B", "6-week delivery", "Core data stays in-domain"]
+      },
+      "conclusion": "Recommend Option B: the diamond neon arrow aligns to the column-gap center 6.65"
+    },
+    {
+      "type": "timeline",
+      "title": "Timeline — Diamond Nodes",
+      "items": [
+        { "time": "Q1", "label": "Project Kickoff", "desc": "Architecture review passed", "scheme": "cyan" },
+        { "time": "Q2", "label": "Core Capabilities", "desc": "Inference gateway live", "scheme": "purple" },
+        { "time": "Q3", "label": "Commercial Scale", "desc": "50+ enterprise customers", "scheme": "blue" },
+        { "time": "Q4", "label": "Ecosystem Open", "desc": "Plugin marketplace launched", "scheme": "green" }
+      ]
+    },
+    {
+      "type": "team",
+      "title": "Team — Dark Panel Cards",
+      "members": [
+        { "name": "Chen", "role": "Platform Architect", "desc": "Ex-cloud-vendor infra team", "scheme": "cyan" },
+        { "name": "Dr. Lin", "role": "Algorithm Lead", "desc": "LLM inference acceleration", "scheme": "purple" },
+        { "name": "Zhao", "role": "SRE Lead", "desc": "10k-GPU cluster ops experience", "scheme": "blue" },
+        { "name": "Wang", "role": "Solutions", "desc": "10 years in finance", "scheme": "green" }
+      ]
+    },
+    {
+      "type": "quote",
+      "title": "Quote",
+      "quote": "In a dark environment, data glows on its own — the designer's job is to put neon where the spotlight belongs.",
+      "author": "NEXA Design Team"
+    },
+    {
+      "type": "closing",
+      "tagline": "Dark tech style · all 14 page types ready to use",
+      "contact": "NEXA Design · design@nexa.example"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "html-pptx-writer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero runtime dependencies — the HTML deck renderer uses only the Node standard library"
+}

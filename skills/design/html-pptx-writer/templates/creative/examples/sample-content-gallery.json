@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "title": "POP! Creative Marketing · Page Style Gallery",
+    "author": "POP Creative Template"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "POP! Creative Marketing",
+      "subtitle": "Page Style Gallery · All-Layouts Quick Reference",
+      "date_version": "2026.09 · v1.0",
+      "tagline": "14 page layouts + 5-key large-radius cards + four-clash-color system, one booklet"
+    },
+    {
+      "type": "agenda",
+      "title": "Contents",
+      "source": "POP Template Gallery",
+      "items": [
+        { "num": "01", "name": "Layout Overview", "desc": "Two-column / three-column / table / charts / KPI / timeline / team / comparison / quote", "page": "P04-14" },
+        { "num": "02", "name": "Icons & Components", "desc": "Circular icons · step flow · clash-color palette", "page": "P16-18" },
+        { "num": "03", "name": "Design Discipline", "desc": "Corner collage motif / four-color clash boundaries / large-radius language", "page": "P18" }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "01",
+      "title": "Layout Overview",
+      "subtitle": "Nine content layouts: two-column, three-column, data table, charts (bar/line/pie-doughnut), big-number KPI, timeline, team, side-by-side comparison, quote"
+    },
+    {
+      "type": "two_column",
+      "title": "Two-Column Layout — Large-Radius Clash Cards",
+      "source": "POP Template Gallery",
+      "left": {
+        "title": "Left Column · Coral",
+        "scheme": "coral",
+        "bullets": [
+          "Soft fill FDECEC + coral top bar FF6B6B",
+          "Coral bold titles, ink body text",
+          "Supports bullets / items / text forms",
+          "Defaults to coral left, teal right; scheme customizable"
+        ]
+      },
+      "right": {
+        "title": "Right Column · Teal",
+        "scheme": "teal",
+        "bullets": [
+          "Large 0.15in radius, each column 6.0in wide",
+          "The ink-bg/yellow-text card is reserved for maximum contrast",
+          "Capsule conclusion bar closes the page",
+          "Fits \"pain point vs selling point\" and \"before vs after\" structures"
+        ]
+      },
+      "conclusion": "Two-column clash pairs one warm with one cool: coral left, teal right — opposing temperatures create energy"
+    },
+    {
+      "type": "three_column",
+      "title": "Three-Column Layout — Parallel Points",
+      "source": "POP Template Gallery",
+      "items": [
+        ["Card One · Coral", "Soft fill FDECEC + coral top bar. Coral bold title, ink description. Fits emotion-led selling points.", "coral"],
+        ["Card Two · Yellow", "Soft fill FFF8DE + yellow top bar FFD93D. Rotate coral-teal-purple when parallel; clash with rhythm.", "teal"],
+        ["Card Three · Purple", "Soft fill EEEAFB + purple top bar 6C5CE7. Three equal 4.07in columns, closed by a capsule bar.", "purple"]
+      ],
+      "conclusion": "Avoid same-color neighbors in three-column clash — coral/teal/purple sets an alternating warm-cool rhythm"
+    },
+    {
+      "type": "data",
+      "title": "Data Table Layout — Ink Header + Bright Yellow Text",
+      "source": "POP Template Gallery",
+      "headers": ["Layout", "Best For", "Content Cap", "Color Rotation", "Rating"],
+      "aligns": ["L", "L", "C", "C", "C"],
+      "row_h": 0.62,
+      "rows": [
+        ["Two column", "Pain point vs selling point / before-after", "2 columns", "coral + teal", { "text": "★★★★★", "options": { "color": "FF6B6B", "bold": true } }],
+        ["Three column", "Parallel selling points / three plays", "3 cards", "coral-teal-purple", { "text": "★★★★★", "options": { "color": "FF6B6B", "bold": true } }],
+        ["Data table", "Schedules / budget lists", "≤8 rows", "clash left bars", { "text": "★★★★☆", "options": { "color": "FF6B6B", "bold": true } }],
+        ["KPI", "Buzz / engagement numbers", "≤8 cards", "four-color rotation", { "text": "★★★★☆", "options": { "color": "FF6B6B", "bold": true } }],
+        ["Timeline", "Campaign cadence / spread window", "≤6 nodes", "dot nodes", { "text": "★★★☆☆", "options": { "color": "FF6B6B", "bold": true } }]
+      ],
+      "conclusion": "Header ink 2D3436 + yellow text FFD93D — the deck's strongest contrast goes to the table header row"
+    },
+    {
+      "type": "chart",
+      "title": "Bar Chart Layout — Multi-Series Grouped Comparison",
+      "source": "POP Template Gallery",
+      "chartType": "bar",
+      "titleColor": "FF6B6B",
+      "chartTitle": "Buzz contribution by channel (10k impressions)",
+      "labels": ["Xiaohongshu", "Douyin", "Weibo", "Bilibili"],
+      "series": [
+        { "name": "Tease", "values": [86, 102, 125, 148] },
+        { "name": "Ignite", "values": [145, 212, 168, 132] },
+        { "name": "Long Tail", "values": [62, 54, 41, 30] }
+      ],
+      "conclusion": "Bar series colors take the four clash colors + variants: coral / yellow / teal, legend at bottom"
+    },
+    {
+      "type": "chart",
+      "title": "Line Chart Layout — Time-Series Trends",
+      "source": "POP Template Gallery",
+      "chartType": "line",
+      "chartTitle": "Topic heat trend (million reads)",
+      "labels": ["D1", "D3", "D5", "D7", "D10", "D14", "D21"],
+      "series": [
+        { "name": "Main Topic", "values": [12, 35, 68, 92, 61, 38, 22] },
+        { "name": "Derived Topics", "values": [5, 14, 31, 47, 39, 24, 15] }
+      ],
+      "conclusion": "2.5pt lines + big data points; the spread curve's peak is the page's visual peak"
+    },
+    {
+      "type": "chart",
+      "title": "Pie/Doughnut Layout — Share Structure",
+      "source": "POP Template Gallery",
+      "chartType": "doughnut",
+      "chartTitle": "Participant Profile",
+      "labels": ["Gen Z", "Urban White-Collar", "Parent-Child Families", "Other"],
+      "series": [
+        { "name": "Share", "values": [42, 31, 18, 9] }
+      ],
+      "conclusion": "Doughnut hole at 50% can host a key number; largest slice in coral"
+    },
+    {
+      "type": "kpi",
+      "title": "Big-Number KPI Layout — Four-Color Numbers",
+      "source": "POP Template Gallery",
+      "items": [
+        { "value": "2.45M", "label": "Total Buzz", "change": "143% over KPI", "scheme": "coral" },
+        { "value": "82K", "label": "UGC Submissions", "change": "78% from nano creators", "scheme": "yellow" },
+        { "value": "31%", "label": "Engagement Rate", "change": "5x industry average", "scheme": "teal" },
+        { "value": "16.7M", "label": "GMV Driven", "change": "21-day campaign window", "scheme": "purple" }
+      ],
+      "conclusion": "KPI numbers rotate through the four clash colors — the more important, the warmer"
+    },
+    {
+      "type": "timeline",
+      "title": "Timeline Layout — Three-Segment Color Rhythm",
+      "source": "POP Template Gallery",
+      "items": [
+        { "time": "W1-W2", "label": "Tease", "desc": "Suspense posters + seeded topics", "color": "FF6B6B" },
+        { "time": "W3-W4", "label": "Ignite", "desc": "KOL unboxing blitz", "color": "FFD93D" },
+        { "time": "W5-W6", "label": "Spread", "desc": "UGC challenge", "color": "4ECDC4" },
+        { "time": "W7+", "label": "Convert", "desc": "Limited coupons + livestream", "color": "6C5CE7" }
+      ]
+    },
+    {
+      "type": "team",
+      "title": "Team Layout — Avatar Cards",
+      "source": "POP Template Gallery",
+      "members": [
+        ["Vivi", "Creative Director", "Concept & visual lead", "coral"],
+        ["Kai", "Content Planning", "Topic & script design", "yellow"],
+        ["Xiaoman", "Media Ops", "Channel scheduling & monitoring", "teal"],
+        ["Lao Zhou", "Business Development", "KOL partnerships & conversion", "purple"]
+      ]
+    },
+    {
+      "type": "comparison",
+      "title": "Comparison Layout — Side Cards + Ink VS Badge",
+      "source": "POP Template Gallery",
+      "left": {
+        "title": "Standard Launch",
+        "scheme": "teal",
+        "items": ["Slow multi-channel rollout", "Organic traffic led", "Flat buzz", "Long conversion chain"]
+      },
+      "right": {
+        "title": "POP! Playbook",
+        "scheme": "coral",
+        "items": ["Suspense-fueled opening", "KOL + UGC twin engines", "3x buzz peak", "Live-stream shop-while-watching"]
+      }
+    },
+    {
+      "type": "quote",
+      "title": "Quote Layout — Large Quotation Mark",
+      "source": "POP Template Gallery",
+      "quote": "The core of the creative style is daring to use color — with discipline. Beyond the four colors, only grayscale; clash needs boundaries to stay clean.",
+      "author": "POP! template design principles"
+    },
+    {
+      "type": "section",
+      "num": "02",
+      "title": "Icons & Components",
+      "subtitle": "Circular icon system · step flow · clash-color palette · design discipline"
+    },
+    {
+      "type": "content",
+      "title": "Icon System — Circular Containers + Four-Color Rotation",
+      "source": "POP Template Gallery",
+      "blocks": [
+        { "type": "paragraph", "h": 0.5, "text": "Icon containers are circular clash-color fills + white geometric glyphs (no emoji), rotating coral/yellow/teal/purple + ink." },
+        {
+          "type": "icon_grid", "h": 3.9, "cols": 4, "cardH": 1.9,
+          "items": [
+            { "icon": "★", "label": "Hero Concept", "desc": "Summer chill + guochao", "scheme": "coral" },
+            { "icon": "◆", "label": "KOL Matrix", "desc": "3 head + 30 mid", "scheme": "yellow" },
+            { "icon": "●", "label": "UGC Challenge", "desc": "200-nano creator pool", "scheme": "teal" },
+            { "icon": "▲", "label": "Live Conversion", "desc": "Shop-while-watching loop", "scheme": "purple" },
+            { "icon": "✚", "label": "Co-branded Merch", "desc": "Limited to 5,000 sets", "scheme": "coral" },
+            { "icon": "⊙", "label": "Private-Domain Pool", "desc": "12 WeCom groups", "scheme": "yellow" },
+            { "icon": "■", "label": "Data Retro", "desc": "Buzz / engagement / GMV", "scheme": "teal" },
+            { "icon": "※", "label": "Second-Wave Spread", "desc": "Curated remix licensing", "scheme": "purple" }
+          ]
+        }
+      ],
+      "conclusion": "Icon circles match the large-radius language; ink-bg/yellow-text is reserved for the strongest contrast accent"
+    },
+    {
+      "type": "content",
+      "title": "Step Flow Component — Four-Segment Horizontal Flow",
+      "source": "POP Template Gallery",
+      "blocks": [
+        {
+          "type": "step_flow", "h": 1.45,
+          "items": [
+            ["Tease", "Suspense posters + seeded topics", "coral"],
+            ["Ignite", "KOL unboxing blitz", "yellow"],
+            ["Spread", "UGC challenge", "teal"],
+            ["Convert", "Limited coupons + livestream", "purple"]
+          ]
+        },
+        { "type": "bullets", "h": 1.6, "items": [
+          "Step flow = circular numbers + clash-color connector segments + three text lines (name / description / scheme key)",
+          "Best for linear flows of 4 steps or fewer; beyond 4, split pages or switch to timeline",
+          "Colors advance coral → yellow → teal → purple: warm start, cool finish"
+        ] }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Clash-Color Palette — Four Colors + Ink Quick Reference",
+      "source": "POP Template Gallery",
+      "blocks": [
+        { "type": "paragraph", "h": 0.55, "text": "CARD_SCHEMES five keys: soft fills + clash top bars, large 0.15in radius. Clash structure = 2 warm (coral/yellow) + 1 cool (teal) + 1 dark (purple), with ink-bg/yellow-text as the contrast anchor." },
+        {
+          "type": "color_grid", "h": 1.7, "cols": 5, "cardH": 1.55,
+          "items": [
+            { "label": "coral",  "rgb": "R255 G107 B107", "hex": "#FF6B6B", "bg": "FDECEC", "color": "FF6B6B" },
+            { "label": "yellow", "rgb": "R255 G217 B61",  "hex": "#FFD93D", "bg": "FFF8DE", "color": "F5B70A" },
+            { "label": "teal",   "rgb": "R78 G205 B196",  "hex": "#4ECDC4", "bg": "E6F7F5", "color": "2BB3AA" },
+            { "label": "purple", "rgb": "R108 G92 B231",  "hex": "#6C5CE7", "bg": "EEEAFB", "color": "6C5CE7" },
+            { "label": "ink",    "rgb": "R45 G52 B54",    "hex": "#2D3436", "bg": "2D3436", "color": "FFD93D" }
+          ]
+        },
+        { "type": "bullets", "h": 1.4, "items": [
+          "Clash discipline: beyond the four colors only grayscale; no page carries more than 4 accent colors",
+          "Three ink anchors: body text, table header fill, comparison-page VS badge",
+          "Soft fills (saturation <10%) carry long copy; clash colors only for titles and shapes"
+        ] }
+      ],
+      "conclusion": "Design discipline: the corner collage is the deck's only motif · clash has boundaries · large radii are the container's only language"
+    },
+    {
+      "type": "closing",
+      "tagline": "Thanks!",
+      "contact": "POP! Creative Template · 2026"
+    }
+  ]
+}

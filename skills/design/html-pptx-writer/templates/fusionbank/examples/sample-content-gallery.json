@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "title": "FusionBank 页面风格样例",
+    "author": "Fusion Bank"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "FusionBank 页面风格样例",
+      "subtitle": "全版式 × 图标体系 × 组件组合 Gallery",
+      "date": "2026.09 · v1.0",
+      "tagline": "14 种页面版式（含图表）+ 8 类图标风格 + 6 类组件，一册速查"
+    },
+    {
+      "type": "agenda",
+      "title": "目录 / Contents",
+      "source": "FusionBank Template Gallery",
+      "items": [
+        { "num": "01", "name": "页面风格总览", "desc": "双栏 / 三栏 / 表格 / 图表 / 指标 / 时间线 / 团队 / 对比 / 引言", "page": "P04-14" },
+        { "num": "02", "name": "图标体系", "desc": "几何图标 · 圆形容器 · 七色配色", "page": "P16" },
+        { "num": "03", "name": "组件组合", "desc": "步骤流 / 淡彩卡片 / 指标条 / 结论条", "page": "P17-18" }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "01",
+      "title": "页面风格总览",
+      "subtitle": "九种内容版式：双栏、三栏、数据表格、图表（柱/线/饼环）、指标大数、时间线、团队、左右对比、引言"
+    },
+    {
+      "type": "two_column",
+      "title": "双栏版式 — 左右分栏卡片",
+      "source": "FusionBank Template Gallery",
+      "left": {
+        "title": "左侧栏 · 淡彩卡片",
+        "scheme": "blue",
+        "bullets": [
+          "顶部 0.05in 品牌色条标识卡片主题",
+          "标题使用卡片主色，正文使用次级灰",
+          "支持 bullets / items / text 三种内容形态",
+          "默认左 cream 右 orange，可自定义 scheme"
+        ]
+      },
+      "right": {
+        "title": "右侧栏 · 主题强调",
+        "scheme": "orange",
+        "bullets": [
+          "两栏各 6.0in 宽，中间 0.3in 留白",
+          "卡片圆角 0.08in，细线边框 E5E7EB",
+          "底部可附结论条（绿色强调）",
+          "适合「现状 vs 方案」「问题 vs 解法」结构"
+        ]
+      },
+      "conclusion": "双栏版式适用于对比论述：左侧陈述事实，右侧给出对策"
+    },
+    {
+      "type": "three_column",
+      "title": "三栏卡片版式 — 并列要点",
+      "source": "FusionBank Template Gallery",
+      "items": [
+        ["卡片一 · 橙", "淡彩底 FFF7ED + 主橙顶条。标题 NAVY 加粗，描述次级灰。适合第一优先级要点。", "orange"],
+        ["卡片二 · 蓝", "淡彩底 DBEAFE + 品牌蓝顶条。并列展示时按橙-蓝-紫轮换配色，视觉节奏统一。", "blue"],
+        ["卡片三 · 紫", "淡彩底 E0E7FF + indigo 顶条。三栏各 4.07in，等宽排布，底部可加结论条收束。", "purple"]
+      ],
+      "conclusion": "三栏卡片是「三座大山」「三大支柱」类结构的首选版式"
+    },
+    {
+      "type": "data",
+      "title": "数据表格版式 — NAVY 表头 + 斑马纹",
+      "source": "FusionBank Template Gallery",
+      "headers": ["版式", "适用场景", "内容上限", "配色轮换", "推荐指数"],
+      "aligns": ["L", "L", "C", "C", "C"],
+      "row_h": 0.62,
+      "rows": [
+        ["双栏 two_column", "对比论述 / 现状与方案", "2 栏", "cream + orange", { "text": "★★★★★", "options": { "color": "F7931E", "bold": true } }],
+        ["三栏 three_column", "并列要点 / 三大支柱", "3 卡", "橙蓝紫轮换", { "text": "★★★★★", "options": { "color": "F7931E", "bold": true } }],
+        ["表格 data", "参数对照 / 清单", "≤8 行", "左色条轮换", { "text": "★★★★☆", "options": { "color": "F7931E", "bold": true } }],
+        ["指标 kpi", "业绩大数 / 里程碑", "≤8 卡", "七色可选", { "text": "★★★★☆", "options": { "color": "F7931E", "bold": true } }],
+        ["时间线 timeline", "演进历程 / 路线图", "≤6 节点", "节点轮换", { "text": "★★★☆☆", "options": { "color": "F7931E", "bold": true } }]
+      ],
+      "conclusion": "表头 NAVY 白字 + 奇数行斑马纹 F3F4F6 + 每行左侧 0.06in 品牌色条"
+    },
+    {
+      "type": "chart",
+      "title": "柱状图版式 — 多系列分组对比",
+      "source": "FusionBank Template Gallery",
+      "chartType": "bar",
+      "chartTitle": "各业务线季度签约量（万笔）",
+      "labels": ["Q1", "Q2", "Q3", "Q4"],
+      "series": [
+        { "name": "电子签约", "values": [86, 102, 125, 148] },
+        { "name": "混合签约", "values": [45, 52, 58, 66] },
+        { "name": "纸质签约", "values": [62, 54, 41, 30] }
+      ],
+      "conclusion": "柱状图适合多系列分组对比；系列色自动取品牌色板：主橙 / 品牌蓝 / indigo，图例置底"
+    },
+    {
+      "type": "chart",
+      "title": "折线图版式 — 时序趋势",
+      "source": "FusionBank Template Gallery",
+      "chartType": "line",
+      "chartTitle": "电子签约渗透率月度趋势（%）",
+      "labels": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月"],
+      "series": [
+        { "name": "2025 年", "values": [38, 41, 45, 49, 52, 57, 61, 66] },
+        { "name": "2026 年", "values": [68, 72, 76, 81, 85, 88, 92, 95] }
+      ],
+      "conclusion": "折线图适合时序趋势与同比对照：圆点标记 + 平滑曲线，网格线浅灰 E5E7EB"
+    },
+    {
+      "type": "chart",
+      "title": "饼图 / 环形图版式 — 结构占比",
+      "source": "FusionBank Template Gallery",
+      "charts": [
+        {
+          "chartType": "pie",
+          "chartTitle": "对公客户行业分布",
+          "labels": ["先进制造", "商贸流通", "科技创新", "民生服务", "其他"],
+          "series": [{ "name": "客户占比", "values": [32, 26, 21, 14, 7] }]
+        },
+        {
+          "chartType": "doughnut",
+          "chartTitle": "签约渠道占比",
+          "labels": ["API 接入", "Web 端", "客户经理代办", "柜面"],
+          "series": [{ "name": "渠道占比", "values": [46, 31, 15, 8] }],
+          "holeSize": 55
+        }
+      ],
+      "conclusion": "饼图 / 环形图适合构成分析：占比标签外置，图例置底；双图并排各占半幅"
+    },
+    {
+      "type": "kpi",
+      "title": "指标卡版式 — 大数优先",
+      "source": "FusionBank Template Gallery",
+      "cardH": 3.6,
+      "items": [
+        ["14", "页面版式", "覆盖 cover 到 closing，含 chart 图表类型", "orange"],
+        ["8", "图标风格", "几何符号 × 圆形容器 × 七色", "blue"],
+        ["7", "淡彩卡片配色", "橙/蓝/紫/绿/红/黄/米", "purple"],
+        ["6", "内容组件", "bullets/kpi/callout/card/color/icon", "green"]
+      ],
+      "conclusion": "大数使用 Inter 数字字体 + 卡片主色，标签 NAVY，变化说明斜体灰"
+    },
+    {
+      "type": "timeline",
+      "title": "时间线版式 — 横向演进",
+      "source": "FusionBank Template Gallery",
+      "items": [
+        { "time": "v0.9", "label": "默认模板", "desc": "executive / pitch / report / minimal 四款通用风格", "scheme": "blue" },
+        { "time": "v1.0", "label": "fusionbank", "desc": "品牌模板：主橙 + NAVY + 七色淡彩卡", "scheme": "orange" },
+        { "time": "v1.1", "label": "tencent", "desc": "腾讯蓝 5 色系 + 几何色块视觉", "scheme": "purple" },
+        { "time": "v1.2", "label": "图标组件", "desc": "icon_grid + step_flow 组件上线", "scheme": "green" },
+        { "time": "v1.3", "label": "图表版式", "desc": "chart 类型：柱 / 折线 / 饼 / 环形", "scheme": "red" },
+        { "time": "NOW", "label": "风格样例", "desc": "本册：全版式 × 图表 × 图标 Gallery", "scheme": "orange" }
+      ],
+      "conclusion": "节点圆用卡片主色，时间在轴上方、标题与描述在轴下方"
+    },
+    {
+      "type": "team",
+      "title": "团队版式 — 头像卡片",
+      "source": "FusionBank Template Gallery",
+      "cardH": 3.8,
+      "members": [
+        ["张三", "产品负责人", "版式体系设计 / 组件规范", "orange"],
+        ["李四", "视觉设计", "色彩系统 / 图标语言", "blue"],
+        ["王五", "前端工程", "PptxGenJS 渲染链路", "purple"],
+        ["赵六", "质量保障", "PDF 栅格化视觉抽查", "green"]
+      ]
+    },
+    {
+      "type": "comparison",
+      "title": "对比版式 — 中央箭头",
+      "source": "FusionBank Template Gallery",
+      "left": {
+        "title": "改造前",
+        "scheme": "cream",
+        "bullets": [
+          "组件散落在各页面内联实现",
+          "图标缺失，靠文字编号区分",
+          "样例单一，新用户上手成本高"
+        ]
+      },
+      "right": {
+        "title": "改造后",
+        "scheme": "orange",
+        "bullets": [
+          "组件统一抽出：icon_grid / step_flow 可复用",
+          "八类几何图标 × 七色容器成体系",
+          "Gallery 样例一册速查全部风格"
+        ]
+      },
+      "conclusion": "中央橙色 >> 圆形徽标强调「从…到…」的转化关系"
+    },
+    {
+      "type": "quote",
+      "title": "引言版式 — 大引号",
+      "source": "FusionBank Template Gallery",
+      "quote": "好的模板系统不是把样式写死，而是让每一种页面风格都成为可组合的组件——版式、图标、配色彼此独立，又能任意搭配。",
+      "author": "FusionBank 模板设计原则"
+    },
+    {
+      "type": "section",
+      "num": "02",
+      "title": "图标与组件",
+      "subtitle": "几何图标 × 圆形容器 × 七色配色；步骤流 / 淡彩卡片 / 指标条组件组合"
+    },
+    {
+      "type": "content",
+      "title": "图标体系 — 几何符号 × 圆形容器",
+      "source": "FusionBank Template Gallery",
+      "blocks": [
+        {
+          "type": "icon_grid",
+          "cols": 4,
+          "cardH": 1.55,
+          "h": 3.4,
+          "items": [
+            { "icon": "✓", "label": "完成 / 达成", "desc": "浅橙底圆 + 主橙描边", "scheme": "orange" },
+            { "icon": "★", "label": "推荐 / 亮点", "desc": "浅蓝底圆 + 品牌蓝描边", "scheme": "blue" },
+            { "icon": "◆", "label": "核心 / 要点", "desc": "浅紫底圆 + indigo 描边", "scheme": "purple" },
+            { "icon": "▲", "label": "预警 / 风险", "desc": "浅绿底圆 + 绿描边", "scheme": "green" },
+            { "icon": "●", "label": "状态 / 节点", "desc": "浅红底圆 + 红描边", "scheme": "red" },
+            { "icon": "✚", "label": "新增 / 增强", "desc": "浅黄底圆 + 琥珀描边", "scheme": "yellow" },
+            { "icon": "⊕", "label": "组合 / 联动", "desc": "米白底圆 + NAVY 描边", "scheme": "cream" },
+            { "icon": "※", "label": "备注 / 说明", "desc": "字符选用雅黑内置字形，渲染稳定", "scheme": "blue" }
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.9,
+          "scheme": "green",
+          "text": "图标规范：Unicode 几何符号（非 emoji），微软雅黑内置字形，跨平台渲染一致；圆形容器 0.72in，淡彩底 + 同系主色描边"
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "步骤流组件 — 横向流程",
+      "source": "FusionBank Template Gallery",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 0.6,
+          "text": "step_flow 组件：白底步骤卡 + 橙色序号圆 + 主色标题 + 灰色描述，卡间 \">\" 箭头连接，适合 3-5 步流程。"
+        },
+        { "type": "step_flow", "h": 1.4, "items": [["需求输入", "选择版式与配色", "blue"], ["内容填充", "JSON block 组合", "purple"], ["渲染生成", "render_template.js", "green"], ["视觉抽查", "PDF 栅格化核对", "orange"]] },
+        {
+          "type": "bullets",
+          "h": 1.6,
+          "items": [
+            "步骤卡高 1.1in，白底 + 主色 1pt 边框，圆角 0.05in",
+            "序号圆为主橙色，序号白字；标题与描述用卡片主色 / 次级灰",
+            "支持元组 [label, desc, scheme] 或省略 label 自动补 01/02 序号"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "组件组合 — 卡片网格 + 指标条 + 结论条",
+      "source": "FusionBank Template Gallery",
+      "blocks": [
+        {
+          "type": "card_grid",
+          "cols": 3,
+          "cardH": 1.45,
+          "h": 3.2,
+          "items": [
+            ["淡彩卡片", "card_grid 组件：顶部色条 + 淡彩底 + 标题/描述，2-3 列网格", "orange"],
+            ["指标条", "kpi block：一行内嵌 3-4 个小指标，适合页内数据强调", "blue"],
+            ["结论条", "callout block：左侧色块 + 结论文字，绿=正向 橙=提示", "green"]
+          ]
+        },
+        { "type": "kpi", "h": 1.2, "items": [["1.9s", "单页渲染", "PptxGenJS"], ["19", "Gallery 页数", "本样例"], ["0", "P0/P1 问题", "校验通过"]] },
+        {
+          "type": "callout",
+          "h": 0.9,
+          "scheme": "orange",
+          "text": "组合原则：同一页面内组件不超过 3 类；card_grid 占主视觉，kpi/callout 做数据与结论收束"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "tagline": "版式 × 图标 × 组件，组合即所得",
+      "contact": "FusionBank Template Gallery · 2026.09"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "Q2 Product Operations Data Report",
+    "subtitle": "A full view of growth, retention, and channel efficiency",
+    "author": "Data Analytics Team",
+    "date": "2026-08",
+    "footer": "Data as of 2026-07-31 | Internal use",
+    "template": "default/report"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Q2 Product Operations Data Report",
+      "subtitle": "A full view of growth, retention, and channel efficiency"
+    },
+    {
+      "type": "agenda",
+      "title": "Contents",
+      "items": [
+        "Key metrics overview",
+        "User growth analysis",
+        "Retention and activity",
+        "Channel efficiency comparison",
+        "Issues and recommendations"
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Key metrics overview",
+      "subtitle": "DAU and revenue both growing while acquisition cost keeps falling"
+    },
+    {
+      "type": "data",
+      "title": "Q2 key metrics",
+      "kpis": [
+        { "label": "Average DAU", "value": "3.82M", "change": "+14.2%" },
+        { "label": "Monthly revenue", "value": "¥56.4M", "change": "+11.8%" },
+        { "label": "Next-month retention", "value": "48.6%", "change": "+2.1pp" },
+        { "label": "CAC", "value": "¥28.4", "change": "-13.5%" }
+      ],
+      "chart": {
+        "type": "bar",
+        "labels": ["Apr", "May", "Jun", "Jul"],
+        "values": [335, 368, 401, 425]
+      }
+    },
+    {
+      "type": "two_column",
+      "title": "Growth quality: new-user mix improving",
+      "left": {
+        "bullets": [
+          "Organic traffic share exceeds 40% for the first time",
+          "New-user D7 retention up to 61%",
+          "Referral campaigns drove 280k new installs",
+          "iOS growth accelerated, share back to 34%"
+        ]
+      },
+      "right": {
+        "chart": {
+          "type": "doughnut",
+          "labels": ["Organic", "Paid ads", "Referral", "Channel partners"],
+          "values": [41, 32, 15, 12]
+        }
+      }
+    },
+    {
+      "type": "comparison",
+      "title": "Channel efficiency comparison",
+      "left": {
+        "title": "Feed ads",
+        "items": ["CAC ¥42, +9% MoM", "Next-month retention 35%", "High volume elasticity", "Creative fatigue window shortening"]
+      },
+      "right": {
+        "title": "Search ads",
+        "items": ["CAC ¥26, -7% MoM", "Next-month retention 52%", "Limited volume", "Clear intent, high conversion"]
+      }
+    },
+    {
+      "type": "content",
+      "title": "Issues and recommendations",
+      "blocks": [
+        { "header": "Retention split is stark", "text": "D3 churn for the new feature concentrates in the onboarding flow; recommend A/B testing slimmer first-run steps" },
+        { "header": "Rebalance the ad budget", "text": "Search ads deliver better ROI; recommend raising the Q3 budget share from 18% to 30%" },
+        { "header": "iOS growth window", "text": "Competitors are between releases; close the gap on core iOS features before September" },
+        { "header": "Data infrastructure", "text": "Inconsistent attribution skews channel data; consolidate on the MTA platform in Q3" }
+      ],
+      "note": "Note: full per-channel details are available in the BI dashboard \"Q2 Channel Review\""
+    },
+    {
+      "type": "closing",
+      "title": "End of Report",
+      "contact": "Data Analytics Team  bi@example.com"
+    }
+  ]
+}

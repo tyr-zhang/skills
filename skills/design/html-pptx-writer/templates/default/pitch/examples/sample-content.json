@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "CloudChain — Series B Fundraising Pitch",
+    "subtitle": "Making enterprise API integration as simple as building blocks",
+    "author": "CloudChain Team",
+    "date": "2026-09",
+    "footer": "Confidential — CloudChain Inc.",
+    "template": "default/pitch"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "CloudChain",
+      "subtitle": "Making enterprise API integration as simple as building blocks"
+    },
+    {
+      "type": "agenda",
+      "title": "Three things we'll cover today",
+      "items": [
+        { "title": "The problem we're solving", "desc": "Pain points and market" },
+        { "title": "Why us", "desc": "Product and moat" },
+        { "title": "Growth and fundraising plan", "desc": "Numbers and use of funds" }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Slow, costly, hard-to-maintain integrations are every CTO's pain",
+      "subtitle": "Enterprises maintain 300+ API connections on average, wasting 27% of engineering resources every year"
+    },
+    {
+      "type": "data",
+      "title": "Market opportunity",
+      "kpis": [
+        { "label": "Global iPaaS market", "value": "$32B", "change": "CAGR 26%" },
+        { "label": "China potential TAM", "value": "¥85B" },
+        { "label": "Target SAM", "value": "¥12B" }
+      ],
+      "chart": {
+        "type": "line",
+        "labels": ["2022", "2023", "2024", "2025", "2026E"],
+        "values": [38, 52, 71, 96, 128]
+      }
+    },
+    {
+      "type": "content",
+      "title": "Product: enterprise-grade integration in three clicks",
+      "blocks": [
+        { "header": "Visual orchestration", "text": "Drag-and-drop data flow orchestration that business analysts can pick up" },
+        { "header": "300+ connectors", "text": "Covering mainstream ERP/CRM/payments/office suites" },
+        { "header": "Enterprise-grade security", "text": "SOC2 / MLPS Level 3, optional on-premises deployment" },
+        { "header": "Intelligent troubleshooting", "text": "AI pinpoints broken-pipeline root causes, cutting MTTR by 70%" }
+      ]
+    },
+    {
+      "type": "comparison",
+      "title": "Why us",
+      "left": {
+        "title": "Traditional custom development",
+        "items": ["2-6 weeks to deliver a single interface", "Annual maintenance cost ¥400k+", "Root-cause analysis by manually reading logs", "No reuse; complexity snowballs"]
+      },
+      "right": {
+        "title": "CloudChain",
+        "items": ["A new interface live in 30 minutes", "Annual cost down 60%", "AI root-cause analysis locates failures in seconds", "Connector assets reused company-wide"]
+      }
+    },
+    {
+      "type": "two_column",
+      "title": "The growth engine is lit",
+      "left": {
+        "bullets": [
+          "ARR up >15% QoQ for six consecutive quarters",
+          "NDR 137%, with existing customers steadily expanding",
+          "Top 20 customers contribute 41% of ARR — healthy concentration",
+          "45 channel partners contributing 28% of new bookings"
+        ]
+      },
+      "right": {
+        "kpis": [
+          { "label": "ARR", "value": "¥68M", "change": "+180% YoY" },
+          { "label": "Paying enterprise customers", "value": "312", "change": "+128% YoY" }
+        ]
+      }
+    },
+    {
+      "type": "closing",
+      "title": "Raising ¥150M to take building blocks global",
+      "contact": "founder@cloudchain.example  |  www.cloudchain.example"
+    }
+  ]
+}

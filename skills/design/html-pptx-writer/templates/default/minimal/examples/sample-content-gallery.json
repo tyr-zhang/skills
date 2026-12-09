@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Minimal Style · Page Gallery",
+    "author": "Design Team",
+    "date": "2026-09",
+    "footer": "Minimal Template Gallery",
+    "template": "default/minimal"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Minimal Style",
+      "subtitle": "Page style samples · all layouts at a glance",
+      "footer": "White background, generous whitespace · extra-large black title · the red period is the only decoration"
+    },
+    {
+      "type": "section",
+      "title": "Page style overview",
+      "subtitle": "Pure-typography section pages: red number + oversized title, everything else empty"
+    },
+    {
+      "type": "content",
+      "title": "Content page · list form",
+      "bullets": [
+        "Charcoal 36454F + red dot B03A2E: black carries content, red only accents",
+        "All-Arial type for a clean sans-serif feel",
+        "White cover with generous whitespace + extra-large black title, finished with a red period",
+        "Section pages are pure typography: red number + oversized title, everything else empty",
+        "This page uses the bullets list form — minimalism is not emptiness, it is reducing until only information remains"
+      ],
+      "note": "Note: red appears in only three places — the cover period, section numbers, and data deltas."
+    },
+    {
+      "type": "content",
+      "title": "Content page · minimal two-column form",
+      "blocks": [
+        { "header": "Whitespace is design", "text": "The visual tension of a minimal template comes from the ratio of whitespace, not the density of decoration" },
+        { "header": "Type scale is hierarchy", "text": "Oversized title → body → note: three type levels are enough to express any structure" },
+        { "header": "Red is focus", "text": "At most one red element per page; the reader's eye tracks it automatically" },
+        { "header": "Black and white are timeless", "text": "A black/white/gray palette never goes out of style and reads equally well on projectors and printouts" }
+      ],
+      "note": "With blocks >= 4 the layout auto-switches to a two-column text grid — no card borders, purely typographic sections."
+    },
+    {
+      "type": "two_column",
+      "title": "Two-column · text left, chart right",
+      "left": {
+        "bullets": [
+          "No divider between the columns; whitespace does the separating",
+          "The right column supports chart / kpis / bullets content",
+          "The right column here is a line chart — thin line + small data points",
+          "Charts stay minimal too: no legend frame, color in one place only"
+        ]
+      },
+      "right": {
+        "chart": {
+          "type": "line",
+          "labels": ["Q1", "Q2", "Q3", "Q4"],
+          "values": [24, 31, 39, 48]
+        }
+      }
+    },
+    {
+      "type": "section",
+      "title": "Data and thanks",
+      "subtitle": "Big numbers in a row · closing on black with white text"
+    },
+    {
+      "type": "data",
+      "title": "Data page · big numbers in a row",
+      "kpis": [
+        { "label": "Annual users", "value": "1.2M", "change": "+40%" },
+        { "label": "Paid conversion", "value": "6.2%", "change": "+1.8pp" },
+        { "label": "NPS", "value": "72", "change": "+11" }
+      ]
+    },
+    {
+      "type": "two_column",
+      "title": "Two-column · text left, numbers right",
+      "left": {
+        "text": "Right-column KPI numbers are extra-large black; red is reserved for delta labels.\n\nThe discipline of a minimal data page: numbers black, labels gray, deltas red — three colors each doing one job, no extra decoration."
+      },
+      "right": {
+        "kpis": [
+          { "value": "¥86M", "label": "Annual revenue", "change": "+35%" },
+          { "value": "218 days", "label": "Average payback period", "change": "-42 days" },
+          { "value": "4.9/5", "label": "App store rating", "change": "+0.3" }
+        ]
+      }
+    },
+    {
+      "type": "closing",
+      "title": "Thank You",
+      "contact": "Minimal Template Gallery · black and white + a touch of red",
+      "footer": "Less, but better."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# Data Report Template Spec
+
+Data report / quarterly review / ops retrospective. Character: clean, trustworthy, charts as first-class citizens.
+
+## 1. Design Principles
+
+- Light F8FAFC base + teal 0F766E primary — easy on the eyes for long data sessions
+- Data always lives in white cards (with a light shadow); cards are the report's "table cells"
+- Charts over words: if a chart can say it, don't use bullets
+- Density can run higher than pitch/executive, but card gaps stay a uniform 0.3"
+
+## 2. Color System
+
+| Role | Hex | Usage |
+|------|-----|------|
+| Primary | `0F766E` | Title emphasis, KPI numbers, chart primary series |
+| Secondary | `14B8A6` | Section page big number, cover date |
+| Accent | `0D9488` | Delta annotations |
+| Cover/closing background | `134E4A` (deep teal) | Cover/closing full bleed |
+| Content page background | `F8FAFC` | Base of all content pages |
+| Card fill | `FFFFFF` | Data cards (shadow: 0F766E 10% blur4) |
+| tint | `E6F4F2` | Section page band, comparison card headers |
+| Body text | `1E293B` / secondary `64748B` | Text |
+| Text on dark | `FFFFFF` / secondary `99B8B4` | Cover/closing text |
+| Gridlines | `E2E8F0` | Chart valGridLine |
+
+Multi-color chart series (use in order): `0F766E, 14B8A6, 94A3B8, F59E0B, 64748B`.
+
+## 3. Fonts and Sizes
+
+- Calibri throughout (data reports keep one font for a dashboard feel)
+- Cover title 36pt bold; page titles 24pt bold; KPI numbers 26-27pt bold
+- Body 13-14pt; captions 11pt
+
+## 4. Layout
+
+- Canvas `LAYOUT_16x9`, page margin 0.5"
+- **Cover**: deep teal full bleed; teal date kicker → white 36pt title → subtitle → prepared-by info at the bottom
+- **Contents**: teal square numbers + list; two columns beyond 6 items (max 12)
+- **Section**: full-width tint band (y1.55 h2.5) + 60pt teal big number + 28pt title
+- **Content**: blocks = white card grid (teal bold header + gray text); or bullets
+- **Two-column**: bullets/text left; chart in a white card right (5.0,1.4,4.5,3.7) or stacked KPI white cards (with the delta on the right)
+- **Data**: up to 4 KPI white cards in a row (value 27pt + label + delta) + full-width chart card below
+- **Comparison**: two white cards + tint rounded headers (current/previous period, A/B options)
+- **Closing**: deep teal full bleed + "End of Report" + sign-off
+
+## 5. Charts
+
+Native `addChart`: bar (gap 40%, outEnd labels), line (2.25pt line + circle symbols), doughnut (58% hole + bottom legend). Axis text 64748B 10pt, grid E2E8F0, no catGridLine, single series no legend, showValue on. Charts are always drawn on white cards.
+
+## 6. Don'ts
+
+- Decorative bars, title underlines (the section-page tint block is a background block, not a bar)
+- Default blue, beige backgrounds
+- KPI numbers below 20pt; screenshot charts
+- Uneven card gaps (always 0.3")

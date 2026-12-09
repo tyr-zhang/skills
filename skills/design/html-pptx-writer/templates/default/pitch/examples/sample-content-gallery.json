@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Pitch Deck Style · Page Gallery",
+    "author": "Founding Team",
+    "date": "2026-09",
+    "footer": "Pitch Template Gallery",
+    "template": "default/pitch"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Pitch Deck Style",
+      "subtitle": "Page style samples · all layouts at a glance",
+      "footer": "Near-black 111827 + orange FF6B35 · 60pt oversized numbers · VS comparison page"
+    },
+    {
+      "type": "agenda",
+      "title": "Contents",
+      "items": [
+        { "title": "Layout overview", "desc": "Cover / contents / section / content / two-column / data / comparison / closing" },
+        { "title": "Two content-page forms", "desc": "Bullets list form and numbered-circle card grid form" },
+        { "title": "Data page big numbers", "desc": "60pt oversized KPIs + chart combos" },
+        { "title": "Comparison and action pages", "desc": "VS circle badge comparison + orange CTA closing page" }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Page style overview",
+      "subtitle": "Near-black full-bleed cover · orange left-aligned headline · ghost slogan section pages"
+    },
+    {
+      "type": "content",
+      "title": "Content page · list form",
+      "bullets": [
+        "Two-color system, near-black 111827 + orange FF6B35: black sets the tone, orange carries the energy",
+        "Arial bold headlines + Calibri body with Silicon Valley-style left-aligned layout",
+        "Near-black full-bleed cover + left-aligned orange headline, slogan-style subtitle",
+        "Section pages use oversized ghost slogan text + small orange labels for strong narrative feel",
+        "This page uses the bullets list form — good for pain-point lists and value propositions"
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Content page · numbered-circle card form",
+      "blocks": [
+        { "header": "01 · Visual orchestration", "text": "Drag-and-drop data flow orchestration that business analysts can pick up" },
+        { "header": "02 · Second-level scaling", "text": "Container-based scheduling auto-scales 10x at traffic peaks" },
+        { "header": "03 · End-to-end tracing", "text": "Every call is traceable; fault localization drops from hours to minutes" },
+        { "header": "04 · Open ecosystem", "text": "30+ connectors out of the box, API-first design" }
+      ],
+      "note": "With blocks >= 4 the layout auto-switches to a two-column grid; cards are accented with numbered circles."
+    },
+    {
+      "type": "two_column",
+      "title": "Two-column · text left, chart right",
+      "left": {
+        "bullets": [
+          "Left column tells the growth story; right column backs it with a chart",
+          "The right column supports chart / kpis / bullets content",
+          "The right column here is a bar chart — monthly growth curve",
+          "The golden combo for pitch storytelling: logic + evidence"
+        ]
+      },
+      "right": {
+        "chart": {
+          "type": "bar",
+          "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+          "values": [120, 158, 205, 268, 342, 430]
+        }
+      }
+    },
+    {
+      "type": "section",
+      "title": "Data page big numbers",
+      "subtitle": "60pt oversized KPIs are the climax of a pitch page"
+    },
+    {
+      "type": "data",
+      "title": "Data page · oversized numbers + chart",
+      "kpis": [
+        { "label": "Annual recurring revenue", "value": "¥24M", "change": "+210% YoY" },
+        { "label": "Enterprise customers", "value": "318", "change": "+145% YoY" }
+      ],
+      "chart": {
+        "type": "line",
+        "labels": ["Q1", "Q2", "Q3", "Q4", "Q1'26", "Q2'26"],
+        "values": [180, 320, 560, 890, 1350, 2400]
+      }
+    },
+    {
+      "type": "two_column",
+      "title": "Two-column · text left, numbers right",
+      "left": {
+        "text": "Right-column KPI big numbers: at most 3 per page, at 60pt.\n\nFits the rhythm of \"one claim + three hard proofs\": the bigger the number, the bigger the impact."
+      },
+      "right": {
+        "kpis": [
+          { "value": "98%", "label": "Customer renewal rate", "change": "NDR 137%" },
+          { "value": "6.2x", "label": "LTV/CAC", "change": "8-month payback" },
+          { "value": "43%", "label": "Gross margin", "change": "Keeps improving with scale" }
+        ]
+      }
+    },
+    {
+      "type": "comparison",
+      "title": "Comparison · VS circle badge",
+      "left": {
+        "title": "Traditional approach",
+        "items": [
+          "3-6 month delivery cycles",
+          "Custom development with high change costs",
+          "Operations dependent on vendors",
+          "Data silos bridged by manual work"
+        ]
+      },
+      "right": {
+        "title": "Our approach",
+        "items": [
+          "Same-day onboarding, ready out of the box",
+          "Configurable orchestration, self-serve for business teams",
+          "Cloud hosted, zero ops",
+          "30+ connectors integrated natively"
+        ]
+      }
+    },
+    {
+      "type": "closing",
+      "title": "Redefine workflows with us",
+      "contact": "hello@example.com · Pitch Template Gallery",
+      "footer": "Near-black + orange · high-energy pitch"
+    }
+  ]
+}

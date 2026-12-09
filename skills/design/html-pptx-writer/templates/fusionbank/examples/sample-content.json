@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "title": "FusionBank PPT 模板",
+    "subtitle": "统一品牌视觉规范",
+    "author": "FusionBank 品牌设计",
+    "date": "v1.0",
+    "template": "fusionbank",
+    "description": "本样例为 FusionBank 品牌模板规范展示（与 tencent 模板样例同构）：14 页 — 封面 / 目录 / 3 个章节（版式系统 / 色彩体系 / 图表与组件）/ 8 个内容页（含色彩体系 + 图表色彩参考 + 表格样式 + KPI 组件）/ 结语 / 结束页。配色取自《VB数字人分享.pptx》逐 shape 实测。"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "FusionBank PPT 模板",
+      "subtitle": "统一品牌视觉规范 · Brand Guidelines",
+      "date_version": "v1.0 · 2026",
+      "tagline": "FusionBank 品牌设计"
+    },
+    {
+      "type": "agenda",
+      "title": "目录 / Contents",
+      "items": [
+        { "num": "01", "name": "版式系统", "desc": "内容页结构 · 图文版式", "page": "P03" },
+        { "num": "02", "name": "色彩体系", "desc": "图形颜色 · 文字颜色 · 淡彩卡片", "page": "P06" },
+        { "num": "03", "name": "图表与组件", "desc": "图表色彩 · 表格样式 · KPI 指标条", "page": "P09" }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "01",
+      "title": "版式系统",
+      "subtitle": "Layout System"
+    },
+    {
+      "type": "content",
+      "title": "内容页统一结构",
+      "source": "FusionBank 品牌模板 · v1.0",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 0.75,
+          "text": "内容页由固定骨架 + 弹性内容区组成：标题区、页眉页脚为固定元素，中部为 blocks 弹性堆叠区（段落 / 要点 / 色板 / 指标条 / 卡片 / 结论条）。"
+        },
+        {
+          "type": "bullets",
+          "h": 3.4,
+          "items": [
+            "标题区：橙色竖条（0.4cm 宽）+ NAVY 22pt 加粗标题",
+            "页眉：右上 FusionBank logo，右下 NN / 总页码",
+            "底部：资料来源 Source 一行，弱化文字色",
+            "结论条：底部通栏淡彩条 + 圆形图标，承载本页结论",
+            "章节扉页：浅灰格纹底 + 橙色大数字 110pt + NAVY 标题 + 橙红渐变线",
+            "封面 / 结束页：原版品牌背景图（四色同心圆弧 / END）"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "two_column",
+      "title": "图文版式",
+      "source": "FusionBank 品牌模板 · v1.0",
+      "left": {
+        "title": "图片区域",
+        "scheme": "cream",
+        "text": "将此区域替换为产品截图或示意图。图片建议 16:10 比例，圆角与卡片体系一致；如遇变形请用裁剪 → 填充方式处理。"
+      },
+      "right": {
+        "title": "内容文本",
+        "scheme": "orange",
+        "text": "内容标题建议 20 字以内。文本区域可填入说明文字、要点列表或简表，重点信息前置，次要信息弱化。左右比例建议 5:5，可按内容调整为 4:6。"
+      },
+      "conclusion": "图文版式要点：图片占主导时文字精简，文字密集时图作辅助。"
+    },
+    {
+      "type": "section",
+      "num": "02",
+      "title": "色彩体系",
+      "subtitle": "Color System"
+    },
+    {
+      "type": "content",
+      "title": "图形颜色与文字颜色",
+      "source": "配色实测自《VB数字人分享.pptx》",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 0.55,
+          "text": "图形颜色 7 色 + 文字颜色 4 档。2026.09 审美升级：图形色降一档饱和度并新增青绿补色，与生产验证版 fusionbank_pptx.py 色板对齐。"
+        },
+        {
+          "type": "color_grid",
+          "h": 1.55,
+          "cols": 7,
+          "cardH": 1.5,
+          "items": [
+            { "label": "主橙",   "rgb": "R247 G147 B30",  "hex": "#F7931E", "color": "F7931E" },
+            { "label": "品牌蓝", "rgb": "R47 G107 B255",  "hex": "#2F6BFF", "color": "2F6BFF" },
+            { "label": "品牌紫", "rgb": "R123 G97 B255",  "hex": "#7B61FF", "color": "7B61FF" },
+            { "label": "青绿",   "rgb": "R43 G196 B179",  "hex": "#2BC4B3", "color": "2BC4B3" },
+            { "label": "品牌绿", "rgb": "R76 G168 B111",  "hex": "#4CA86F", "color": "4CA86F" },
+            { "label": "品牌红", "rgb": "R230 G62 B49",   "hex": "#E63E31", "color": "E63E31" },
+            { "label": "品牌黄", "rgb": "R255 G194 B60",  "hex": "#FFC23C", "color": "FFC23C" }
+          ]
+        },
+        {
+          "type": "color_grid",
+          "h": 1.25,
+          "cols": 4,
+          "cardH": 1.2,
+          "items": [
+            { "label": "标题 NAVY", "rgb": "R31 G41 B55",   "hex": "#1F2937", "color": "1F2937" },
+            { "label": "正文主色",  "rgb": "R55 G65 B81",   "hex": "#374151", "color": "374151" },
+            { "label": "次要文字",  "rgb": "R75 G85 B99",   "hex": "#4B5563", "color": "4B5563" },
+            { "label": "弱化文字",  "rgb": "R107 G114 B128", "hex": "#6B7280", "color": "6B7280" }
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.5,
+          "text": "文字颜色参考：#1F2937（标题）/ #374151（正文）/ #4B5563（次要）/ #6B7280（弱化·Source·脚注）",
+          "scheme": "orange"
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "title": "淡彩卡片配色",
+      "source": "配色实测自《VB数字人分享.pptx》",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 0.55,
+          "text": "淡彩卡片用于 card_grid / three_column / two_column 组件：浅色底 + 顶部 0.05in 品牌色条，bar 色同时作为卡片标题色。"
+        },
+        {
+          "type": "color_grid",
+          "h": 1.75,
+          "cols": 7,
+          "cardH": 1.7,
+          "items": [
+            { "label": "orange", "rgb": "R255 G242 B224", "hex": "#FFF2E0", "bg": "FFF2E0", "color": "F7931E" },
+            { "label": "blue",   "rgb": "R232 G238 B250", "hex": "#E8EEFA", "bg": "E8EEFA", "color": "2F6BFF" },
+            { "label": "purple", "rgb": "R238 G232 B250", "hex": "#EEE8FA", "bg": "EEE8FA", "color": "7B61FF" },
+            { "label": "green",  "rgb": "R234 G245 B236", "hex": "#EAF5EC", "bg": "EAF5EC", "color": "4CA86F" },
+            { "label": "red",    "rgb": "R254 G234 B229", "hex": "#FEEAE5", "bg": "FEEAE5", "color": "E63E31" },
+            { "label": "yellow", "rgb": "R255 G246 B219", "hex": "#FFF6DB", "bg": "FFF6DB", "color": "FFC23C" },
+            { "label": "cream",  "rgb": "R255 G250 B240", "hex": "#FFFAF0", "bg": "FFFAF0", "color": "1F2937" }
+          ]
+        },
+        {
+          "type": "bullets",
+          "h": 1.7,
+          "items": [
+            "同一页卡片配色不超过 3 种，按信息分组取色",
+            "cream（NAVY bar）用于中性 / 说明类内容",
+            "红色仅用于风险警示，绿色用于正向指标",
+            "卡底与 bar 色一一对应，禁止混搭"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "num": "03",
+      "title": "图表与组件",
+      "subtitle": "Chart & Components"
+    },
+    {
+      "type": "content",
+      "title": "图表色彩参考",
+      "source": "FusionBank 品牌模板 · v1.0",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 0.55,
+          "text": "图表按数据系列取色：单系列用主橙，多系列按下列顺序循环。"
+        },
+        {
+          "type": "color_grid",
+          "h": 1.55,
+          "cols": 6,
+          "cardH": 1.5,
+          "items": [
+            { "label": "系列 1", "rgb": "R247 G147 B30", "hex": "#F7931E", "color": "F7931E" },
+            { "label": "系列 2", "rgb": "R47 G107 B255", "hex": "#2F6BFF", "color": "2F6BFF" },
+            { "label": "系列 3", "rgb": "R123 G97 B255", "hex": "#7B61FF", "color": "7B61FF" },
+            { "label": "系列 4", "rgb": "R43 G196 B179", "hex": "#2BC4B3", "color": "2BC4B3" },
+            { "label": "系列 5", "rgb": "R76 G168 B111", "hex": "#4CA86F", "color": "4CA86F" },
+            { "label": "警示",   "rgb": "R230 G62 B49",  "hex": "#E63E31", "color": "E63E31" }
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.5,
+          "text": "图表色彩参考：#F7931E / #2F6BFF / #7B61FF / #2BC4B3 / #4CA86F + 警示 #E63E31",
+          "scheme": "blue"
+        },
+        {
+          "type": "bullets",
+          "h": 1.6,
+          "items": [
+            "单系列图表：主橙 + 同色深浅（叠加 FF6B00 / FFC23C）",
+            "多系列图表：最多 6 个系列，超过时改用分面",
+            "红色 #E63E31 仅用于负向 / 预警系列，不作常规取色"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "title": "表格样式参考",
+      "source": "FusionBank 品牌模板 · v1.0",
+      "headers": ["样式特性", "实现方式", "适用场景"],
+      "col_x": [0.5, 3.2, 7.2],
+      "col_w": [2.7, 4.0, 5.6],
+      "aligns": ["L", "L", "L"],
+      "row_h": 0.7,
+      "rows": [
+        ["NAVY 表头", "1F2937 底 + 白字 12pt 加粗", "所有数据表默认表头"],
+        ["斑马纹", "奇数行 F3F4F6 浅灰底", "5 行以上多行数据"],
+        ["左侧色条", "0.06in 宽，按行取品牌色", "行分类 / 状态标记"],
+        ["行分隔线", "E5E7EB 0.5pt 细线", "密集表格辅助阅读"],
+        ["强调单元格", "文字加粗 / 变色 options", "关键数字突出"]
+      ],
+      "conclusion": "表格默认等宽分列，可通过 col_x / col_w 自定义列宽；左色条颜色可按行指定。"
+    },
+    {
+      "type": "content",
+      "title": "指标条与组件样式",
+      "source": "FusionBank 品牌模板 · v1.0",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "h": 0.55,
+          "text": "KPI 指标条：数值（bar 色 16pt 加粗）+ 标签（正文色 11pt），浅彩底 + bar 色描边。"
+        },
+        {
+          "type": "kpi",
+          "h": 0.8,
+          "items": [
+            ["99.99%", "系统可用性", "green"],
+            ["1.2s", "平均响应时间", "blue"],
+            ["300+", "企业客户数", "orange"],
+            ["TOP 1", "行业份额", "purple"]
+          ]
+        },
+        {
+          "type": "bullets",
+          "h": 2.6,
+          "items": [
+            "kpi：一行最多 4-5 个指标，数值用 bar 色强调",
+            "callout：底部通栏结论条，圆形图标 + 淡彩底",
+            "card_grid：2-3 列淡彩卡片，顶部色条 + 标题 + 描述",
+            "stepFlow / timeline：圆形序号节点 + 品牌色连接线",
+            "quote：左侧橙色大引号块 + 22pt 斜体引述"
+          ]
+        },
+        {
+          "type": "callout",
+          "h": 0.5,
+          "text": "组件用色一律取 CARD_SCHEMES 与主题色，禁止使用色板外颜色。",
+          "scheme": "green"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "title": "结语",
+      "source": "FusionBank 品牌模板 · v1.0",
+      "quote": "用统一的品牌语言承载每一次汇报 — 橙色竖条、淡彩卡片与 NAVY 文字，共同构成 FusionBank 的视觉资产。",
+      "author": "FusionBank 品牌设计"
+    },
+    {
+      "type": "closing",
+      "tagline": "FusionBank 品牌模板 · pptx-writer",
+      "contact": "tyrzhang@tencent.com"
+    }
+  ]
+}
