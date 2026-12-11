@@ -47,6 +47,7 @@ Read `guides/skill-development-guide.md` before your first skill. It covers when
 |-------|-------------|
 | pptx-writer (skills/design/) | Create, edit, and read .pptx/.potx presentations with a pluggable brand/scenario template system (9 templates) |
 | html-pptx-writer (skills/design/) | Presentation decks as a single self-contained HTML file — same 9 templates, keyboard navigation, print-to-PDF, zero dependencies |
+| cleaning-up-code (skills/development/) | Dead-weight cleanup for any language — unused imports/symbols, debug leftovers, commented-out code, stale comments — via a dynamic-reference screen, graded report, explicit confirmation gate, cascade re-scan, and build/test verification |
 
 ## Migrated skills (`.claude/skills/`)
 
