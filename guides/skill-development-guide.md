@@ -41,11 +41,7 @@ Skip this stage only for trivially mechanical skills (a single script invocation
 
 ## Stage 3 — Scaffold
 
-```bash
-scripts/new_skill.sh <name>
-```
-
-This creates `<name>/SKILL.md` from the template with TODO markers. Naming rules are enforced by the script — see the rules tables below.
+Create the skill directory and an empty `SKILL.md` by hand. Naming rules are enforced by the validator — see the rules tables below.
 
 ## Stage 4 — Draft
 
@@ -113,7 +109,7 @@ scripts/install.sh        # symlink all repo skills into ~/.claude/skills/
 
 ## Rules tables
 
-**Naming** (enforced: `new_skill.sh` on create, validator on every run)
+**Naming** (enforced by the validator on every run)
 
 | Rule | Value |
 |------|-------|

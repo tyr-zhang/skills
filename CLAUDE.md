@@ -3,7 +3,7 @@
 Personal Claude Code skill library and skill-development workspace. Two skill scopes live here:
 
 - **Library skills** — daily-use skills, installed into `~/.claude/skills/` via `scripts/install.sh`. Two accepted locations: flat top-level `<name>/` directories, or categorized `skills/<category>/<skill>/` directories (category = one of development / design / office / infrastructure; a skill's category follows what the skill *does*, not its output format). The repository is the single source of truth; never edit `~/.claude/skills/` directly.
-- **Migrated skills** — `.claude/skills/`, project-scoped skills imported from the internal skills-master toolchain. CI validates them like any other skill; they are not scaffold-managed (do not regenerate or rename them through `new_skill.sh`).
+- **Migrated skills** — `.claude/skills/`, project-scoped skills imported from the internal skills-master toolchain. CI validates them like any other skill; they are not scaffold-managed (keep their original structure).
 
 The main body of this document is the **skill development lifecycle**. Follow it for every new or edited skill; `guides/` holds the expanded detail.
 
@@ -38,13 +38,13 @@ The recorded failures are the specification; the skill's job is to eliminate exa
 
 ### Stage 3 — Scaffold
 
-Always `scripts/new_skill.sh <name>` — never hand-create the structure. The script enforces naming:
+Create the skill directory and an empty `SKILL.md` by hand. Naming rules (enforced again by the validator at Stage 6):
 
 - Directory name == frontmatter `name`
 - Lowercase letters/digits, single hyphens between segments, 1–64 chars, starts with a letter
 - Action-oriented, gerund preferred (`processing-pdfs`, not `pdf-helper`)
 
-**Gate: scaffold created by the script, not by hand.**
+**Gate: directory named per the rules above.**
 
 ### Stage 4 — Draft
 
@@ -92,4 +92,3 @@ Any edit — wording sharpening, loophole closing, scope change — re-enters th
 
 - Rules tables, good/bad description examples: `guides/skill-development-guide.md`
 - Pre-publish checklist: `guides/review-checklist.md`
-- Scaffold template: `templates/skill-template/SKILL.md`

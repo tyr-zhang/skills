@@ -20,8 +20,8 @@ scripts/install.sh --remove <name>   # uninstall one skill
 ## Creating a skill
 
 ```bash
-scripts/new_skill.sh my-skill-name    # scaffold from the template
-# ... follow guides/skill-development-guide.md (7-stage lifecycle) ...
+mkdir -p skills/development/my-skill-name   # create the directory (flat <name>/ also works)
+# ... write SKILL.md; follow guides/skill-development-guide.md (7-stage lifecycle) ...
 scripts/validate_skills.sh my-skill-name
 scripts/install.sh my-skill-name
 ```
@@ -33,11 +33,10 @@ Read `guides/skill-development-guide.md` before your first skill. It covers when
 | Path | Purpose |
 |------|---------|
 | `<name>/` | One library skill per directory (flat layout, must contain `SKILL.md`). |
-| `skills/<category>/<skill>/` | Categorized library skills (dev / design / docs / writing). |
+| `skills/<category>/<skill>/` | Categorized library skills (development / design / office / infrastructure). |
 | `.claude/skills/` | Project-scoped skills migrated from the internal skills-master toolchain. |
 | `guides/skill-development-guide.md` | The standard development lifecycle. |
 | `guides/review-checklist.md` | Pre-publish review gates. |
-| `templates/skill-template/` | Skeleton used by `new_skill.sh`. |
 | `scripts/` | Repo tooling + shared runtime library (`scripts/lib/`). |
 | `.github/workflows/validate.yml` | CI — validates every push/PR. |
 
@@ -47,7 +46,6 @@ Read `guides/skill-development-guide.md` before your first skill. It covers when
 |-------|-------------|
 | pptx-writer (skills/design/) | Create, edit, and read .pptx/.potx presentations with a pluggable brand/scenario template system (9 templates) |
 | html-pptx-writer (skills/design/) | Presentation decks as a single self-contained HTML file — same 9 templates, keyboard navigation, print-to-PDF, zero dependencies |
-| cleaning-up-code (skills/development/) | Dead-weight cleanup for any language — unused imports/symbols, debug leftovers, commented-out code, stale comments — via a dynamic-reference screen, graded report, explicit confirmation gate, cascade re-scan, and build/test verification |
 | agent-pwd (skills/infrastructure/) | Run actions with stored credentials (SSH, SQL, Redis, env injection, web form fill) through the agent-pwd credential-proxy CLI without ever seeing plaintext secrets |
 
 ## Migrated skills (`.claude/skills/`)
