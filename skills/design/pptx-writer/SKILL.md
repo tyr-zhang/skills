@@ -1,12 +1,11 @@
 ---
 name: pptx-writer
-description: "创建、编辑、阅读 .pptx/.potx 演示文稿，内置可插拔品牌/场景模板体系。当用户要求「做PPT/写PPT/生成PPT/做一份演示文稿/制作幻灯片/汇报PPT/pitch deck/presentation/slides」，或需要创建、编辑、提取 .pptx/.potx 内容时使用——即使用户没有明确提到模板，创建新 deck 时也应根据内容自动选择模板（显式指定 > 品牌匹配 > 内容驱动 > 内置 default 模板族）。Do NOT use for: Word/Excel 等非 PPTX 文档；FusionBank 品牌定制 PPT（由 fusionbank-pptx 技能处理）；从 PPT 原文件制作可复用 .potx 模板资产（由 ppt-template-generator 技能处理）。"
+description: "Create, edit, and read .pptx/.potx presentations with a pluggable brand/scenario template system. Use when the user asks to make a PPT, write a deck, generate a presentation, build slides, prepare a report deck or pitch deck, or needs to create, edit, or extract .pptx/.potx content — even without naming a template: when creating a new deck, pick the template automatically (explicit choice > brand match > content-driven > built-in default family). Do NOT use for: non-PPTX documents such as Word/Excel; FusionBank-branded custom decks (handled by the fusionbank-pptx skill); or turning an existing PPT file into reusable .potx template assets (handled by the ppt-template-generator skill)."
 license: Proprietary. LICENSE.txt has complete terms
 metadata:
   pattern: pipeline
   author: tyrzhang
   version: 1.0.0
-trigger-words: "做PPT、写PPT、生成PPT、做个PPT、PPTX文件、演示文稿、幻灯片、汇报PPT、路演PPT、pitch deck、create presentation、make slides、用模板做PPT"
 ---
 
 # PPTX Writing Skill (Pluggable Template System)
