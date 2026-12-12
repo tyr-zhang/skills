@@ -4,9 +4,9 @@
  *
  * Shared layout engine for html-pptx-writer. Consumes the SAME content.json
  * schema and template meta.json files as pptx-writer, including the extended
- * ones: all 16 slide types (cover/agenda/section/content/two_column/three_column/
- * data/kpi/timeline/team/comparison/chart/quote/image_text/full_image/closing)
- * and the 8 rich content
+ * ones: all 18 slide types (cover/agenda/section/content/two_column/three_column/
+ * data/kpi/timeline/team/comparison/chart/quote/image_text/full_image/diagram/
+ * poster/closing) and the 8 rich content
  * block sub-types (paragraph/bullets/callout/card_grid/color_grid/icon_grid/kpi/
  * step_flow) so deck structure stays consistent with pptx-writer's output.
  *
@@ -269,6 +269,17 @@ function baseCss(th) {
 .t-scrim { background: linear-gradient(to top, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.30) 42%, rgba(0,0,0,0) 78%); }
 .t-imgcap { font-size: 13px; color: rgba(255,255,255,0.85); }
 
+/* diagram */
+.dg-layer { position: absolute; pointer-events: none; }
+.dg-node { display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px 10px;
+  border-radius: 8px; background: #${c.surface}; border: 1.5px solid #${c.primary}; font-weight: 600; line-height: 1.3; }
+.slide.dark .dg-node { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.30); }
+.dg-external { background: transparent; border: 1.5px dashed #${c.muted}; color: #${c.muted}; }
+.slide.dark .dg-external { border-color: rgba(255,255,255,0.25); }
+.dg-bare { background: transparent; border: none; }
+.dg-elabel { font-size: 12px; fill: #${c.muted}; font-family: ${th.fBody}; font-style: italic; }
+.slide.dark .dg-elabel { fill: #${c.mutedDark}; }
+
 /* callout banner */
 .t-callout { border-radius: 10px; display: flex; align-items: center; padding: 0 24px; }
 
@@ -362,6 +373,369 @@ function bulletsHtml(items, x, y, w, rowH) {
     cy += rowH;
   });
   return out;
+}
+
+/* ---------- diagram + poster (declarative topology → deterministic solver) ---------- */
+
+/** Normalize + degrade a diagram/poster definition. Never throws; warns once per defect. */
+function normalizeDiagram(def, forcedLayout) {
+  const warn = (m) => console.warn("diagram: " + m);
+  let layout = forcedLayout;
+  if (!layout) {
+    if (["layers", "pipeline", "flow"].includes(def.layout)) layout = def.layout;
+    else { warn(`unknown layout "${def.layout || ""}", using pipeline`); layout = "pipeline"; }
+  }
+  const nodes = [];
+  const seen = new Set();
+  (def.nodes || []).forEach((n) => {
+    if (!n || typeof n !== "object" || !n.id) { warn("node without id dropped"); return; }
+    if (seen.has(n.id)) { warn(`duplicate node id "${n.id}", keeping first occurrence`); return; }
+    seen.add(n.id);
+    let kind = n.kind || "default";
+    if (!["default", "store", "external", "decision"].includes(kind)) { warn(`unknown kind "${kind}", using default`); kind = "default"; }
+    let lane = 0;
+    if (n.lane !== undefined) {
+      lane = Math.round(Number(n.lane));
+      if (!Number.isFinite(lane)) { warn(`invalid lane on "${n.id}", using 0`); lane = 0; }
+      else if (lane < 0) { warn(`lane ${lane} < 0, clamped to 0`); lane = 0; }
+      else if (lane > 2) { warn(`lane ${lane} > 2, clamped to 2`); lane = 2; }
+    }
+    nodes.push({ id: String(n.id), label: String(n.label || ""), lane, kind });
+  });
+  const edges = [];
+  (def.edges || []).forEach((e) => {
+    if (!e || !e.from || !e.to) { warn("edge missing from/to, dropped"); return; }
+    if (!seen.has(String(e.from)) || !seen.has(String(e.to))) { warn(`edge ${e.from}->${e.to} references unknown node, dropped`); return; }
+    if (String(e.from) === String(e.to)) { warn(`self-edge on "${e.from}" dropped`); return; }
+    edges.push({ from: String(e.from), to: String(e.to), label: e.label ? String(e.label) : "", style: e.style === "dashed" ? "dashed" : "solid" });
+  });
+  return { layout, nodes, edges };
+}
+
+function solveLayers(box, nodes, edges) {
+  const bands = [...new Set(nodes.map((n) => n.lane))].sort((a, b) => a - b);
+  const bandH = bands.length ? box.h / bands.length : box.h;
+  const gap = 0.025 * box.w;
+  const out = { nodes: {}, edges: [], lanes: [] };
+  bands.forEach((laneVal, bi) => {
+    const members = nodes.filter((n) => n.lane === laneVal);
+    const bandY = box.y + bi * bandH;
+    out.lanes.push({ x: box.x, y: bandY, w: box.w, h: bandH });
+    const slot = members.length ? box.w / members.length : box.w;
+    const nodeW = Math.min(slot - 2 * gap, 0.26 * box.w);
+    const nodeH = Math.min(bandH - 2 * 0.08 * bandH, 0.30 * box.h);
+    members.forEach((n, i) => {
+      out.nodes[n.id] = { ...n, x: box.x + i * slot + (slot - nodeW) / 2, y: bandY + (bandH - nodeH) / 2, w: nodeW, h: nodeH };
+    });
+  });
+  edges.forEach((e) => {
+    const A = out.nodes[e.from], B = out.nodes[e.to];
+    if (!A || !B) return;
+    let segs, labelPos;
+    if (A.lane !== B.lane) {
+      const below = B.y > A.y;
+      const p1 = { x: A.x + A.w / 2, y: below ? A.y + A.h : A.y };
+      const p2 = { x: B.x + B.w / 2, y: below ? B.y : B.y + B.h };
+      segs = [[p1.x, p1.y, p2.x, p2.y]];
+      labelPos = { x: (p1.x + p2.x) / 2 + 0.012 * box.w, y: (p1.y + p2.y) / 2, anchor: "start" };
+    } else {
+      const l2r = A.x < B.x;
+      const y = A.y + A.h / 2;
+      segs = [[l2r ? A.x + A.w : A.x, y, l2r ? B.x : B.x + B.w, y]];
+      labelPos = { x: (A.x + A.w / 2 + B.x + B.w / 2) / 2, y: y - 0.02 * box.h, anchor: "middle" };
+    }
+    out.edges.push({ ...e, segs, labelPos });
+  });
+  return out;
+}
+
+function solvePipeline(box, nodes, edges) {
+  const main = nodes.filter((n) => n.lane !== 1);
+  const byp = nodes.filter((n) => n.lane === 1);
+  const out = { nodes: {}, edges: [], lanes: [] };
+  const gap = 0.02 * box.w, nodeH = 0.24 * box.h;
+  const rowMainY = box.y + (byp.length ? 0.66 : 0.5) * box.h;
+  const rowBypY = box.y + 0.26 * box.h;
+  const mslot = box.w / Math.max(main.length, 1);
+  const mw = Math.min(mslot - 2 * gap, 0.26 * box.w);
+  const mainIdx = new Map();
+  main.forEach((n, i) => {
+    mainIdx.set(n.id, i);
+    out.nodes[n.id] = { ...n, x: box.x + i * mslot + (mslot - mw) / 2, y: rowMainY - nodeH / 2, w: mw, h: nodeH };
+  });
+  const bslot = box.w / Math.max(byp.length, 1);
+  const bw = Math.min(bslot - 2 * gap, 0.26 * box.w);
+  byp.forEach((n, i) => {
+    out.nodes[n.id] = { ...n, x: box.x + i * bslot + (bslot - bw) / 2, y: rowBypY - nodeH / 2, w: bw, h: nodeH };
+  });
+  edges.forEach((e) => {
+    const A = out.nodes[e.from], B = out.nodes[e.to];
+    if (!A || !B) return;
+    const aByp = A.lane === 1, bByp = B.lane === 1;
+    let style = e.style, segs, labelPos;
+    if (!aByp && !bByp) {
+      const ia = mainIdx.get(e.from), ib = mainIdx.get(e.to);
+      if (ia !== undefined && ib !== undefined && Math.abs(ia - ib) === 1) {
+        const l2r = ia < ib;
+        segs = [[l2r ? A.x + A.w : A.x, rowMainY, l2r ? B.x : B.x + B.w, rowMainY]];
+        labelPos = { x: (A.x + A.w + B.x) / 2, y: rowMainY - nodeH / 2 - 0.055 * box.h, anchor: "middle" };
+      } else {
+        const underY = Math.min(rowMainY + nodeH / 2 + 0.08 * box.h, box.y + box.h - 0.02 * box.h);
+        const xa = A.x + A.w / 2, xb = B.x + B.w / 2;
+        segs = [[xa, A.y + A.h, xa, underY], [xa, underY, xb, underY], [xb, underY, xb, B.y + B.h]];
+        labelPos = { x: (xa + xb) / 2, y: Math.min(underY + 0.02 * box.h, box.y + box.h - 4), anchor: "middle" };
+      }
+    } else if (aByp !== bByp) {
+      if (aByp) segs = [[A.x + A.w / 2, A.y + A.h, B.x + B.w / 2, B.y]];
+      else segs = [[B.x + B.w / 2, B.y + B.h, A.x + A.w / 2, A.y]];
+      if (style !== "solid") style = "dashed"; // bypass edges default to dashed
+      labelPos = { x: (segs[0][0] + segs[0][2]) / 2 + 0.012 * box.w, y: (segs[0][1] + segs[0][3]) / 2, anchor: "start" };
+    } else {
+      const l2r = A.x < B.x;
+      const y = A.y + A.h / 2;
+      segs = [[l2r ? A.x + A.w : A.x, y, l2r ? B.x : B.x + B.w, y]];
+      labelPos = { x: (A.x + A.w / 2 + B.x + B.w / 2) / 2, y: y - 0.02 * box.h, anchor: "middle" };
+    }
+    out.edges.push({ from: e.from, to: e.to, label: e.label, style, segs, labelPos });
+  });
+  return out;
+}
+
+function solveFlow(box, nodes, edges) {
+  const indeg = new Map(nodes.map((n) => [n.id, 0]));
+  const adj = new Map(nodes.map((n) => [n.id, []]));
+  edges.forEach((e) => { adj.get(e.from).push(e.to); indeg.set(e.to, indeg.get(e.to) + 1); });
+  const level = new Map();
+  const q = nodes.filter((n) => indeg.get(n.id) === 0).map((n) => n.id);
+  q.forEach((id) => level.set(id, 0));
+  let maxLevel = 0, processed = 0;
+  while (q.length) {
+    const id = q.shift();
+    processed++;
+    adj.get(id).forEach((to) => {
+      const cand = level.get(id) + 1;
+      if (!level.has(to) || cand > level.get(to)) level.set(to, cand);
+      maxLevel = Math.max(maxLevel, level.get(to));
+      indeg.set(to, indeg.get(to) - 1);
+      if (indeg.get(to) === 0) q.push(to);
+    });
+  }
+  if (processed < nodes.length) {
+    console.warn("diagram: cycle detected in flow layout, linearizing leftover nodes");
+    nodes.forEach((n) => { if (!level.has(n.id)) { level.set(n.id, maxLevel + 1); maxLevel = Math.max(maxLevel, maxLevel + 1); } });
+  }
+  const L = maxLevel + 1;
+  const colW = box.w / L;
+  const out = { nodes: {}, edges: [], lanes: [] };
+  const vGap = 0.05 * box.h;
+  const levels = [];
+  for (let j = 0; j < L; j++) levels.push(nodes.filter((n) => level.get(n.id) === j));
+  levels.forEach((members, j) => {
+    const m = members.length;
+    if (!m) return;
+    const nodeH = Math.min(0.20 * box.h, (0.9 * (box.h - (m - 1) * vGap)) / m);
+    const stackH = m * nodeH + (m - 1) * vGap;
+    const stackTop = box.y + (box.h - stackH) / 2;
+    members.forEach((n, i) => {
+      out.nodes[n.id] = { ...n, x: box.x + j * colW + colW * 0.08, y: stackTop + i * (nodeH + vGap), w: colW * 0.84, h: nodeH };
+    });
+  });
+  // decision branch exit order: upper target exits via top vertex, lower via bottom vertex
+  const exitMap = new Map();
+  nodes.filter((n) => n.kind === "decision").forEach((d) => {
+    const outs = edges.filter((e) => e.from === d.id && out.nodes[e.to]);
+    if (outs.length > 2) console.warn(`diagram: decision "${d.id}" has ${outs.length} outgoing edges; exits centered`);
+    if (outs.length === 2) {
+      const sorted = outs.slice().sort((a, b) => {
+        const la = level.get(a.to) - level.get(b.to);
+        if (la) return la;
+        return out.nodes[a.to].y - out.nodes[b.to].y;
+      });
+      exitMap.set(d.id, sorted.map((e) => e.to));
+    }
+  });
+  edges.forEach((e) => {
+    const A = out.nodes[e.from], B = out.nodes[e.to];
+    if (!A || !B) return;
+    const jA = level.get(e.from), jB = level.get(e.to);
+    let segs, labelPos;
+    const exits = exitMap.get(e.from);
+    const k = exits ? exits.indexOf(e.to) : -1;
+    if (k >= 0) {
+      // decision branch: exit via top (k=0) or bottom (k=1) vertex, then horizontal into the target
+      const vx = A.x + A.w / 2;
+      const vy = k === 0 ? A.y : A.y + A.h;
+      const tCy = B.y + B.h / 2;
+      segs = [[vx, vy, vx, tCy], [vx, tCy, B.x, tCy]];
+      labelPos = { x: (vx + B.x) / 2, y: tCy - 0.02 * box.h, anchor: "middle" };
+    } else if (jB === jA + 1 && Math.abs(A.y + A.h / 2 - (B.y + B.h / 2)) < 0.02 * box.h) {
+      segs = [[A.x + A.w, A.y + A.h / 2, B.x, B.y + B.h / 2]];
+      labelPos = { x: (A.x + A.w + B.x) / 2, y: A.y + A.h / 2 - 0.02 * box.h, anchor: "middle" };
+    } else if (jB > jA) {
+      const midX = (A.x + A.w + B.x) / 2;
+      segs = [[A.x + A.w, A.y + A.h / 2, midX, A.y + A.h / 2], [midX, A.y + A.h / 2, midX, B.y + B.h / 2], [midX, B.y + B.h / 2, B.x, B.y + B.h / 2]];
+      labelPos = { x: (A.x + A.w + midX) / 2, y: A.y + A.h / 2 - 0.02 * box.h, anchor: "middle" };
+    } else {
+      const lowY = Math.min(Math.max(A.y + A.h, B.y + B.h) + 0.05 * box.h, box.y + box.h - 0.02 * box.h);
+      const xa = A.x + A.w / 2, xb = B.x + B.w / 2;
+      segs = [[xa, A.y + A.h, xa, lowY], [xa, lowY, xb, lowY], [xb, lowY, xb, B.y + B.h]];
+      labelPos = { x: (xa + xb) / 2, y: Math.min(lowY + 0.02 * box.h, box.y + box.h - 4), anchor: "middle" };
+    }
+    out.edges.push({ from: e.from, to: e.to, label: e.label, style: e.style, segs, labelPos });
+  });
+  return out;
+}
+
+let dgSeq = 0; // unique marker ids: all slides share one DOM
+
+/** SVG layer: edges (marker arrowhead on the path end), store cylinders, decision diamonds, edge labels. */
+function diagramSvg(vw, vh, geom, th) {
+  const id = `dgA${++dgSeq}`;
+  let svg = `<svg width="${vw}" height="${vh}" viewBox="0 0 ${vw} ${vh}">`;
+  svg += `<defs><marker id="${id}" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#${th.c.muted}"/></marker></defs>`;
+  const storeFill = `#${blend(th.c.bgLight, th.c.accent, 0.10)}`;
+  const decisionFill = `#${blend(th.c.bgLight, th.c.secondary, 0.12)}`;
+  Object.values(geom.nodes).forEach((nd) => {
+    if (nd.kind === "store") {
+      const ry = Math.min(nd.h * 0.18, 10);
+      svg += `<path d="M ${nd.x} ${nd.y + ry} L ${nd.x} ${nd.y + nd.h - ry} A ${nd.w / 2} ${ry} 0 0 0 ${nd.x + nd.w} ${nd.y + nd.h - ry} L ${nd.x + nd.w} ${nd.y + ry}" fill="${storeFill}" stroke="#${th.c.accent}" stroke-width="1.5"/>`;
+      svg += `<ellipse cx="${nd.x + nd.w / 2}" cy="${nd.y + ry}" rx="${nd.w / 2}" ry="${ry}" fill="${storeFill}" stroke="#${th.c.accent}" stroke-width="1.5"/>`;
+    } else if (nd.kind === "decision") {
+      const cx = nd.x + nd.w / 2, cy = nd.y + nd.h / 2;
+      svg += `<polygon points="${cx},${nd.y} ${nd.x + nd.w},${cy} ${cx},${nd.y + nd.h} ${nd.x},${cy}" fill="${decisionFill}" stroke="#${th.c.secondary}" stroke-width="1.5"/>`;
+    }
+  });
+  geom.edges.forEach((e) => {
+    const d = e.segs.map((s, i) => `${i === 0 ? "M" : "L"} ${s[0]} ${s[1]} L ${s[2]} ${s[3]}`).join(" ");
+    const dash = e.style === "dashed" ? ' stroke-dasharray="6 4"' : "";
+    svg += `<path d="${d}" fill="none" stroke="#${th.c.muted}" stroke-width="1.5"${dash} marker-end="url(#${id})"/>`;
+  });
+  geom.edges.forEach((e) => {
+    if (e.label) svg += `<text class="dg-elabel" x="${e.labelPos.x}" y="${e.labelPos.y}" text-anchor="${e.labelPos.anchor}">${esc(e.label)}</text>`;
+  });
+  svg += "</svg>";
+  return svg;
+}
+
+function renderDiagram(s, ctx) {
+  const { th } = ctx;
+  let inner = kickerEl(ctx, s) + textEl(M, M, W, 44, "t-title t-head", esc(s.title || ""));
+  const notes = [s.title || ""];
+  const g = normalizeDiagram(s);
+  const box = { x: M, y: M + 96, w: W, h: CANVAS_H - (M + 96) - 56 - (s.source ? 26 : 0) };
+  const geom = g.layout === "layers" ? solveLayers(box, g.nodes, g.edges)
+    : g.layout === "flow" ? solveFlow(box, g.nodes, g.edges)
+    : solvePipeline(box, g.nodes, g.edges);
+  if (g.layout === "layers") {
+    geom.lanes.forEach((ln, i) => {
+      inner += shapeEl(ln.x, ln.y, ln.w, ln.h, "", `background:#${blend(th.c.bgLight, th.c.primary, 0.06 + i * 0.06)};border-radius:10px;`);
+    });
+  }
+  inner += `<div class="dg-layer" data-el="diagram" style="left:0;top:0;width:${CANVAS_W}px;height:${CANVAS_H}px;pointer-events:none;">${diagramSvg(CANVAS_W, CANVAS_H, geom, th)}</div>`;
+  Object.values(geom.nodes).forEach((nd) => {
+    const cls = nd.kind === "external" ? "dg-node dg-external"
+      : (nd.kind === "store" || nd.kind === "decision") ? "dg-node dg-bare"
+      : "dg-node";
+    inner += `<div class="${cls}" data-el="text" data-node-id="${esc(nd.id)}" style="left:${nd.x}px;top:${nd.y}px;width:${nd.w}px;height:${nd.h}px;">${esc(nd.label)}</div>`;
+    notes.push(nd.label);
+  });
+  geom.edges.forEach((e) => { if (e.label) notes.push(e.label); });
+  if (s.source) inner += textEl(M, CANVAS_H - M - 26, W, 22, "t-note", esc("Source: " + s.source));
+  inner += pageChrome(ctx, false);
+  return { html: `<section class="slide" data-notes="${esc(notes.join("\n"))}">${inner}</section>` };
+}
+
+function posterBlock(b, box, ctx) {
+  const { th } = ctx;
+  const warnBudget = (what) => console.warn(`poster: ${what} exceeds its region budget, trimming`);
+  let inner = "";
+  if (!b || !b.type) return inner;
+  if (b.type === "kpi") {
+    let items = b.items || [];
+    if (items.length > 4) { warnBudget("kpi items"); items = items.slice(0, 4); }
+    const n = Math.max(items.length, 1);
+    const cw = (box.w - (n - 1) * 16) / n;
+    items.forEach((it, i) => {
+      const x = i * (cw + 16);
+      inner += shapeEl(x, 0, cw, box.h, "t-kpi");
+      inner += textEl(x + 20, box.h * 0.08, cw - 40, box.h * 0.5, "k-value", esc(it[0]));
+      inner += textEl(x + 20, box.h * 0.58, cw - 40, box.h * 0.3, "k-label", esc(it[1] || ""));
+    });
+  } else if (b.type === "bullets") {
+    let items = b.items || [];
+    if (items.length > 6) { warnBudget("bullet items"); items = items.slice(0, 6); }
+    const rowH = Math.min(48, Math.max(30, (box.h - 12) / Math.max(items.length, 1)));
+    inner += bulletsHtml(items, 0, 6, box.w, rowH);
+  } else if (b.type === "text") {
+    let text = String(b.text || "");
+    if (text.length > 240) { warnBudget("text"); text = text.slice(0, 240); }
+    inner += textEl(0, 0, box.w, box.h, "", esc(text), "line-height:1.45;");
+  } else if (b.type === "callout") {
+    const col = th.scheme(b.scheme);
+    inner += shapeEl(0, 0, box.w, box.h, "t-callout", `background:${hexRgba(col, 0.14)};border-left:5px solid #${col};`);
+    let text = String(b.text || "");
+    if (text.length > 240) { warnBudget("callout text"); text = text.slice(0, 240); }
+    inner += textEl(24, 0, box.w - 48, box.h, "", esc(text), `line-height:${box.h}px;color:#${col};font-weight:600;`);
+  } else if (b.type === "pipeline") {
+    const g = normalizeDiagram(b, "pipeline");
+    if (g.nodes.length > 4) { warnBudget("pipeline nodes"); g.nodes = g.nodes.slice(0, 4); }
+    const geom = solvePipeline({ x: 0, y: 0, w: box.w, h: box.h }, g.nodes, g.edges);
+    inner += `<div class="dg-layer" data-el="diagram" style="left:0;top:0;width:${box.w}px;height:${box.h}px;pointer-events:none;">${diagramSvg(box.w, box.h, geom, th)}</div>`;
+    Object.values(geom.nodes).forEach((nd) => {
+      const cls = nd.kind === "external" ? "dg-node dg-external"
+      : (nd.kind === "store" || nd.kind === "decision") ? "dg-node dg-bare"
+      : "dg-node";
+      inner += `<div class="${cls}" data-el="text" data-node-id="${esc(nd.id)}" style="left:${nd.x}px;top:${nd.y}px;width:${nd.w}px;height:${nd.h}px;">${esc(nd.label)}</div>`;
+    });
+  } else if (b.type === "image") {
+    const imgObj = typeof b.src === "string" ? { src: b.src, fit: b.fit, caption: b.caption } : b.src || {};
+    const uri = resolveImageAsset(imgObj.src, ctx);
+    const fit = imgObj.fit === "contain" ? "contain" : "cover";
+    const caption = imgObj.caption || "";
+    const ih = box.h - (caption ? 24 : 0);
+    if (uri) inner += imgEl(0, 0, box.w, ih, uri, fit, "t-photo");
+    else inner += shapeEl(0, 0, box.w, ih, "t-card");
+    if (caption) inner += textEl(0, ih + 4, box.w, 20, "t-note", esc(caption));
+  }
+  return inner;
+}
+
+function renderPoster(s, ctx) {
+  const { th, deck } = ctx;
+  const BAND = Math.round(0.16 * CANVAS_H), FOOT = Math.round(0.05 * CANVAS_H);
+  let inner = "";
+  const bandText = isDark(th.c.primary) ? th.c.textDark : th.c.bgDark;
+  inner += shapeEl(0, 0, CANVAS_W, BAND, "", `background:#${th.c.primary};`);
+  inner += textEl(M, 16, 900, 62, "po-title", esc(s.title || ""), `color:#${bandText};font-family:${th.fHead};font-weight:700;font-size:${Math.round(th.h1 * 1.02)}px;line-height:1.12;`);
+  if (s.subtitle) inner += textEl(M, 84, 900, 28, "", esc(s.subtitle), `color:${hexRgba(bandText, 0.8)};font-size:${Math.max(th.body, 14)}px;`);
+  if (s.meta) inner += textEl(CANVAS_W - M - 380, 50, 380, 28, "", esc(s.meta), `color:#${th.c.accent};text-align:right;font-weight:600;font-size:14px;`);
+  inner += shapeEl(0, BAND, CANVAS_W, 6, "", `background:#${th.c.accent};`);
+  const footText = s.footer || deck.footer || "";
+  inner += shapeEl(0, CANVAS_H - FOOT, CANVAS_W, FOOT, "", `background:#${th.c.ghost};`);
+  if (footText) inner += textEl(M, CANVAS_H - FOOT + 8, 950, 22, "t-pagefoot", esc(footText));
+  const free = { x: 8, y: BAND + 10, w: CANVAS_W - 16, h: CANVAS_H - FOOT - 10 - (BAND + 10) };
+  const noteParts = [];
+  let regionCount = 0;
+  (s.regions || []).forEach((r) => {
+    if (regionCount >= 6) { console.warn("poster: more than 6 regions, extra dropped"); return; }
+    regionCount++;
+    let rx = (Number(r.x) || 0) * CANVAS_W, ry = (Number(r.y) || 0) * CANVAS_H;
+    let rw = (Number(r.w) || 0) * CANVAS_W, rh = (Number(r.h) || 0) * CANVAS_H;
+    if (ry < free.y) { console.warn("poster: region reaches into the header band, clamped"); rh -= free.y - ry; ry = free.y; }
+    if (ry + rh > free.y + free.h) { console.warn("poster: region reaches into the footer strip, clamped"); rh = free.y + free.h - ry; }
+    if (rx < free.x) { rx = free.x; }
+    if (rx + rw > free.x + free.w) { rw = free.x + free.w - rx; }
+    inner += `<div data-el="region" style="left:${rx}px;top:${ry}px;width:${rw}px;height:${rh}px;overflow:hidden;position:absolute;">`;
+    inner += posterBlock(r.block, { x: 0, y: 0, w: rw, h: rh }, ctx);
+    inner += `</div>`;
+    if (r.block) {
+      if (r.block.type === "bullets" || r.block.type === "text" || r.block.type === "callout") {
+        noteParts.push(r.block.text || (r.block.items || []).join(" "));
+      } else if (r.block.type === "kpi") (r.block.items || []).forEach((it) => noteParts.push((it[0] || "") + " " + (it[1] || "")));
+    }
+  });
+  const notes = [s.title || "", s.subtitle || "", ...noteParts].filter(Boolean);
+  return { html: `<section class="slide" data-notes="${esc(notes.join("\n"))}">${inner}</section>` };
 }
 
 /* ---------- charts (multi-series native HTML/SVG) ---------- */
@@ -1209,6 +1583,8 @@ const RENDERERS = {
   timeline: renderTimeline,
   image_text: renderImageText,
   full_image: renderFullImage,
+  diagram: renderDiagram,
+  poster: renderPoster,
   closing: renderClosing,
 };
 

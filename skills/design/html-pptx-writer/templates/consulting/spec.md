@@ -64,6 +64,15 @@ English fallback `Inter` / `Arial`.
 - `image_text`: 50/50 split of the content area — image on `side` (default right), text/bullets on the other half; caption under the image; cover/contain fit; no text → full-width image. Coordinates: image box x0.72 (side left) / x6.865 (default right), y1.35 (+0.2 with kicker), w5.745, h = 5.05 − caption reserve (0.34) − conclusion reserve (0.55); standard content header (nav bar + action title + page number) still applies
 - `full_image`: full-bleed image page: image 0,0,13.33,7.5 at cover/contain (contain letterboxes on deep navy 1F3864); optional white overlay title/caption/Source on a bottom scrim (html gradient / stacked translucent bands, y3.15 / y5.4); no header, footer, or page number on this page
 
+### 4.6 Diagram page (diagram)
+- Declarative topology (`nodes` + `edges`) → deterministic solver, no hand-positioned shapes. Three layouts: `layers` (nodes grouped into horizontal tinted lane bands — EDF1F7 / DEEBF7 / EAF1E5, the PANEL_SCHEMES navy/blue/green panel backgrounds; square-cornered rects per the corner discipline), `pipeline` (labeled horizontal main flow with an optional bypass row above; bypass edges dashed by default), `flow` (longest-path levels left→right; decision diamonds route exits above/below, other skip edges elbow around the stack)
+- Node kinds: `default` (white fill + navy 1F3864 border) / `store` (cylinder, DEEBF7 fill + 2E74B5 border) / `external` (dashed 767676 outline, no fill) / `decision` (diamond, DEEBF7 + 2E74B5); edges 767676 at 1.25pt, solid or dashed, italic labels
+- Standard content header (nav bar + action title + kicker + page number) still applies; solver box x0.72, y1.35 (y1.55 with kicker) down to contentYBottom 6.4
+
+### 4.7 Poster page (poster)
+- Engine chrome only: header band over the top 16% of the canvas (navy 1F3864) with h1 title in white + optional subtitle + right-aligned meta in accent blue 2E74B5; 0.06in accent blue 2E74B5 divider strip under the band; footer strip over the bottom 5% (F4F6F9, muted text). No content header, no page number
+- Content = up to 6 regions positioned as canvas fractions (x/y/w/h × 13.33 × 7.5), clamped into the free area between band and footer. Region blocks: `kpi` (≤4 panel cards) / `bullets` (≤6) / `text` (≤240 chars) / `callout` (accent tint + left accent bar) / `pipeline` (≤4 nodes via the pipeline solver) / `image` (fit + caption)
+
 ## 5. Charts
 
 - Native addChart: bar (barGapWidthPct 80, relatively slim) / line (**not smoothed**, for data rigor) / pie / doughnut (holeSize 50)
@@ -80,7 +89,7 @@ English fallback `Inter` / `Arial`.
 ## 7. Samples
 
 - `examples/sample-content.json`: 20-page "template spec showcase" — cover/agenda/2 sections (design principles / color system)/15 content pages (covering charts/KPI/two-column/comparison/timeline/team/quote and all other layouts)/closing page.
-- `examples/sample-content-gallery.json` (**page style gallery**): 19-page "all layouts × charts × icons × components" quick-reference deck. Covers 9 content layouts (two-column/three-column/data/charts (bar/line/pie-doughnut)/KPI/timeline/team/comparison/quote) + the 8-key square-corner icon grid + 4-step flow + the 5-key panel swatch. Action Title discipline: titles state conclusions, not topics. The gallery includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON).
+- `examples/sample-content-gallery.json` (**page style gallery**): 25-page "all layouts × charts × icons × components" quick-reference deck. Covers 9 content layouts (two-column/three-column/data/charts (bar/line/pie-doughnut)/KPI/timeline/team/comparison/quote) + the 8-key square-corner icon grid + 4-step flow + the 5-key panel swatch. Action Title discipline: titles state conclusions, not topics. The gallery includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON), plus diagram (layers/pipeline/flow) and poster pages.
 
 ## 8. Onboarding a Real Brand
 

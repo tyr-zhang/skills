@@ -62,7 +62,7 @@ When the user provides an outline/source material, first convert it into the uni
 }
 ```
 
-Supported `type` values: `cover` | `agenda` | `section` | `content` | `two_column` | `image_text` | `full_image` | `data` | `timeline` | `comparison` | `closing` (the fields for each type are in references/content-schema.md). For a `type` outside the template's `supported_slide_types`, fall back by mapping it to `content`.
+Supported `type` values: `cover` | `agenda` | `section` | `content` | `two_column` | `image_text` | `full_image` | `diagram` | `poster` | `data` | `timeline` | `comparison` | `closing` (the fields for each type are in references/content-schema.md). For a `type` outside the template's `supported_slide_types`, fall back by mapping it to `content`.
 
 ### 4. Generation
 

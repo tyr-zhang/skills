@@ -626,6 +626,304 @@
       "caption": "Overlay title and caption on an automatic scrim"
     },
     {
+      "type": "diagram",
+      "title": "Architecture Diagram — Layered Lanes",
+      "kicker": "Gallery · Diagrams",
+      "layout": "layers",
+      "nodes": [
+        {
+          "id": "web",
+          "label": "Web client",
+          "lane": 0
+        },
+        {
+          "id": "app",
+          "label": "App server",
+          "lane": 1
+        },
+        {
+          "id": "auth",
+          "label": "Auth service",
+          "lane": 1,
+          "kind": "external"
+        },
+        {
+          "id": "queue",
+          "label": "Job queue",
+          "lane": 1,
+          "kind": "store"
+        },
+        {
+          "id": "db",
+          "label": "Primary database",
+          "lane": 2,
+          "kind": "store"
+        },
+        {
+          "id": "cache",
+          "label": "Cache cluster",
+          "lane": 2,
+          "kind": "store"
+        }
+      ],
+      "edges": [
+        {
+          "from": "web",
+          "to": "app",
+          "label": "HTTPS"
+        },
+        {
+          "from": "app",
+          "to": "auth",
+          "label": "verify"
+        },
+        {
+          "from": "app",
+          "to": "queue"
+        },
+        {
+          "from": "queue",
+          "to": "db"
+        },
+        {
+          "from": "app",
+          "to": "cache"
+        },
+        {
+          "from": "db",
+          "to": "cache",
+          "style": "dashed"
+        }
+      ],
+      "source": "Gallery placeholder topology"
+    },
+    {
+      "type": "diagram",
+      "title": "Data Pipeline — Labeled Flow",
+      "kicker": "Gallery · Diagrams",
+      "layout": "pipeline",
+      "nodes": [
+        {
+          "id": "src",
+          "label": "Sources",
+          "lane": 0
+        },
+        {
+          "id": "ing",
+          "label": "Ingest",
+          "lane": 0
+        },
+        {
+          "id": "trf",
+          "label": "Transform",
+          "lane": 0
+        },
+        {
+          "id": "srv",
+          "label": "Serving",
+          "lane": 0
+        },
+        {
+          "id": "dlq",
+          "label": "Dead-letter queue",
+          "lane": 1,
+          "kind": "store"
+        },
+        {
+          "id": "mon",
+          "label": "Monitoring",
+          "lane": 1,
+          "kind": "external"
+        }
+      ],
+      "edges": [
+        {
+          "from": "src",
+          "to": "ing",
+          "label": "raw events"
+        },
+        {
+          "from": "ing",
+          "to": "trf",
+          "label": "cleaned"
+        },
+        {
+          "from": "trf",
+          "to": "srv",
+          "label": "marts"
+        },
+        {
+          "from": "trf",
+          "to": "dlq"
+        },
+        {
+          "from": "srv",
+          "to": "mon",
+          "style": "dashed"
+        }
+      ],
+      "source": "Gallery placeholder pipeline"
+    },
+    {
+      "type": "diagram",
+      "title": "Flowchart — Decisions & Branches",
+      "kicker": "Gallery · Diagrams",
+      "layout": "flow",
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Receive request"
+        },
+        {
+          "id": "gate",
+          "label": "Valid?",
+          "kind": "decision"
+        },
+        {
+          "id": "work",
+          "label": "Process"
+        },
+        {
+          "id": "reject",
+          "label": "Return 400"
+        },
+        {
+          "id": "done",
+          "label": "Persist result"
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "gate"
+        },
+        {
+          "from": "gate",
+          "to": "work",
+          "label": "yes"
+        },
+        {
+          "from": "gate",
+          "to": "reject",
+          "label": "no"
+        },
+        {
+          "from": "work",
+          "to": "done"
+        },
+        {
+          "from": "reject",
+          "to": "done",
+          "style": "dashed"
+        }
+      ]
+    },
+    {
+      "type": "poster",
+      "title": "One-Page Program Summary",
+      "subtitle": "All key facts on a single canvas",
+      "meta": "Gallery · Poster",
+      "footer": "Template gallery placeholder — every region is a fraction of the canvas",
+      "regions": [
+        {
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.44,
+          "h": 0.26,
+          "block": {
+            "type": "kpi",
+            "items": [
+              [
+                "42%",
+                "adoption"
+              ],
+              [
+                "3.1x",
+                "throughput"
+              ],
+              [
+                "-28%",
+                "latency"
+              ]
+            ]
+          }
+        },
+        {
+          "x": 0.05,
+          "y": 0.53,
+          "w": 0.44,
+          "h": 0.38,
+          "block": {
+            "type": "bullets",
+            "items": [
+              "Region boxes are fractions of the 16:9 canvas",
+              "Blocks reflow inside their region box",
+              "Theme colors come from meta.json only",
+              "Every block also exists as a slide-level layout"
+            ]
+          }
+        },
+        {
+          "x": 0.53,
+          "y": 0.22,
+          "w": 0.42,
+          "h": 0.3,
+          "block": {
+            "type": "pipeline",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Collect"
+              },
+              {
+                "id": "b",
+                "label": "Curate"
+              },
+              {
+                "id": "c",
+                "label": "Publish"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "clean"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "label": "ship"
+              }
+            ]
+          }
+        },
+        {
+          "x": 0.53,
+          "y": 0.57,
+          "w": 0.42,
+          "h": 0.14,
+          "block": {
+            "type": "callout",
+            "text": "Poster = engine chrome + free-canvas regions",
+            "scheme": "blue"
+          }
+        },
+        {
+          "x": 0.53,
+          "y": 0.74,
+          "w": 0.42,
+          "h": 0.17,
+          "block": {
+            "type": "image",
+            "src": "../../../assets/sample-photo.png",
+            "fit": "cover",
+            "caption": "Same image pipeline as image_text"
+          }
+        }
+      ]
+    },
+    {
       "type": "closing",
       "tagline": "Thanks!",
       "contact": "POP! Creative Template · 2026"

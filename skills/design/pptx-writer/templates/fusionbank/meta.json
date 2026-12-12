@@ -1,7 +1,7 @@
 {
   "id": "fusionbank",
   "name": "Fusion Bank Brand Template",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Unified brand PPT template for FusionBank (富融银行, VB style), built for banking solution decks — corporate, retail, technology, compliance and more. Visual signature = white background + four-color concentric-arc cover + orange vertical bar with NAVY titles + tinted cards (seven-color palette) + gray-grid END closing page. Derived from the fusionbank-pptx production module (validated on a 24-page deck).",
   "tags": [
     "bank",
@@ -85,6 +85,8 @@
     "quote",
     "image_text",
     "full_image",
+    "diagram",
+    "poster",
     "closing"
   ],
   "priority": 90,

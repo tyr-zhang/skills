@@ -6,7 +6,6 @@ metadata:
   pattern: pipeline
   author: tyrzhang
   version: 1.1.0
-trigger-words: "html+ppt、html+slides、用+HTML+做+PPT、html+演示文稿、网页+版+PPT、html+deck、网页+演示、html+转+pdf"
 ---
 
 # HTML Deck Writer (HTML-Native Presentation Pipeline)
@@ -44,7 +43,7 @@ Run `python scripts/list_templates.py` to see all templates.
 
 ### 3. Content structuring
 
-Convert source material into the unified content JSON — schema and field tables in `references/content-schema.md` (identical to pptx-writer's). Slide types: `cover | agenda | section | content | two_column | image_text | full_image | data | comparison | timeline | closing`; unknown types fall back to `content`.
+Convert source material into the unified content JSON — schema and field tables in `references/content-schema.md` (identical to pptx-writer's). Slide types: `cover | agenda | section | content | two_column | image_text | full_image | diagram | poster | data | comparison | timeline | closing`; unknown types fall back to `content`.
 
 ### 4. Generation
 

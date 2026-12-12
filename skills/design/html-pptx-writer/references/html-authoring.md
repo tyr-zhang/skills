@@ -18,7 +18,9 @@ One self-contained `deck.html`:
 | `class="slide"` (+ `dark`) | One page; root `background-color` is the page background |
 | `data-el="text"` | Text block — inline `left/top/width/height` geometry + role classes |
 | `data-el="shape"` | Decorative block (rules, dots, cards, nodes); `data-shape="circle"` for circles |
-| `data-el="img"` (+ `data-bg-image`) | Image, inlined as `data:` URI — full-bleed background (cover/closing brand assets) or content image (`image_text`/`full_image`); `data-fit="cover"` (default) crops to fill, `data-fit="contain"` letterboxes |
+| `data-el="img"` (+ `data-fit`) | Image, inlined as `data:` URI — full-bleed background (cover/closing brand assets) or content image (`image_text`/`full_image`); `data-fit="cover"` (default) crops to fill, `data-fit="contain"` letterboxes |
+| `data-el="diagram"` (`.dg-layer`) | Per-slide SVG edge layer for `diagram`/poster-pipeline: edges as `<path>` (marker arrowheads, solid/dashed), store cylinders and decision diamonds as SVG silhouettes, edge labels as `<text class="dg-elabel">` |
+| `data-el="region"` | `poster` region container (clips overflowing block content); children are absolutely positioned in region-local coordinates |
 | `data-el="chart"` | Native HTML/SVG chart (see below) |
 | `data-notes` on `.slide` | Speaker notes as plain text (kept in the DOM; not rendered) |
 
@@ -50,6 +52,14 @@ A template may ship `templates/<id>/theme.css`; the engine appends it after the 
 - Override the CSS variables or geometry only — never introduce new colors (breaks brand consistency across the two skills)
 - Keep additions to the same selectors the engine emits (`t-card`, `t-kpi`, `t-title`, …)
 - Gradients ARE allowed here (unlike pptx output) — but only via the existing background variables, and only when the template's spec.md calls for them
+
+### Diagrams & poster
+
+- `diagram` runs a deterministic layout solver (identical math in both engines) over the declared topology — content declares `nodes`/`edges`/`layout`, never coordinates. Lane bands tint via `blend(background_light, primary, 0.06/0.12/0.18)`, so they adapt per template automatically, including dark `background_light` values (dark-tech).
+- Edge routing: layers/pipeline use facing-port lines (pipeline labels above the node row, bypass edges dashed); flow computes levels by longest-path, stacks same-level nodes vertically, routes cross-level edges as elbows, and spreads a decision's two branches via its top/bottom vertices. Malformed input degrades with a console warning — it never throws.
+- Node kinds: `default` rounded rect (`dg-node`), `store` SVG cylinder, `external` dashed muted rect, `decision` SVG diamond. Store/decision text lives in a transparent `dg-bare` div over the silhouette.
+- `poster` = engine chrome (header band = top 16% in `primary` with contrast text + accent divider; footer strip = bottom 5% in `ghost`) + up to 6 `regions`, each positioned in fractions of the canvas and clipping its block content (`data-el="region"`). Region blocks reuse the block vocabulary: kpi / bullets / text / callout / pipeline (the same solver at region scale) / image.
+- Marker ids in the edge SVG are unique per emitted slide (`dgA<n>` counter) — all slides share one DOM.
 
 ## Deck shell behavior
 

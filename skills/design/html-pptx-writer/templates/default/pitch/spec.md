@@ -41,6 +41,8 @@ Fundraising pitch / product launch. Character: confident, high-contrast, big num
 - **Closing**: near-black full-bleed + white headline + orange contact (CTA)
 - **Image + text (`image_text`)**: 50/50 split of the content area — image on `side` (default right), text/bullets on the other half; caption under the image; cover/contain fit; no text → full-width image. Coordinates: image box x0.5 (side left) / x5.175 (default right), y1.5, w4.325, h = 3.5 − caption reserve (0.3) − conclusion reserve (0.45); page title as on content pages (Arial h2 primary)
 - **Full image (`full_image`)**: full-bleed image page: image 0,0,10,5.625 at cover/contain (contain letterboxes on near-black 111827); optional white overlay title/caption/Source on a bottom scrim (html gradient / stacked translucent bands, y≈2.36 / y≈4.05); no header, footer, or page number on this page
+- **Diagram (`diagram`)**: declarative topology (`nodes` + `edges`) → deterministic solver, no hand-positioned shapes. Layouts `layers` (horizontal tinted lane bands FFF1EA / F3F4F6 / E5E7EB) / `pipeline` (labeled horizontal main flow with an optional bypass row above; bypass edges dashed by default) / `flow` (longest-path levels left→right; decision diamonds route exits above/below, skip edges elbow around the stack). Node kinds: `default` (white fill + near-black 111827 border) / `store` (cylinder, FFE4DB + orange FF6B35) / `external` (dashed gray 6B7280, no fill) / `decision` (diamond, FFE4DB + FF6B35); edges 6B7280 at 1.25pt, solid or dashed. Inline Arial h2 title in primary (no content header, no page number); solver box x0.5 / y1.5 / w9.0 / h3.4 (h3.1 when a Source line renders)
+- **Poster (`poster`)**: engine chrome only — header band over the top 16% of the canvas (near-black 111827) with white h1 title + optional subtitle + right-aligned orange FF6B35 meta; 0.06in orange FF6B35 divider strip under the band; footer strip over the bottom 5% (F3F4F6, gray text). No content header, no page number. Up to 6 regions positioned as canvas fractions (x/y/w/h of the 10" × 5.625" canvas), clamped into the free area between band and footer; region blocks `kpi` / `bullets` / `text` / `callout` / `pipeline` / `image`
 
 ## 5. Charts
 
@@ -55,4 +57,4 @@ Native `addChart`: primary color FF6B35; line weight 3 with circle symbols size 
 
 ## 7. Samples
 
-- `examples/sample-content-gallery.json` includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON).
+- `examples/sample-content-gallery.json` (17-page gallery): includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON), plus diagram (layers/pipeline/flow) and poster pages.

@@ -93,6 +93,65 @@ When any of `title`/`caption`/`source` is present, both engines automatically dr
 
 A missing or unreadable `src` never fails the deck: both engines render a muted placeholder box, keep all text, and print a console warning.
 
+### diagram — Declarative diagram page (layers / pipeline / flow)
+| Field | Type | Description |
+|---|---|---|
+| title | string | Page title |
+| kicker | string | Optional small-caps line above the title |
+| layout | "layers" \| "pipeline" \| "flow" | Required; solver selection. Unknown value → warn + `"pipeline"` |
+| nodes | node[] | Required, 1–20 |
+| edges | edge[] | Optional; endpoints must reference declared node ids |
+| source | string | Optional source note |
+
+The topology is declarative; geometry comes from a deterministic layout solver (identical math in both engines). Malformed input never throws — every defect degrades with a `console.warn`:
+
+| Defect | Behavior |
+|---|---|
+| invalid / >2 `lane` in layers | warn + `0` / clamp to 2 |
+| duplicate node `id` | warn + keep first occurrence |
+| unknown `from`/`to`, self-edge | warn + drop that edge |
+| unknown `kind` | warn + `"default"` |
+| cycle in `flow` | warn + linearize: leftover nodes appended after the last computed level |
+| `decision` with >2 outgoing edges | warn + all exits centered |
+
+**node object**
+| Field | Type | Description |
+|---|---|---|
+| id | string | Required; unique; referenced by edges. Locator, not display copy |
+| label | string | Required; display copy, rendered inside the node |
+| lane | int | `layers`: band index 0–2, top to bottom (default 0). `pipeline`: 0 = main chain (default), 1 = bypass row above. `flow`: ignored — levels are computed |
+| kind | "default" \| "store" \| "external" \| "decision" | Default "default". `store` renders as a cylinder, `external` gray/dashed, `decision` a diamond |
+
+**edge object**
+| Field | Type | Description |
+|---|---|---|
+| from / to | string | Required node ids |
+| label | string | Optional; display copy |
+| style | "solid" \| "dashed" | Default "solid". Pipeline edges touching a bypass node default to "dashed" (explicit "solid" honored) |
+
+Layout notes: `layers` = tinted lane bands, nodes evenly spaced per band, edges connect facing ports. `pipeline` = horizontal main chain with labeled edges (labels above the node row), bypass nodes on an upper row, cross-slot edges U-route below. `flow` = levels from longest-path over declared edges, same-level nodes stack vertically, edges route as elbows; `decision` diamonds spread their (≤2) branches across rows.
+
+### poster — Single-page free-canvas composition
+| Field | Type | Description |
+|---|---|---|
+| title | string | Required; white title in the header band |
+| subtitle | string | Optional; inside the band under the title |
+| meta | string | Optional; top-right meta line inside the band |
+| footer | string | Optional strip text at the bottom (falls back to deck meta.footer) |
+| regions | region[] | 1–6; boxes carved out of the free canvas |
+
+Engine chrome (not authorable): header band = top 16% of the canvas (template primary fill, contrast title/subtitle, accent divider); footer strip = bottom 5% (ghost fill, muted text). `region.x/y/w/h` are **fractions of the full canvas** (both layouts are 16:9, so fractions are portable); out-of-range or band/footer-invading values are clamped with a warn. Region content that exceeds its box is shrunk one font step, then trimmed (deterministic in both engines).
+
+**region.block** — one of six mini-blocks:
+| type | Fields |
+|---|---|
+| kpi | items: [value, label, scheme?][] ≤ 4 — row of value+label cards |
+| bullets | items: string[] ≤ 6 |
+| text | text: string |
+| callout | text, scheme? — accent-tinted banner |
+| pipeline | nodes[], edges[] — same node/edge objects as `diagram`, ≤ 4 nodes, solved inside the region box |
+| image | image object — identical contract to image_text |
+
 ### data — Data page
 | Field | Type | Description |
 |---|---|---|

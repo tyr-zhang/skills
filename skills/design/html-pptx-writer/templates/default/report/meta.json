@@ -1,7 +1,7 @@
 {
   "id": "report",
   "name": "Data Report",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Data report / quarterly review template: light teal theme, chart-friendly, dense data cards; fits quarterly reports, annual reviews, data analysis, and ops retrospectives",
   "tags": [
     "report",
@@ -55,6 +55,8 @@
     "comparison",
     "image_text",
     "full_image",
+    "diagram",
+    "poster",
     "closing"
   ],
   "priority": 60,

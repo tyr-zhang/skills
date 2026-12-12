@@ -1,7 +1,7 @@
 {
   "id": "tencent",
   "name": "Tencent Group Brand Template",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Official Tencent Group brand PPT template: deep blue full background + geometric overlay blocks + diagonal-cut accent bars. Suited for group reports, product launches, tech talks, and annual reviews.",
   "tags": [
     "tencent",
@@ -65,6 +65,8 @@
     "quote",
     "image_text",
     "full_image",
+    "diagram",
+    "poster",
     "closing"
   ],
   "priority": 85,

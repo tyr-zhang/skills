@@ -1,7 +1,7 @@
 {
   "id": "minimal",
   "name": "Minimal Clean",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "General-purpose minimal template: generous whitespace, charcoal + single red accent, pure typographic hierarchy, safe fonts; fits quick generation, internal communication, and as a general fallback",
   "tags": [
     "minimal",
@@ -45,6 +45,8 @@
     "data",
     "image_text",
     "full_image",
+    "diagram",
+    "poster",
     "closing"
   ],
   "priority": 50,

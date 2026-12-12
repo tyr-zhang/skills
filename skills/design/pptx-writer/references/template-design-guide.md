@@ -106,7 +106,7 @@ A closing page background consistent with the content pages (white background + 
 
 ### 4.4 Slide type system
 
-Base slide types (the 16 shared by both cases): `cover / agenda / section / content / two_column / three_column / data / chart / kpi / timeline / team / comparison / quote / image_text / full_image / closing`, plus component-extension types `color_grid / icon_grid / step_flow` (composable into content blocks). `image_text` and `full_image` are registered in all 9 templates; both take an image object (`src` data-URI or path relative to the content JSON, `fit` cover/contain, `caption`).
+Base slide types (the 18 shared by both cases): `cover / agenda / section / content / two_column / three_column / data / chart / kpi / timeline / team / comparison / quote / image_text / full_image / diagram / poster / closing`, plus component-extension types `color_grid / icon_grid / step_flow` (composable into content blocks). `image_text`/`full_image`/`diagram`/`poster` are registered in all 9 templates; `diagram` solves declarative topology (layers/pipeline/flow) with per-template `DIAGRAM` tokens, and `poster` composes engine chrome (band/footer) with fraction-based regions.
 
 Registering a new slide type requires **three synchronized registrations**: the `gen_ppt.js RENDERERS` map + `meta.json supported_slide_types` + `validate_template.py KNOWN_SLIDE_TYPES` — miss one and it silently falls back or reports false errors.
 

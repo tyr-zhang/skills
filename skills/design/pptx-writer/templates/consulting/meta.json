@@ -1,7 +1,7 @@
 {
   "id": "consulting",
   "name": "Consulting Report Template",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Consulting-report-style PPT template: white background + navy primary + thick left nav bar + double rule lines under action titles, McKinsey-style restraint. Best for consulting reports, strategy analysis, due diligence, and research presentations.",
   "tags": [
     "consulting",
@@ -80,6 +80,8 @@
     "quote",
     "image_text",
     "full_image",
+    "diagram",
+    "poster",
     "closing"
   ],
   "priority": 60,

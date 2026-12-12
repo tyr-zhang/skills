@@ -1,11 +1,26 @@
 {
   "id": "executive",
   "name": "Executive Boardroom",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Executive briefing / board template: deep navy + gold accents, serif display titles, restrained whitespace, dark-light sandwich structure (dark cover/closing + light content pages); fits strategy reviews, business analysis, and board materials",
-  "tags": ["executive", "board", "corporate", "formal", "professional", "report", "dark-cover", "serif", "strategy"],
+  "tags": [
+    "executive",
+    "board",
+    "corporate",
+    "formal",
+    "professional",
+    "report",
+    "dark-cover",
+    "serif",
+    "strategy"
+  ],
   "industry": [],
-  "mood": ["professional", "trustworthy", "formal", "calm"],
+  "mood": [
+    "professional",
+    "trustworthy",
+    "formal",
+    "calm"
+  ],
   "color_scheme": {
     "primary": "16243D",
     "secondary": "C9A227",
@@ -27,7 +42,20 @@
     "size_body": 14
   },
   "layout": "LAYOUT_16x9",
-  "supported_slide_types": ["cover", "agenda", "section", "content", "two_column", "data", "timeline", "image_text", "full_image", "closing"],
+  "supported_slide_types": [
+    "cover",
+    "agenda",
+    "section",
+    "content",
+    "two_column",
+    "data",
+    "timeline",
+    "image_text",
+    "full_image",
+    "diagram",
+    "poster",
+    "closing"
+  ],
   "priority": 70,
   "author": "pptx-writer builtin",
   "updated": "2026-12-12"

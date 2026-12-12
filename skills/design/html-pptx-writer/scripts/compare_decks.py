@@ -38,7 +38,8 @@ WORD_RE = re.compile(r"[a-z0-9¥$€%°+.×@]+", re.IGNORECASE)
 NEUTRALS = {"FFFFFF", "000000", "17191D"}
 GEOMETRY_KEYS = {"type", "scheme", "template", "h", "cols", "cardH", "col_x", "col_w", "aligns", "row_h", "chartType", "description",
                  "bg", "hex", "rgb", "color", "cmyk",  # color-data fields: fills on both engines, not display copy
-                 "src", "fit", "side"}  # image locators/enums: not display copy (src may be a path or data URI)
+                 "src", "fit", "side",  # image locators/enums: not display copy (src may be a path or data URI)
+                 "id", "from", "to", "lane", "kind", "layout", "style"}  # diagram topology: identity/enum fields, not display copy
 SCHEME_NAMES = {"cyan", "blue", "navy", "purple", "green", "yellow", "red", "orange", "gray", "cream", "slate"}
 OVERLAP = 0.90
 

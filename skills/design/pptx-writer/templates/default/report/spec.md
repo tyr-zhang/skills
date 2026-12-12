@@ -45,6 +45,8 @@ Multi-color chart series (use in order): `0F766E, 14B8A6, 94A3B8, F59E0B, 64748B
 - **Closing**: deep teal full bleed + "End of Report" + sign-off
 - **Image + text (`image_text`)**: 50/50 split of the content area — image on `side` (default right), text/bullets on the other half; caption under the image; cover/contain fit; no text → full-width image. Coordinates: image box x0.5 (side left) / x5.175 (default right), y1.5, w4.325, h = 3.5 − caption reserve (0.3) − conclusion reserve (0.45); page title as on content pages (Calibri h2)
 - **Full image (`full_image`)**: full-bleed image page: image 0,0,10,5.625 at cover/contain (contain letterboxes on deep teal 134E4A); optional white overlay title/caption/Source on a bottom scrim (html gradient / stacked translucent bands, y≈2.36 / y≈4.05); no header, footer, or page number on this page
+- **Diagram (`diagram`)**: declarative topology (`nodes` + `edges`) → deterministic solver, no hand-positioned shapes. Layouts `layers` (horizontal tinted lane bands E6F4F2 / E2E8F0 / F8FAFC) / `pipeline` (labeled horizontal main flow with an optional bypass row above; bypass edges dashed by default) / `flow` (longest-path levels left→right; decision diamonds route exits above/below, skip edges elbow around the stack). Node kinds: `default` (white fill + teal 0F766E border) / `store` (cylinder, DBEFED + 0D9488) / `external` (dashed slate 64748B, no fill) / `decision` (diamond, DBEFED + 0D9488); edges 64748B at 1.25pt, solid or dashed. Inline Calibri h2 title (no content header, no page number); solver box x0.5 / y1.5 / w9.0 / h3.4 (h3.1 when a Source line renders)
+- **Poster (`poster`)**: engine chrome only — header band over the top 16% of the canvas (teal 0F766E) with white h1 title + optional subtitle + right-aligned 0D9488 meta; 0.06in 0D9488 divider strip under the band; footer strip over the bottom 5% (tint E6F4F2, slate text). No content header, no page number. Up to 6 regions positioned as canvas fractions (x/y/w/h of the 10" × 5.625" canvas), clamped into the free area between band and footer; region blocks `kpi` / `bullets` / `text` / `callout` / `pipeline` / `image`
 
 ## 5. Charts
 
@@ -59,4 +61,4 @@ Native `addChart`: bar (gap 40%, outEnd labels), line (2.25pt line + circle symb
 
 ## 7. Samples
 
-- `examples/sample-content-gallery.json` includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON).
+- `examples/sample-content-gallery.json` (17-page gallery): includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON), plus diagram (layers/pipeline/flow) and poster pages.

@@ -1,7 +1,7 @@
 {
   "id": "dark-tech",
   "name": "Dark Tech Template",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Dark tech-style PPT template: deep blue-black background + top cyan-purple neon band + dark panel cards + neon-outlined icons. Best for product launches, AI/tech solution reports, and data-dashboard style presentations.",
   "tags": [
     "dark",
@@ -77,6 +77,8 @@
     "quote",
     "image_text",
     "full_image",
+    "diagram",
+    "poster",
     "closing"
   ],
   "priority": 60,

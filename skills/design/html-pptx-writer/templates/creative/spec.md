@@ -66,6 +66,15 @@ Latin fallback `Inter` / `Arial`.
 - `image_text`: 50/50 split of the content area — image on `side` (default right), text/bullets on the other half; caption under the image; cover/contain fit; no text → full-width image. Coordinates: image box x0.5 (side left) / x6.865 (default right), y1.4, w5.965, h = 4.8 − caption reserve (0.34) − conclusion reserve (0.55); standard content header (corner collage + dot-prefix title) still applies
 - `full_image`: full-bleed image page: image 0,0,13.33,7.5 at cover/contain (contain letterboxes on coral FF6B6B — the primary, since meta has no background_dark); optional white overlay title/caption/Source on a bottom scrim (html gradient / stacked translucent bands, y3.15 / y5.4); no header, footer, or page number on this page
 
+### 4.6 Diagram page (diagram)
+- Declarative topology (`nodes` + `edges`) → deterministic solver, no hand-positioned shapes. Three layouts: `layers` (nodes grouped into horizontal tinted lane bands — FFE3E3 / FFF6D6 / DFF7F5, the coral/yellow/teal soft tints; large-radius 0.15 bands), `pipeline` (labeled horizontal main flow with an optional bypass row above; bypass edges dashed by default), `flow` (longest-path levels left→right; decision diamonds route exits above/below, other skip edges elbow around the stack)
+- Node kinds: `default` (white fill + coral FF6B6B border) / `store` (cylinder, FFF6D6 fill + F5B70A border) / `external` (dashed 9AA3A9 outline, no fill) / `decision` (diamond, FFF6D6 + F5B70A); edges 9AA3A9 at 1.25pt, solid or dashed, italic labels
+- Standard content header (corner collage + dot-prefix title + page number) still applies; solver box x0.5, y1.4 down to contentYBottom 6.2
+
+### 4.7 Poster page (poster)
+- Engine chrome only: header band over the top 16% of the canvas (coral FF6B6B) with h1 title in white + optional subtitle + right-aligned meta in bright yellow FFD93D; 0.06in bright yellow FFD93D divider strip under the band; footer strip over the bottom 5% (ECEFF1, muted text). No content header, no page number
+- Content = up to 6 regions positioned as canvas fractions (x/y/w/h × 13.33 × 7.5), clamped into the free area between band and footer. Region blocks: `kpi` (≤4 panel cards) / `bullets` (≤6) / `text` (≤240 chars) / `callout` (accent tint + left accent bar) / `pipeline` (≤4 nodes via the pipeline solver) / `image` (fit + caption)
+
 ## 5. Charts
 
 - Native addChart: bar (barGapWidthPct 50, chunkier) / line (3pt smooth + large round points) / pie / doughnut (holeSize 55)
@@ -82,7 +91,7 @@ Latin fallback `Inter` / `Arial`.
 ## 7. Samples
 
 - `examples/sample-content.json`: a 20-page "template spec showcase" — cover / agenda / 2 sections (design principles / color system) / 15 content pages (covering charts / KPI / two-column / comparison / timeline / team / quote and all other layouts) / closing page.
-- `examples/sample-content-gallery.json` (**page-style gallery**): a 19-page "all layouts x charts x icons x components" quick-reference booklet. Covers 9 content layouts (two-column / three-column / data / charts (bar/line/pie-doughnut) / KPI / timeline / team / comparison / quote) + an eight-key circular icon grid + a 4-step flow + four clash colors + an ink-finish five-key palette. The gallery includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON).
+- `examples/sample-content-gallery.json` (**page-style gallery**): a 25-page "all layouts x charts x icons x components" quick-reference booklet. Covers 9 content layouts (two-column / three-column / data / charts (bar/line/pie-doughnut) / KPI / timeline / team / comparison / quote) + an eight-key circular icon grid + a 4-step flow + four clash colors + an ink-finish five-key palette. The gallery includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON), plus diagram (layers/pipeline/flow) and poster pages.
 
 ## 8. Wiring In a Real Brand
 
