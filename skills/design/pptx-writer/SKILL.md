@@ -64,6 +64,13 @@ When the user provides an outline/source material, first convert it into the uni
 
 Supported `type` values: `cover` | `agenda` | `section` | `content` | `two_column` | `image_text` | `full_image` | `diagram` | `poster` | `data` | `timeline` | `comparison` | `closing` (the fields for each type are in references/content-schema.md). For a `type` outside the template's `supported_slide_types`, fall back by mapping it to `content`.
 
+**Plan layouts before writing the JSON** — the two example files in the template's `examples/` have distinct roles:
+
+- `sample-content.json` = **narrative / density / style reference**: copy its copy length, section rhythm, and use of theme accents (its `scheme` hints, when the template defines scheme tokens) — not its layout sequence.
+- `sample-content-gallery.json` = **layout dictionary**: one instance of every supported type. Consult it when choosing what a page should look like.
+
+Mapping heuristics (source material → most expressive type): system/link relationships → `diagram` (layers/pipeline/flow); headline numbers → `data`/`kpi`; comparisons → `comparison`/`two_column`; usable imagery → `image_text`/`full_image`; evolution over time → `timeline`; single-page executive summary → `poster`. Hard rules: **every deck uses ≥3 distinct visual layouts; no more than 2 consecutive `content` pages**.
+
 ### 4. Generation
 
 Three paths, decided by what the template directory contains:
@@ -175,7 +182,7 @@ Skip this section when using a template — the theme is already defined by the 
 | Teal Trust | `028090` | `00A896` | `02C39A` |
 | Berry & Cream | `6D2E46` | `A26769` | `ECE2D0` |
 
-**Every page gets a visual element** — an image, chart, icon, or shape. Pure-text pages are the least memorable. Layout options: two columns (text left, image right), icon+text rows, 2x2/2x3 grids, half-bleed image with content overlay. For data display: big-number callouts (60-72pt number + small label), two-column comparisons, timelines/flows (numbered steps + arrows).
+**Every page gets a visual element** — an image, chart, icon, diagram, or shape. Pure-text pages are the least memorable. Layout options: `two_column` (text + visual), `image_text` (photo + narrative), `diagram` (architecture/pipeline/flow relationships), `data`/`kpi` (big-number callouts), `comparison`, `timeline`, icon+text rows, 2x2/2x3 grids, half-bleed image with content overlay. When a source relationship is structural (systems, pipelines, decision flows), prefer a native `diagram` over prose bullets.
 
 **Fonts**: the font name written into the .pptx is rendered by the user's PowerPoint, not by this environment. **Safe fonts** (render faithfully in QA and ship with Office): Arial, Calibri, Cambria, Times New Roman, Courier New, Bookman Old Style, Century Schoolbook. A safe serif for headings (Cambria etc.) + a safe sans-serif for body (Calibri/Arial) = contrast with zero QA risk. If the user names a non-safe font (Georgia/Trebuchet MS etc.): use it where they specified it, leave ~10% headroom in containers, and treat QA text-fit results as unreliable. **Never default to Aptos**. Font sizes: slide titles 36-44pt bold, section titles 20-24pt bold, body 14-16pt, captions 10-12pt muted.
 

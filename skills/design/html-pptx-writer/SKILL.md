@@ -45,6 +45,13 @@ Run `python scripts/list_templates.py` to see all templates.
 
 Convert source material into the unified content JSON — schema and field tables in `references/content-schema.md` (identical to pptx-writer's). Slide types: `cover | agenda | section | content | two_column | image_text | full_image | diagram | poster | data | comparison | timeline | closing`; unknown types fall back to `content`.
 
+**Plan layouts before writing the JSON** — the two example files in the template's `examples/` have distinct roles:
+
+- `sample-content.json` = **narrative / density / style reference**: copy its copy length, section rhythm, and use of theme accents (its `scheme` hints, when the template defines scheme tokens) — not its layout sequence.
+- `sample-content-gallery.json` = **layout dictionary**: one instance of every supported type. Consult it when choosing what a page should look like.
+
+Mapping heuristics (source material → most expressive type): system/link relationships → `diagram` (layers/pipeline/flow); headline numbers → `data`/`kpi`; comparisons → `comparison`/`two_column`; usable imagery → `image_text`/`full_image`; evolution over time → `timeline`; single-page executive summary → `poster`. Hard rules: **every deck uses ≥3 distinct visual layouts; no more than 2 consecutive `content` pages**.
+
 ### 4. Generation
 
 ```bash
