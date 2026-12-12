@@ -1,7 +1,7 @@
 {
   "id": "consulting",
   "name": "Consulting Report Template",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Consulting-report-style PPT template: white background + navy primary + thick left nav bar + double rule lines under action titles, McKinsey-style restraint. Best for consulting reports, strategy analysis, due diligence, and research presentations.",
   "tags": [
     "consulting",
@@ -17,8 +17,21 @@
     "white",
     "minimal"
   ],
-  "industry": ["finance", "tech", "retail", "energy", "manufacturing", "government"],
-  "mood": ["professional", "analytical", "trustworthy", "structured", "calm"],
+  "industry": [
+    "finance",
+    "tech",
+    "retail",
+    "energy",
+    "manufacturing",
+    "government"
+  ],
+  "mood": [
+    "professional",
+    "analytical",
+    "trustworthy",
+    "structured",
+    "calm"
+  ],
   "color_scheme": {
     "primary": "1F3864",
     "primary_deep": "152747",
@@ -47,7 +60,10 @@
     "size_caption": 11
   },
   "layout": "LAYOUT_WIDE",
-  "page_size": { "width": 13.33, "height": 7.5 },
+  "page_size": {
+    "width": 13.33,
+    "height": 7.5
+  },
   "supported_slide_types": [
     "cover",
     "agenda",
@@ -62,6 +78,8 @@
     "comparison",
     "chart",
     "quote",
+    "image_text",
+    "full_image",
     "closing"
   ],
   "priority": 60,
@@ -71,5 +89,5 @@
     "note": "Wordmark is a demo placeholder; replace drawBrandMark/drawBrandMarkDark when onboarding a real brand"
   },
   "author": "pptx-writer",
-  "updated": "2026-09-07"
+  "updated": "2026-12-12"
 }

@@ -16,9 +16,24 @@
       "title": "Contents",
       "source": "NEXA Template Gallery",
       "items": [
-        { "num": "01", "name": "Page Style Overview", "desc": "Two-column / three-column / table / chart / KPI / timeline / team / comparison / quote", "page": "P04-14" },
-        { "num": "02", "name": "Icons & Components", "desc": "Square neon icons · step flow · swatch quick reference", "page": "P16-18" },
-        { "num": "03", "name": "Design Discipline", "desc": "Band motif / dark panels / neon restraint principles", "page": "P18" }
+        {
+          "num": "01",
+          "name": "Page Style Overview",
+          "desc": "Two-column / three-column / table / chart / KPI / timeline / team / comparison / quote",
+          "page": "P04-14"
+        },
+        {
+          "num": "02",
+          "name": "Icons & Components",
+          "desc": "Square neon icons · step flow · swatch quick reference",
+          "page": "P16-18"
+        },
+        {
+          "num": "03",
+          "name": "Design Discipline",
+          "desc": "Band motif / dark panels / neon restraint principles",
+          "page": "P18"
+        }
       ]
     },
     {
@@ -58,9 +73,21 @@
       "title": "Three-Column Cards — Parallel Points",
       "source": "NEXA Template Gallery",
       "items": [
-        ["Card 1 · Cyan", "Dark base 0F2733 + neon cyan top bar. Title in bar color 22D3EE, description in light gray. For top-priority points.", "cyan"],
-        ["Card 2 · Purple", "Dark base 1D1735 + neon purple top bar 8B5CF6. When shown in parallel, rotate cyan-purple-blue; subtle hue shifts keep them distinct.", "purple"],
-        ["Card 3 · Blue", "Dark base 122240 + neon blue top bar 3B82F6. Three equal 4.07in columns, closed by a bottom conclusion bar.", "blue"]
+        [
+          "Card 1 · Cyan",
+          "Dark base 0F2733 + neon cyan top bar. Title in bar color 22D3EE, description in light gray. For top-priority points.",
+          "cyan"
+        ],
+        [
+          "Card 2 · Purple",
+          "Dark base 1D1735 + neon purple top bar 8B5CF6. When shown in parallel, rotate cyan-purple-blue; subtle hue shifts keep them distinct.",
+          "purple"
+        ],
+        [
+          "Card 3 · Blue",
+          "Dark base 122240 + neon blue top bar 3B82F6. Three equal 4.07in columns, closed by a bottom conclusion bar.",
+          "blue"
+        ]
       ],
       "conclusion": "Three-column cards are the go-to layout for \"three pillars\" and \"three-layer architecture\" structures"
     },
@@ -68,15 +95,87 @@
       "type": "data",
       "title": "Data Table Layout — Dark Header + Dim Zebra",
       "source": "NEXA Template Gallery",
-      "headers": ["Layout", "Best For", "Content Limit", "Panel Rotation", "Rating"],
-      "aligns": ["L", "L", "C", "C", "C"],
+      "headers": [
+        "Layout",
+        "Best For",
+        "Content Limit",
+        "Panel Rotation",
+        "Rating"
+      ],
+      "aligns": [
+        "L",
+        "L",
+        "C",
+        "C",
+        "C"
+      ],
       "row_h": 0.62,
       "rows": [
-        ["Two-column two_column", "Contrast arguments / current state vs. plan", "2 cols", "slate + cyan", { "text": "★★★★★", "options": { "color": "22D3EE", "bold": true } }],
-        ["Three-column three_column", "Parallel points / three pillars", "3 cards", "cyan-purple-blue rotation", { "text": "★★★★★", "options": { "color": "22D3EE", "bold": true } }],
-        ["Table data", "Parameter comparison / checklists", "≤8 rows", "dim zebra", { "text": "★★★★☆", "options": { "color": "22D3EE", "bold": true } }],
-        ["KPI kpi", "Performance numbers / SLA", "≤8 cards", "8 keys available", { "text": "★★★★☆", "options": { "color": "22D3EE", "bold": true } }],
-        ["Timeline timeline", "Evolution / roadmap", "≤6 nodes", "diamond nodes", { "text": "★★★☆☆", "options": { "color": "22D3EE", "bold": true } }]
+        [
+          "Two-column two_column",
+          "Contrast arguments / current state vs. plan",
+          "2 cols",
+          "slate + cyan",
+          {
+            "text": "★★★★★",
+            "options": {
+              "color": "22D3EE",
+              "bold": true
+            }
+          }
+        ],
+        [
+          "Three-column three_column",
+          "Parallel points / three pillars",
+          "3 cards",
+          "cyan-purple-blue rotation",
+          {
+            "text": "★★★★★",
+            "options": {
+              "color": "22D3EE",
+              "bold": true
+            }
+          }
+        ],
+        [
+          "Table data",
+          "Parameter comparison / checklists",
+          "≤8 rows",
+          "dim zebra",
+          {
+            "text": "★★★★☆",
+            "options": {
+              "color": "22D3EE",
+              "bold": true
+            }
+          }
+        ],
+        [
+          "KPI kpi",
+          "Performance numbers / SLA",
+          "≤8 cards",
+          "8 keys available",
+          {
+            "text": "★★★★☆",
+            "options": {
+              "color": "22D3EE",
+              "bold": true
+            }
+          }
+        ],
+        [
+          "Timeline timeline",
+          "Evolution / roadmap",
+          "≤6 nodes",
+          "diamond nodes",
+          {
+            "text": "★★★☆☆",
+            "options": {
+              "color": "22D3EE",
+              "bold": true
+            }
+          }
+        ]
       ],
       "conclusion": "Dark header with white text + odd-row zebra 0F1828 (one step darker than the main background) + a 0.06in neon bar on each row's left edge"
     },
@@ -86,11 +185,40 @@
       "source": "NEXA Template Gallery",
       "chartType": "bar",
       "chartTitle": "Inference cluster quarterly throughput (100M tokens)",
-      "labels": ["Q1", "Q2", "Q3", "Q4"],
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
       "series": [
-        { "name": "GPU clusters", "values": [86, 102, 125, 148] },
-        { "name": "Hybrid scheduling", "values": [45, 52, 58, 66] },
-        { "name": "Elastic borrowing", "values": [62, 54, 41, 30] }
+        {
+          "name": "GPU clusters",
+          "values": [
+            86,
+            102,
+            125,
+            148
+          ]
+        },
+        {
+          "name": "Hybrid scheduling",
+          "values": [
+            45,
+            52,
+            58,
+            66
+          ]
+        },
+        {
+          "name": "Elastic borrowing",
+          "values": [
+            62,
+            54,
+            41,
+            30
+          ]
+        }
       ],
       "conclusion": "Bar charts fit multi-series grouped comparisons; series colors auto-rotate the neon palette: cyan / purple / blue, legend at bottom"
     },
@@ -100,10 +228,43 @@
       "source": "NEXA Template Gallery",
       "chartType": "line",
       "chartTitle": "Monthly platform inference calls (millions)",
-      "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"],
+      "labels": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug"
+      ],
       "series": [
-        { "name": "Online inference", "values": [12, 15, 19, 24, 31, 39, 48, 57] },
-        { "name": "Batch inference", "values": [8, 9, 11, 13, 16, 20, 25, 28] }
+        {
+          "name": "Online inference",
+          "values": [
+            12,
+            15,
+            19,
+            24,
+            31,
+            39,
+            48,
+            57
+          ]
+        },
+        {
+          "name": "Batch inference",
+          "values": [
+            8,
+            9,
+            11,
+            13,
+            16,
+            20,
+            25,
+            28
+          ]
+        }
       ],
       "conclusion": "Line charts fit time-series trends; 2.25pt lines + circular data points, gridlines 1E293B fade into the dark base"
     },
@@ -113,9 +274,22 @@
       "source": "NEXA Template Gallery",
       "chartType": "doughnut",
       "chartTitle": "Compute Resource Mix",
-      "labels": ["Online services", "Offline training", "Elastic pool", "Reserved"],
+      "labels": [
+        "Online services",
+        "Offline training",
+        "Elastic pool",
+        "Reserved"
+      ],
       "series": [
-        { "name": "Share", "values": [42, 31, 18, 9] }
+        {
+          "name": "Share",
+          "values": [
+            42,
+            31,
+            18,
+            9
+          ]
+        }
       ],
       "conclusion": "Doughnut hole 50%, best for 3-5 share categories; series colors rotate in neon-palette order"
     },
@@ -124,10 +298,30 @@
       "title": "Big KPI Numbers Layout — Neon Digits",
       "source": "NEXA Template Gallery",
       "items": [
-        { "value": "99.99%", "label": "Service availability", "change": "18 straight months", "scheme": "cyan" },
-        { "value": "98ms", "label": "P99 latency", "change": "-34% YoY", "scheme": "purple" },
-        { "value": "12.4k", "label": "Peak QPS", "change": "3x after scale-out", "scheme": "blue" },
-        { "value": "27%", "label": "Unit cost reduction", "change": "Driven by hybrid scheduling", "scheme": "green" }
+        {
+          "value": "99.99%",
+          "label": "Service availability",
+          "change": "18 straight months",
+          "scheme": "cyan"
+        },
+        {
+          "value": "98ms",
+          "label": "P99 latency",
+          "change": "-34% YoY",
+          "scheme": "purple"
+        },
+        {
+          "value": "12.4k",
+          "label": "Peak QPS",
+          "change": "3x after scale-out",
+          "scheme": "blue"
+        },
+        {
+          "value": "27%",
+          "label": "Unit cost reduction",
+          "change": "Driven by hybrid scheduling",
+          "scheme": "green"
+        }
       ],
       "conclusion": "KPI big numbers go neon, labels and deltas stay light gray; on a dark base the number is the spotlight"
     },
@@ -136,10 +330,30 @@
       "title": "Timeline Layout — Diamond Neon Nodes",
       "source": "NEXA Template Gallery",
       "items": [
-        { "time": "Q1", "label": "Project Kickoff", "desc": "Architecture review passed", "scheme": "cyan" },
-        { "time": "Q2", "label": "Core Launch", "desc": "Inference gateway GA", "scheme": "purple" },
-        { "time": "Q3", "label": "Multi-Region DR", "desc": "3 regions, 5 data centers", "scheme": "blue" },
-        { "time": "Q4", "label": "Ecosystem Open", "desc": "Developer platform beta", "scheme": "green" }
+        {
+          "time": "Q1",
+          "label": "Project Kickoff",
+          "desc": "Architecture review passed",
+          "scheme": "cyan"
+        },
+        {
+          "time": "Q2",
+          "label": "Core Launch",
+          "desc": "Inference gateway GA",
+          "scheme": "purple"
+        },
+        {
+          "time": "Q3",
+          "label": "Multi-Region DR",
+          "desc": "3 regions, 5 data centers",
+          "scheme": "blue"
+        },
+        {
+          "time": "Q4",
+          "label": "Ecosystem Open",
+          "desc": "Developer platform beta",
+          "scheme": "green"
+        }
       ]
     },
     {
@@ -147,10 +361,30 @@
       "title": "Team Layout — Avatar Cards",
       "source": "NEXA Template Gallery",
       "members": [
-        ["Chen", "Platform Architecture", "Inference gateway / scheduling kernel", "cyan"],
-        ["Lin", "Kernel Optimization", "Operator fusion / memory management", "purple"],
-        ["Zhao", "Observability", "Tracing / dashboards / alerting", "blue"],
-        ["Zhou", "Quality Assurance", "Chaos engineering / visual spot checks", "green"]
+        [
+          "Chen",
+          "Platform Architecture",
+          "Inference gateway / scheduling kernel",
+          "cyan"
+        ],
+        [
+          "Lin",
+          "Kernel Optimization",
+          "Operator fusion / memory management",
+          "purple"
+        ],
+        [
+          "Zhao",
+          "Observability",
+          "Tracing / dashboards / alerting",
+          "blue"
+        ],
+        [
+          "Zhou",
+          "Quality Assurance",
+          "Chaos engineering / visual spot checks",
+          "green"
+        ]
       ]
     },
     {
@@ -160,12 +394,22 @@
       "left": {
         "title": "Self-Built Data Center",
         "scheme": "slate",
-        "items": ["CAPEX ¥0.32B", "9-month delivery", "Data stays in-domain", "Scale-out constrained by procurement"]
+        "items": [
+          "CAPEX ¥0.32B",
+          "9-month delivery",
+          "Data stays in-domain",
+          "Scale-out constrained by procurement"
+        ]
       },
       "right": {
         "title": "NEXA Cloud",
         "scheme": "cyan",
-        "items": ["OPEX pay-as-you-go", "6-week delivery", "Core data stays in-domain", "Second-level elastic scale-out"]
+        "items": [
+          "OPEX pay-as-you-go",
+          "6-week delivery",
+          "Core data stays in-domain",
+          "Second-level elastic scale-out"
+        ]
       }
     },
     {
@@ -186,18 +430,65 @@
       "title": "Square Icon System — 8-Key Rotation",
       "source": "NEXA Template Gallery",
       "blocks": [
-        { "type": "paragraph", "h": 0.5, "text": "Icon containers are square dark bases + neon borders, using Unicode geometric characters (no emoji), with colors rotating across the 8 scheme keys." },
         {
-          "type": "icon_grid", "h": 3.9, "cols": 4, "cardH": 1.85,
+          "type": "paragraph",
+          "h": 0.5,
+          "text": "Icon containers are square dark bases + neon borders, using Unicode geometric characters (no emoji), with colors rotating across the 8 scheme keys."
+        },
+        {
+          "type": "icon_grid",
+          "h": 3.9,
+          "cols": 4,
+          "cardH": 1.85,
           "items": [
-            { "icon": "◆", "label": "Ultra-Fast Inference", "desc": "First token < 100ms", "scheme": "cyan" },
-            { "icon": "⊕", "label": "Elastic Scaling", "desc": "Second-level scale-out", "scheme": "purple" },
-            { "icon": "▲", "label": "Cost Optimization", "desc": "Unit cost -27%", "scheme": "blue" },
-            { "icon": "●", "label": "Full-Chain Tracing", "desc": "End-to-end observability", "scheme": "green" },
-            { "icon": "■", "label": "Canary Release", "desc": "5%→50% traffic", "scheme": "red" },
-            { "icon": "✚", "label": "Multi-Region DR", "desc": "3 regions, 5 data centers", "scheme": "amber" },
-            { "icon": "⊙", "label": "Model Marketplace", "desc": "30+ ready to use", "scheme": "pink" },
-            { "icon": "※", "label": "Security & Compliance", "desc": "MLPS Level 3", "scheme": "slate" }
+            {
+              "icon": "◆",
+              "label": "Ultra-Fast Inference",
+              "desc": "First token < 100ms",
+              "scheme": "cyan"
+            },
+            {
+              "icon": "⊕",
+              "label": "Elastic Scaling",
+              "desc": "Second-level scale-out",
+              "scheme": "purple"
+            },
+            {
+              "icon": "▲",
+              "label": "Cost Optimization",
+              "desc": "Unit cost -27%",
+              "scheme": "blue"
+            },
+            {
+              "icon": "●",
+              "label": "Full-Chain Tracing",
+              "desc": "End-to-end observability",
+              "scheme": "green"
+            },
+            {
+              "icon": "■",
+              "label": "Canary Release",
+              "desc": "5%→50% traffic",
+              "scheme": "red"
+            },
+            {
+              "icon": "✚",
+              "label": "Multi-Region DR",
+              "desc": "3 regions, 5 data centers",
+              "scheme": "amber"
+            },
+            {
+              "icon": "⊙",
+              "label": "Model Marketplace",
+              "desc": "30+ ready to use",
+              "scheme": "pink"
+            },
+            {
+              "icon": "※",
+              "label": "Security & Compliance",
+              "desc": "MLPS Level 3",
+              "scheme": "slate"
+            }
           ]
         }
       ],
@@ -209,19 +500,40 @@
       "source": "NEXA Template Gallery",
       "blocks": [
         {
-          "type": "step_flow", "h": 1.4,
+          "type": "step_flow",
+          "h": 1.4,
           "items": [
-            ["Onboard", "One line of code with an API key", "cyan"],
-            ["Load Test", "Replay real traffic", "purple"],
-            ["Canary", "Shift 5% → 50%", "blue"],
-            ["Full Rollout", "SLA-backed monitoring", "green"]
+            [
+              "Onboard",
+              "One line of code with an API key",
+              "cyan"
+            ],
+            [
+              "Load Test",
+              "Replay real traffic",
+              "purple"
+            ],
+            [
+              "Canary",
+              "Shift 5% → 50%",
+              "blue"
+            ],
+            [
+              "Full Rollout",
+              "SLA-backed monitoring",
+              "green"
+            ]
           ]
         },
-        { "type": "bullets", "h": 1.6, "items": [
-          "Step flow = square numbers + neon connectors + three text lines (step name/description/scheme key)",
-          "Best for linear flows of 4 stages or fewer; beyond that, split across two pages or switch to a timeline",
-          "Colors advance cyan→purple→blue→green, implying the flow's direction"
-        ] }
+        {
+          "type": "bullets",
+          "h": 1.6,
+          "items": [
+            "Step flow = square numbers + neon connectors + three text lines (step name/description/scheme key)",
+            "Best for linear flows of 4 stages or fewer; beyond that, split across two pages or switch to a timeline",
+            "Colors advance cyan→purple→blue→green, implying the flow's direction"
+          ]
+        }
       ]
     },
     {
@@ -229,22 +541,103 @@
       "title": "Dark Panel Swatch — 8-Key Quick Reference",
       "source": "NEXA Template Gallery",
       "blocks": [
-        { "type": "paragraph", "h": 0.55, "text": "The 8 CARD_SCHEMES keys: hue-tinted dark bases + neon top bars, replacing the pastel cards of light templates. slate is the low-saturation auxiliary key; titles automatically switch to light gray E2E8F0." },
         {
-          "type": "color_grid", "h": 3.25, "cols": 4, "cardH": 1.55,
+          "type": "paragraph",
+          "h": 0.55,
+          "text": "The 8 CARD_SCHEMES keys: hue-tinted dark bases + neon top bars, replacing the pastel cards of light templates. slate is the low-saturation auxiliary key; titles automatically switch to light gray E2E8F0."
+        },
+        {
+          "type": "color_grid",
+          "h": 3.25,
+          "cols": 4,
+          "cardH": 1.55,
           "items": [
-            { "label": "cyan",   "rgb": "R15 G39 B51",  "hex": "#0F2733", "bg": "0F2733", "color": "22D3EE" },
-            { "label": "purple", "rgb": "R29 G23 B53",  "hex": "#1D1735", "bg": "1D1735", "color": "8B5CF6" },
-            { "label": "blue",   "rgb": "R18 G34 B64",  "hex": "#122240", "bg": "122240", "color": "3B82F6" },
-            { "label": "green",  "rgb": "R15 G43 B34",  "hex": "#0F2B22", "bg": "0F2B22", "color": "34D399" },
-            { "label": "red",    "rgb": "R51 G24 B24",  "hex": "#331818", "bg": "331818", "color": "F87171" },
-            { "label": "amber",  "rgb": "R51 G39 B16",  "hex": "#332710", "bg": "332710", "color": "F59E0B" },
-            { "label": "pink",   "rgb": "R51 G20 B40",  "hex": "#331428", "bg": "331428", "color": "F472B6" },
-            { "label": "slate",  "rgb": "R20 G30 B48",  "hex": "#141E30", "bg": "141E30", "color": "8CA0B8" }
+            {
+              "label": "cyan",
+              "rgb": "R15 G39 B51",
+              "hex": "#0F2733",
+              "bg": "0F2733",
+              "color": "22D3EE"
+            },
+            {
+              "label": "purple",
+              "rgb": "R29 G23 B53",
+              "hex": "#1D1735",
+              "bg": "1D1735",
+              "color": "8B5CF6"
+            },
+            {
+              "label": "blue",
+              "rgb": "R18 G34 B64",
+              "hex": "#122240",
+              "bg": "122240",
+              "color": "3B82F6"
+            },
+            {
+              "label": "green",
+              "rgb": "R15 G43 B34",
+              "hex": "#0F2B22",
+              "bg": "0F2B22",
+              "color": "34D399"
+            },
+            {
+              "label": "red",
+              "rgb": "R51 G24 B24",
+              "hex": "#331818",
+              "bg": "331818",
+              "color": "F87171"
+            },
+            {
+              "label": "amber",
+              "rgb": "R51 G39 B16",
+              "hex": "#332710",
+              "bg": "332710",
+              "color": "F59E0B"
+            },
+            {
+              "label": "pink",
+              "rgb": "R51 G20 B40",
+              "hex": "#331428",
+              "bg": "331428",
+              "color": "F472B6"
+            },
+            {
+              "label": "slate",
+              "rgb": "R20 G30 B48",
+              "hex": "#141E30",
+              "bg": "141E30",
+              "color": "8CA0B8"
+            }
           ]
         }
       ],
       "conclusion": "Design discipline: the band motif is the deck's only decoration · neon goes only to data and emphasis · large areas are always deep blue-black"
+    },
+    {
+      "type": "image_text",
+      "title": "Image + text",
+      "kicker": "Gallery",
+      "side": "right",
+      "text": "One image, one text column — the image fills its half at cover fit, cropped from a 16:10 source.",
+      "bullets": [
+        "Cover-fit fills the frame",
+        "Side switches left or right",
+        "Caption renders under the image"
+      ],
+      "image": {
+        "src": "../../../assets/sample-photo.png",
+        "fit": "cover",
+        "caption": "Placeholder photo, resolved relative to this JSON"
+      }
+    },
+    {
+      "type": "full_image",
+      "image": {
+        "src": "../../../assets/sample-photo.png",
+        "fit": "cover"
+      },
+      "title": "Full-bleed image",
+      "caption": "Overlay title and caption on an automatic scrim"
     },
     {
       "type": "closing",

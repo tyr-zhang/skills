@@ -4,8 +4,9 @@
  *
  * Shared layout engine for html-pptx-writer. Consumes the SAME content.json
  * schema and template meta.json files as pptx-writer, including the extended
- * ones: all 14 slide types (cover/agenda/section/content/two_column/three_column/
- * data/kpi/timeline/team/comparison/chart/quote/closing) and the 8 rich content
+ * ones: all 16 slide types (cover/agenda/section/content/two_column/three_column/
+ * data/kpi/timeline/team/comparison/chart/quote/image_text/full_image/closing)
+ * and the 8 rich content
  * block sub-types (paragraph/bullets/callout/card_grid/color_grid/icon_grid/kpi/
  * step_flow) so deck structure stays consistent with pptx-writer's output.
  *
@@ -88,6 +89,42 @@ function readAssetDataUri(tplDir, rel) {
   if (!fs.existsSync(p)) return null;
   const ext = path.extname(p).slice(1).toLowerCase() || "png";
   return `data:image/${ext};base64,${fs.readFileSync(p).toString("base64")}`;
+}
+
+const IMAGE_MIME = { png: "png", jpg: "jpeg", jpeg: "jpeg", gif: "gif", webp: "webp", svg: "svg+xml", bmp: "bmp" };
+
+/**
+ * Resolve a content image src to an inline data URI. Accepted forms, in order:
+ *   (a) "data:image/...;base64,..." — passed through (normalized)
+ *   (b) absolute filesystem path
+ *   (c) path relative to the content JSON's directory (fall back to cwd)
+ * Returns null (with a console warning) when the image cannot be read —
+ * callers render a muted placeholder box instead of failing the deck.
+ */
+function resolveImageAsset(src, ctx) {
+  if (!src) return null;
+  const s = String(src).trim();
+  const m = s.match(/^data:image\/([a-z0-9.+-]+);base64,(.*)$/i);
+  if (m) return `data:image/${m[1].toLowerCase()};base64,${m[2]}`;
+  const dirs = [];
+  if (ctx && ctx.contentDir) dirs.push(ctx.contentDir);
+  dirs.push(process.cwd());
+  for (const dir of dirs) {
+    const p = path.resolve(dir, s);
+    if (fs.existsSync(p)) {
+      const ext = path.extname(p).slice(1).toLowerCase() || "png";
+      return `data:image/${IMAGE_MIME[ext] || ext};base64,${fs.readFileSync(p).toString("base64")}`;
+    }
+  }
+  console.warn(`html_engine: image not found: ${src}`);
+  return null;
+}
+
+/** Content-image <img> element. Omitted entirely when the data URI is null. */
+function imgEl(x, y, w, h, dataUri, fit, extraClass) {
+  if (!dataUri) return "";
+  const cls = extraClass ? ` class="${extraClass}"` : "";
+  return `<img src="${dataUri}"${cls} data-el="img" data-fit="${fit || "cover"}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`;
 }
 
 /** Map a content "scheme" name (cyan/purple/navy/...) to a TEXT-SAFE accent color. */
@@ -224,6 +261,13 @@ function baseCss(th) {
 .t-ghost-num { font-family: ${th.fHead}; font-weight: 700; color: rgba(255,255,255,0.10); }
 .t-foot { font-size: 13px; color: #${c.muted}; }
 .slide.dark .t-foot { color: #${c.mutedDark}; }
+
+/* content images (image_text / full_image) */
+.slide img[data-el] { object-fit: cover; object-position: center; }
+.slide img[data-el][data-fit="contain"] { object-fit: contain; }
+.t-photo { border-radius: 12px; }
+.t-scrim { background: linear-gradient(to top, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.30) 42%, rgba(0,0,0,0) 78%); }
+.t-imgcap { font-size: 13px; color: rgba(255,255,255,0.85); }
 
 /* callout banner */
 .t-callout { border-radius: 10px; display: flex; align-items: center; padding: 0 24px; }
@@ -1071,6 +1115,84 @@ function renderClosing(s, ctx) {
   return { html: `<section class="slide${dark ? " dark" : ""}" data-notes="${esc(notes)}">${inner}</section>` };
 }
 
+function renderImageText(s, ctx) {
+  const { th } = ctx;
+  let inner = kickerEl(ctx, s) + textEl(M, M, W, 44, "t-title t-head", esc(s.title || ""));
+  const notes = [s.title || ""];
+  const colW = (W - 48) / 2;
+  const top = M + 96;
+  const colH = CANVAS_H - top - 56;
+  const imgObj = typeof s.image === "string" ? { src: s.image } : s.image || {};
+  const uri = resolveImageAsset(imgObj.src, ctx);
+  const fit = imgObj.fit === "contain" ? "contain" : "cover";
+  const caption = imgObj.caption || "";
+  const hasText = !!(s.text || (s.bullets || []).length);
+  // 50/50 split of the content area; `side` decides which half holds the image (default right)
+  const imgX = hasText ? (s.side === "left" ? M : M + colW + 48) : M;
+  const txtX = s.side === "left" ? M + colW + 48 : M;
+  const imgW = hasText ? colW : W;
+  // reserve caption row and conclusion-strip clearance so they never collide
+  const imgH = colH - (caption ? 30 : 0) - (s.conclusion ? 52 : 0);
+  if (uri) {
+    inner += imgEl(imgX, top, imgW, imgH, uri, fit, "t-photo");
+  } else {
+    inner += shapeEl(imgX, top, imgW, imgH, "t-card");
+    inner += textEl(imgX + 24, top + imgH / 2 - 14, imgW - 48, 28, "t-note", esc("image unavailable: " + path.basename(String(imgObj.src || ""))), "text-align:center");
+  }
+  if (caption) {
+    inner += textEl(imgX, top + imgH + 8, imgW, 22, "t-note", esc(caption));
+    notes.push(caption);
+  }
+  if (s.text) {
+    inner += textEl(txtX, top, colW - 8, 150, "", esc(s.text));
+    notes.push(s.text);
+  }
+  if ((s.bullets || []).length) {
+    const by = top + (s.text ? 170 : 8);
+    inner += bulletsHtml(s.bullets, txtX + 4, by, colW - 8, 56);
+    s.bullets.forEach((b) => notes.push(b));
+  }
+  let footY = CANVAS_H - 56;
+  if (s.conclusion) {
+    const col = th.c.accent;
+    inner += shapeEl(M, footY - 52, W, 46, "t-conclusion", `background:${hexRgba(col, 0.12)};color:#${col}`);
+    inner += textEl(M + 22, footY - 42, W - 44, 28, "", esc(s.conclusion));
+    notes.push(s.conclusion);
+    footY -= 58;
+  }
+  if (s.source) inner += textEl(M, footY - 26, W, 22, "t-note", esc("Source: " + s.source));
+  inner += pageChrome(ctx, false);
+  return { html: `<section class="slide" data-notes="${esc(notes.join("\n"))}">${inner}</section>` };
+}
+
+function renderFullImage(s, ctx) {
+  const { th } = ctx;
+  const imgObj = typeof s.image === "string" ? { src: s.image } : s.image || {};
+  const uri = resolveImageAsset(imgObj.src, ctx);
+  const fit = imgObj.fit === "contain" ? "contain" : "cover";
+  let inner = "";
+  if (uri) {
+    inner += imgEl(0, 0, CANVAS_W, CANVAS_H, uri, fit);
+  } else {
+    inner += shapeEl(0, 0, CANVAS_W, CANVAS_H, "", `background:#${th.c.ghost}`);
+    inner += textEl(CANVAS_W / 2 - 300, CANVAS_H / 2 - 14, 600, 28, "t-note", esc("image unavailable: " + path.basename(String(imgObj.src || ""))), "text-align:center");
+  }
+  const title = s.title || "";
+  const caption = s.caption || "";
+  const source = s.source || "";
+  const hasOverlay = !!(title || caption || source);
+  if (hasOverlay) {
+    if (uri) inner += shapeEl(0, CANVAS_H * 0.42, CANVAS_W, CANVAS_H * 0.58, "t-scrim");
+    if (title) inner += textEl(M, CANVAS_H - 170, W, 66, "t-cover-title", esc(title), uri ? "color:#FFFFFF" : `color:#${th.c.textDark}`);
+    if (caption) inner += textEl(M, CANVAS_H - 92, W, 26, uri ? "t-imgcap" : "", esc(caption), uri ? "" : `color:#${th.c.mutedDark}`);
+    if (source) inner += textEl(M, CANVAS_H - 60, W, 20, uri ? "t-imgcap" : "t-note", esc("Source: " + source), uri ? "font-size:11px;opacity:0.75" : "");
+  }
+  // no chrome on full_image in either engine (pure photo pages stay clean)
+  const notes = [title, caption].filter(Boolean).join("\n");
+  // always dark: contain letterbox and overlay text sit on --c-bg-dark / scrim
+  return { html: `<section class="slide dark" data-notes="${esc(notes)}">${inner}</section>` };
+}
+
 const RENDERERS = {
   cover: renderCover,
   agenda: renderAgenda,
@@ -1085,6 +1207,8 @@ const RENDERERS = {
   quote: renderQuote,
   comparison: renderComparison,
   timeline: renderTimeline,
+  image_text: renderImageText,
+  full_image: renderFullImage,
   closing: renderClosing,
 };
 
@@ -1164,9 +1288,9 @@ ${inner}
  * Render the deck to a single self-contained HTML file (the final artifact).
  * @returns {{ html: string, slideCount: number }}
  */
-function renderDeck(content, meta, tplDir) {
+function renderDeck(content, meta, tplDir, contentDir) {
   const th = buildTheme(meta);
-  const ctx = { th, meta, tplDir, deck: content.meta || {} };
+  const ctx = { th, meta, tplDir, deck: content.meta || {}, contentDir: contentDir || null };
   const supported = meta.supported_slide_types || Object.keys(RENDERERS);
   let sectionIdx = 0;
   const sections = content.slides.map((s, idx) => {

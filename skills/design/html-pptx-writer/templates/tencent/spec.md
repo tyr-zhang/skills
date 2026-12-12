@@ -81,6 +81,10 @@
 - Central "Thanks" 88pt Bold white
 - Tencent logo bottom-left
 
+### 4.7 Image pages (image_text / full_image)
+- `image_text`: 50/50 split of the content area — image on `side` (default right), text/bullets on the other half; caption under the image; cover/contain fit; no text → full-width image. Coordinates: image box x0.4 (side left) / x6.865 (default right), y1.7, w6.065, h = 4.8 − caption reserve (0.34) − conclusion reserve (0.55); standard content header (kicker + blue title + page number) still applies
+- `full_image`: full-bleed image page: image 0,0,13.33,7.5 at cover/contain (contain letterboxes on deep blue 0052D9); optional white overlay title/caption/Source on a bottom scrim (html gradient / stacked translucent bands, y3.15 / y5.4); no header, footer, or page number on this page
+
 ## 5. Component Library
 
 - **Tencent 5-color swatches**: fixed 5 colors, others forbidden
@@ -91,11 +95,12 @@
 - **Chart legend small labels**: supplement color #FBAE40 (chart scenarios only)
 - **icon_grid**: square icon containers 0.7in + Unicode geometric glyphs + four colors (blue/cyan/green/orange); `it.icon` single glyph, `it.scheme` picks the color, `it.label/desc` the text
 - **step_flow**: soft-color step cards 1.15in + primary-blue number blocks + scheme-color titles + gray descriptions + → arrows between cards; supports `[label, desc, scheme]` tuples
+- **image**: Content image (image_text/full_image) — src: data-URI or path relative to content JSON; fit cover/contain; caption; scrim on overlay text; no colors from content
 
 ## 7. Samples
 
 - `examples/sample-content.json` (default): 13 pages from the original file 《腾讯模版.pptx》 — cover / agenda / 3 sections / 3 content-type pages / 4 chart style references. Shows how the "graphic color reference" and "text color reference" palettes are applied.
-- `examples/sample-content-gallery.json` (**page-style gallery**): a 19-page "all layouts × charts × icons × components" quick-reference booklet. Covers 9 content layouts (two-column / three-column / data / **charts (bar/line/pie+doughnut)** / KPI / timeline / team / comparison / quote) + an 8-item icon grid + a 4-step flow + a 5-color swatch combo page. **Comparison layout centers both columns as a whole**: columns start at x0=0.715 (total width 11.9, 13.33 canvas with equal 0.715in margins), and the arrow badge center aligns to the gap center 6.665 and the content-area vertical center 4.0.
+- `examples/sample-content-gallery.json` (**page-style gallery**): a 19-page "all layouts × charts × icons × components" quick-reference booklet. Covers 9 content layouts (two-column / three-column / data / **charts (bar/line/pie+doughnut)** / KPI / timeline / team / comparison / quote) + an 8-item icon grid + a 4-step flow + a 5-color swatch combo page. **Comparison layout centers both columns as a whole**: columns start at x0=0.715 (total width 11.9, 13.33 canvas with equal 0.715in margins), and the arrow badge center aligns to the gap center 6.665 and the content-area vertical center 4.0. The gallery includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON).
 
 - No colors outside the 5-color primary palette (yellow #FBAE40 allowed only in chart legends / small labels)
 - No cards with overly large corner radii (rectRadius ≤ 0.08)

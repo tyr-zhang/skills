@@ -28,7 +28,8 @@ RECOMMENDED_FIELDS = ["tags", "industry", "mood", "color_scheme", "typography",
                       "layout", "supported_slide_types", "priority", "updated"]
 KNOWN_SLIDE_TYPES = {
     "cover", "agenda", "section", "content", "two_column", "three_column",
-    "data", "kpi", "timeline", "team", "comparison", "chart", "quote", "closing",
+    "data", "kpi", "timeline", "team", "comparison", "chart", "quote",
+    "image_text", "full_image", "closing",
 }
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
 HEX_RE = re.compile(r"^[0-9A-Fa-f]{6}$")

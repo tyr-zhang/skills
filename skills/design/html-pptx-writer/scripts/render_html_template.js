@@ -118,7 +118,8 @@ function main() {
   }
 
   const engine = require(path.join(__dirname, "lib", "html_engine.js"));
-  const { html, slideCount } = engine.renderDeck(content, meta, tplDir);
+  const contentDir = path.dirname(path.resolve(args.content));
+  const { html, slideCount } = engine.renderDeck(content, meta, tplDir, contentDir);
 
   const outAbs = path.resolve(args.out);
   fs.writeFileSync(outAbs, html, "utf8");

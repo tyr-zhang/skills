@@ -18,7 +18,7 @@ One self-contained `deck.html`:
 | `class="slide"` (+ `dark`) | One page; root `background-color` is the page background |
 | `data-el="text"` | Text block — inline `left/top/width/height` geometry + role classes |
 | `data-el="shape"` | Decorative block (rules, dots, cards, nodes); `data-shape="circle"` for circles |
-| `data-el="img"` (+ `data-bg-image`) | Full-bleed background image, inlined as `data:` URI |
+| `data-el="img"` (+ `data-bg-image`) | Image, inlined as `data:` URI — full-bleed background (cover/closing brand assets) or content image (`image_text`/`full_image`); `data-fit="cover"` (default) crops to fill, `data-fit="contain"` letterboxes |
 | `data-el="chart"` | Native HTML/SVG chart (see below) |
 | `data-notes` on `.slide` | Speaker notes as plain text (kept in the DOM; not rendered) |
 
@@ -63,6 +63,8 @@ A template may ship `templates/<id>/theme.css`; the engine appends it after the 
 - **Fonts render on the viewer's machine** — meta typography names fall back to web-safe stacks; preview on an Office-less machine to see fallbacks.
 - **Single-series charts only** (schema rule); multi-series needs an engine extension.
 - **Layout geometry constants** (margins, card sizes, timeline spacing) live in `html_engine.js`; they are tuned for the 9 templates and apply uniformly.
+- **Content images are inlined as data URIs** — each image adds ~1.37× its file size to deck.html, and relative `image.src` paths resolve against the content JSON's directory at render time.
+- **Missing/unreadable `image.src` never fails the deck** — the engine renders a muted placeholder box, keeps all text, and prints a console warning.
 - **No build step** — hand-edits to a rendered deck.html are possible but get overwritten on re-render; always edit content.json/theme.css and re-render.
 
 ## Adding a template

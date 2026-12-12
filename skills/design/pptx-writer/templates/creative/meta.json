@@ -1,7 +1,7 @@
 {
   "id": "creative",
   "name": "Creative Marketing Template",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Creative marketing PPT template: white background + coral/yellow/teal/purple four-color clash + top-right geometric collage motif + large-radius rounded cards. Suited for brand marketing, campaign planning, creative proposals, and social media retrospectives.",
   "tags": [
     "creative",
@@ -16,8 +16,19 @@
     "colorful",
     "light"
   ],
-  "industry": ["retail", "tech", "education", "media"],
-  "mood": ["energetic", "playful", "modern", "bold", "creative"],
+  "industry": [
+    "retail",
+    "tech",
+    "education",
+    "media"
+  ],
+  "mood": [
+    "energetic",
+    "playful",
+    "modern",
+    "bold",
+    "creative"
+  ],
   "color_scheme": {
     "primary": "FF6B6B",
     "secondary": "FFD93D",
@@ -47,7 +58,10 @@
     "size_caption": 11
   },
   "layout": "LAYOUT_WIDE",
-  "page_size": { "width": 13.33, "height": 7.5 },
+  "page_size": {
+    "width": 13.33,
+    "height": 7.5
+  },
   "supported_slide_types": [
     "cover",
     "agenda",
@@ -62,6 +76,8 @@
     "comparison",
     "chart",
     "quote",
+    "image_text",
+    "full_image",
     "closing"
   ],
   "priority": 55,
@@ -71,5 +87,5 @@
     "note": "Wordmark is a demo placeholder; replace drawBrandMark when wiring in a real brand"
   },
   "author": "pptx-writer",
-  "updated": "2026-09-07"
+  "updated": "2026-12-12"
 }

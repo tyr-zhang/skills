@@ -171,7 +171,8 @@ function main() {
     fail(`Template gen_ppt.js does not export createPresentation(content, options): ${genPath}`);
   }
   const outAbs = path.resolve(args.out);
-  Promise.resolve(mod.createPresentation(content, { output: outAbs }))
+  const contentDir = path.dirname(path.resolve(args.content));
+  Promise.resolve(mod.createPresentation(content, { output: outAbs, contentDir }))
     .then((result) => {
       const out = result || outAbs;
       if (!fs.existsSync(out)) fail(`Generation finished but the output file does not exist: ${out}`);

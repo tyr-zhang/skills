@@ -17,10 +17,22 @@
       "type": "agenda",
       "title": "Contents",
       "items": [
-        { "title": "Layout overview", "desc": "Cover / contents / section / content / two-column / data / comparison / closing" },
-        { "title": "Two content-page forms", "desc": "Bullets list form and data card grid form" },
-        { "title": "Data page trio", "desc": "KPI white cards in a row + bar/line/doughnut charts" },
-        { "title": "Comparison layout", "desc": "White-card left/right comparison + tint headers" }
+        {
+          "title": "Layout overview",
+          "desc": "Cover / contents / section / content / two-column / data / comparison / closing"
+        },
+        {
+          "title": "Two content-page forms",
+          "desc": "Bullets list form and data card grid form"
+        },
+        {
+          "title": "Data page trio",
+          "desc": "KPI white cards in a row + bar/line/doughnut charts"
+        },
+        {
+          "title": "Comparison layout",
+          "desc": "White-card left/right comparison + tint headers"
+        }
       ]
     },
     {
@@ -44,10 +56,22 @@
       "type": "content",
       "title": "Content page · data card form",
       "blocks": [
-        { "header": "Retention split is stark", "text": "D3 churn for the new feature concentrates in the onboarding flow; recommend A/B testing slimmer first-run steps" },
-        { "header": "Channel efficiency diverging", "text": "Search ad CAC is 38% below feed ads, but the volume ceiling is clear" },
-        { "header": "Strong time-of-day effect", "text": "Weekday 8-10pm contributes 46% of transactions; push windows should align" },
-        { "header": "Order values shifting up", "text": "High-ticket SKU share rose from 12% to 19%; the hero-placement strategy is working" }
+        {
+          "header": "Retention split is stark",
+          "text": "D3 churn for the new feature concentrates in the onboarding flow; recommend A/B testing slimmer first-run steps"
+        },
+        {
+          "header": "Channel efficiency diverging",
+          "text": "Search ad CAC is 38% below feed ads, but the volume ceiling is clear"
+        },
+        {
+          "header": "Strong time-of-day effect",
+          "text": "Weekday 8-10pm contributes 46% of transactions; push windows should align"
+        },
+        {
+          "header": "Order values shifting up",
+          "text": "High-ticket SKU share rose from 12% to 19%; the hero-placement strategy is working"
+        }
       ],
       "note": "With blocks >= 4 the layout auto-switches to a two-column white-card grid; headers state conclusions, not topics."
     },
@@ -65,8 +89,20 @@
       "right": {
         "chart": {
           "type": "line",
-          "labels": ["D1", "D3", "D7", "D14", "D30"],
-          "values": [100, 62, 45, 34, 27]
+          "labels": [
+            "D1",
+            "D3",
+            "D7",
+            "D14",
+            "D30"
+          ],
+          "values": [
+            100,
+            62,
+            45,
+            34,
+            27
+          ]
         }
       }
     },
@@ -79,28 +115,74 @@
       "type": "data",
       "title": "Data page · KPI + bar chart",
       "kpis": [
-        { "label": "Monthly active users", "value": "2.84M", "change": "+9.2%" },
-        { "label": "Next-month retention", "value": "47%", "change": "+3.1pp" },
-        { "label": "Avg time per user", "value": "24.6 min", "change": "+11%" },
-        { "label": "Paid conversion", "value": "4.8%", "change": "+0.6pp" }
+        {
+          "label": "Monthly active users",
+          "value": "2.84M",
+          "change": "+9.2%"
+        },
+        {
+          "label": "Next-month retention",
+          "value": "47%",
+          "change": "+3.1pp"
+        },
+        {
+          "label": "Avg time per user",
+          "value": "24.6 min",
+          "change": "+11%"
+        },
+        {
+          "label": "Paid conversion",
+          "value": "4.8%",
+          "change": "+0.6pp"
+        }
       ],
       "chart": {
         "type": "bar",
-        "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-        "values": [231, 244, 252, 263, 271, 284]
+        "labels": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun"
+        ],
+        "values": [
+          231,
+          244,
+          252,
+          263,
+          271,
+          284
+        ]
       }
     },
     {
       "type": "data",
       "title": "Data page · KPI + doughnut chart",
       "kpis": [
-        { "label": "New-customer share", "value": "38%", "change": "+6pp" },
-        { "label": "Repeat purchase rate", "value": "52%", "change": "+4pp" }
+        {
+          "label": "New-customer share",
+          "value": "38%",
+          "change": "+6pp"
+        },
+        {
+          "label": "Repeat purchase rate",
+          "value": "52%",
+          "change": "+4pp"
+        }
       ],
       "chart": {
         "type": "doughnut",
-        "labels": ["New-customer first purchase", "Repeat purchase", "Win-back"],
-        "values": [38, 52, 10]
+        "labels": [
+          "New-customer first purchase",
+          "Repeat purchase",
+          "Win-back"
+        ],
+        "values": [
+          38,
+          52,
+          10
+        ]
       }
     },
     {
@@ -124,6 +206,32 @@
           "Clear intent, high conversion"
         ]
       }
+    },
+    {
+      "type": "image_text",
+      "title": "Image + text",
+      "kicker": "Gallery",
+      "side": "right",
+      "text": "One image, one text column — the image fills its half at cover fit, cropped from a 16:10 source.",
+      "bullets": [
+        "Cover-fit fills the frame",
+        "Side switches left or right",
+        "Caption renders under the image"
+      ],
+      "image": {
+        "src": "../../../../assets/sample-photo.png",
+        "fit": "cover",
+        "caption": "Placeholder photo, resolved relative to this JSON"
+      }
+    },
+    {
+      "type": "full_image",
+      "image": {
+        "src": "../../../../assets/sample-photo.png",
+        "fit": "cover"
+      },
+      "title": "Full-bleed image",
+      "caption": "Overlay title and caption on an automatic scrim"
     },
     {
       "type": "closing",

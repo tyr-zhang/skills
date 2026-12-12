@@ -15,9 +15,21 @@
       "type": "agenda",
       "title": "目录",
       "items": [
-        { "num": "01", "name": "页面风格总览", "page": "P04-14" },
-        { "num": "02", "name": "图标体系", "page": "P16" },
-        { "num": "03", "name": "组件组合", "page": "P17-18" }
+        {
+          "num": "01",
+          "name": "页面风格总览",
+          "page": "P04-14"
+        },
+        {
+          "num": "02",
+          "name": "图标体系",
+          "page": "P16"
+        },
+        {
+          "num": "03",
+          "name": "组件组合",
+          "page": "P17-18"
+        }
       ]
     },
     {
@@ -59,9 +71,21 @@
       "kicker": "LAYOUT · THREE COLUMN",
       "source": "Tencent Template Gallery",
       "items": [
-        { "title": "卡片一 · 蓝", "desc": "淡蓝底 DDE7F8 + 主蓝顶条。标题主色加粗，描述深灰。适合第一优先级要点。", "scheme": "blue" },
-        { "title": "卡片二 · 青", "desc": "淡青底 E5F3F8 + 青色顶条。并列展示时按蓝-青-绿轮换配色，视觉节奏统一。", "scheme": "cyan" },
-        { "title": "卡片三 · 绿", "desc": "淡绿底 EBF3DC + 绿色顶条。三栏等宽排布，底部可加结论条收束。", "scheme": "green" }
+        {
+          "title": "卡片一 · 蓝",
+          "desc": "淡蓝底 DDE7F8 + 主蓝顶条。标题主色加粗，描述深灰。适合第一优先级要点。",
+          "scheme": "blue"
+        },
+        {
+          "title": "卡片二 · 青",
+          "desc": "淡青底 E5F3F8 + 青色顶条。并列展示时按蓝-青-绿轮换配色，视觉节奏统一。",
+          "scheme": "cyan"
+        },
+        {
+          "title": "卡片三 · 绿",
+          "desc": "淡绿底 EBF3DC + 绿色顶条。三栏等宽排布，底部可加结论条收束。",
+          "scheme": "green"
+        }
       ],
       "conclusion": "三栏卡片是「三大支柱」「三个阶段」类结构的首选版式"
     },
@@ -70,13 +94,69 @@
       "title": "数据表格版式 — 主蓝表头 + 斑马纹",
       "kicker": "LAYOUT · DATA TABLE",
       "source": "Tencent Template Gallery",
-      "headers": ["版式", "适用场景", "内容上限", "配色轮换", "推荐指数"],
+      "headers": [
+        "版式",
+        "适用场景",
+        "内容上限",
+        "配色轮换",
+        "推荐指数"
+      ],
       "rows": [
-        ["双栏 two_column", "对比论述 / 现状与方案", "2 栏", "蓝 + 青", { "text": "★★★★★", "color": "0052D9", "bold": true }],
-        ["三栏 three_column", "并列要点 / 三大支柱", "3 卡", "蓝青绿轮换", { "text": "★★★★★", "color": "0052D9", "bold": true }],
-        ["表格 data", "参数对照 / 清单", "≤8 行", "左色条轮换", { "text": "★★★★☆", "color": "0052D9", "bold": true }],
-        ["指标 kpi", "业绩大数 / 里程碑", "≤8 卡", "四色可选", { "text": "★★★★☆", "color": "0052D9", "bold": true }],
-        ["时间线 timeline", "演进历程 / 路线图", "≤6 节点", "节点轮换", { "text": "★★★☆☆", "color": "0052D9", "bold": true }]
+        [
+          "双栏 two_column",
+          "对比论述 / 现状与方案",
+          "2 栏",
+          "蓝 + 青",
+          {
+            "text": "★★★★★",
+            "color": "0052D9",
+            "bold": true
+          }
+        ],
+        [
+          "三栏 three_column",
+          "并列要点 / 三大支柱",
+          "3 卡",
+          "蓝青绿轮换",
+          {
+            "text": "★★★★★",
+            "color": "0052D9",
+            "bold": true
+          }
+        ],
+        [
+          "表格 data",
+          "参数对照 / 清单",
+          "≤8 行",
+          "左色条轮换",
+          {
+            "text": "★★★★☆",
+            "color": "0052D9",
+            "bold": true
+          }
+        ],
+        [
+          "指标 kpi",
+          "业绩大数 / 里程碑",
+          "≤8 卡",
+          "四色可选",
+          {
+            "text": "★★★★☆",
+            "color": "0052D9",
+            "bold": true
+          }
+        ],
+        [
+          "时间线 timeline",
+          "演进历程 / 路线图",
+          "≤6 节点",
+          "节点轮换",
+          {
+            "text": "★★★☆☆",
+            "color": "0052D9",
+            "bold": true
+          }
+        ]
       ],
       "conclusion": "表头主蓝白字 + 奇数行斑马纹 DDE7F8 + 每行左侧 0.06in 五色轮换色条"
     },
@@ -87,11 +167,40 @@
       "source": "Tencent Template Gallery",
       "chartType": "bar",
       "chartTitle": "各业务线季度签约量（万笔）",
-      "labels": ["Q1", "Q2", "Q3", "Q4"],
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
       "series": [
-        { "name": "电子签约", "values": [86, 102, 125, 148] },
-        { "name": "混合签约", "values": [45, 52, 58, 66] },
-        { "name": "纸质签约", "values": [62, 54, 41, 30] }
+        {
+          "name": "电子签约",
+          "values": [
+            86,
+            102,
+            125,
+            148
+          ]
+        },
+        {
+          "name": "混合签约",
+          "values": [
+            45,
+            52,
+            58,
+            66
+          ]
+        },
+        {
+          "name": "纸质签约",
+          "values": [
+            62,
+            54,
+            41,
+            30
+          ]
+        }
       ],
       "conclusion": "柱状图适合多系列分组对比；系列色自动取五色体系：主蓝 / 青 / 绿"
     },
@@ -102,10 +211,43 @@
       "source": "Tencent Template Gallery",
       "chartType": "line",
       "chartTitle": "电子签约渗透率月度趋势（%）",
-      "labels": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月"],
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月"
+      ],
       "series": [
-        { "name": "2025 年", "values": [38, 41, 45, 49, 52, 57, 61, 66] },
-        { "name": "2026 年", "values": [68, 72, 76, 81, 85, 88, 92, 95] }
+        {
+          "name": "2025 年",
+          "values": [
+            38,
+            41,
+            45,
+            49,
+            52,
+            57,
+            61,
+            66
+          ]
+        },
+        {
+          "name": "2026 年",
+          "values": [
+            68,
+            72,
+            76,
+            81,
+            85,
+            88,
+            92,
+            95
+          ]
+        }
       ],
       "conclusion": "折线图适合时序趋势与同比对照：圆点标记 + 平滑曲线，网格线浅灰 D7D7D6"
     },
@@ -118,14 +260,46 @@
         {
           "chartType": "pie",
           "chartTitle": "对公客户行业分布",
-          "labels": ["先进制造", "商贸流通", "科技创新", "民生服务", "其他"],
-          "series": [{ "name": "客户占比", "values": [32, 26, 21, 14, 7] }]
+          "labels": [
+            "先进制造",
+            "商贸流通",
+            "科技创新",
+            "民生服务",
+            "其他"
+          ],
+          "series": [
+            {
+              "name": "客户占比",
+              "values": [
+                32,
+                26,
+                21,
+                14,
+                7
+              ]
+            }
+          ]
         },
         {
           "chartType": "doughnut",
           "chartTitle": "签约渠道占比",
-          "labels": ["API 接入", "Web 端", "客户经理代办", "柜面"],
-          "series": [{ "name": "渠道占比", "values": [46, 31, 15, 8] }],
+          "labels": [
+            "API 接入",
+            "Web 端",
+            "客户经理代办",
+            "柜面"
+          ],
+          "series": [
+            {
+              "name": "渠道占比",
+              "values": [
+                46,
+                31,
+                15,
+                8
+              ]
+            }
+          ],
           "holeSize": 55
         }
       ],
@@ -137,10 +311,30 @@
       "kicker": "LAYOUT · KPI",
       "source": "Tencent Template Gallery",
       "items": [
-        { "value": "14", "label": "页面版式", "change": "覆盖 cover 到 closing，含 chart 图表类型", "scheme": "blue" },
-        { "value": "8", "label": "图标风格", "change": "几何符号 × 方形容器 × 四色", "scheme": "cyan" },
-        { "value": "5", "label": "标准色系", "change": "蓝 0052D9 + 青绿橙灰", "scheme": "green" },
-        { "value": "6", "label": "内容组件", "change": "bullets/callout/color/icon 等", "scheme": "orange" }
+        {
+          "value": "14",
+          "label": "页面版式",
+          "change": "覆盖 cover 到 closing，含 chart 图表类型",
+          "scheme": "blue"
+        },
+        {
+          "value": "8",
+          "label": "图标风格",
+          "change": "几何符号 × 方形容器 × 四色",
+          "scheme": "cyan"
+        },
+        {
+          "value": "5",
+          "label": "标准色系",
+          "change": "蓝 0052D9 + 青绿橙灰",
+          "scheme": "green"
+        },
+        {
+          "value": "6",
+          "label": "内容组件",
+          "change": "bullets/callout/color/icon 等",
+          "scheme": "orange"
+        }
       ],
       "conclusion": "大数使用 Arial 数字字体 + 色系主色，标签深灰，变化说明斜体灰"
     },
@@ -150,12 +344,42 @@
       "kicker": "LAYOUT · TIMELINE",
       "source": "Tencent Template Gallery",
       "items": [
-        { "time": "v0.9", "label": "默认模板", "desc": "executive / pitch / report / minimal 四款通用风格", "scheme": "blue" },
-        { "time": "v1.0", "label": "tencent", "desc": "腾讯蓝 5 色系 + 几何色块视觉", "scheme": "cyan" },
-        { "time": "v1.1", "label": "官方样例", "desc": "原版模版 13 页内容忠实还原", "scheme": "green" },
-        { "time": "v1.2", "label": "图标组件", "desc": "icon_grid + step_flow 组件上线", "scheme": "orange" },
-        { "time": "v1.3", "label": "图表版式", "desc": "chart 类型：柱 / 折线 / 饼 / 环形", "scheme": "green" },
-        { "time": "NOW", "label": "风格样例", "desc": "本册：全版式 × 图表 × 图标 Gallery", "scheme": "blue" }
+        {
+          "time": "v0.9",
+          "label": "默认模板",
+          "desc": "executive / pitch / report / minimal 四款通用风格",
+          "scheme": "blue"
+        },
+        {
+          "time": "v1.0",
+          "label": "tencent",
+          "desc": "腾讯蓝 5 色系 + 几何色块视觉",
+          "scheme": "cyan"
+        },
+        {
+          "time": "v1.1",
+          "label": "官方样例",
+          "desc": "原版模版 13 页内容忠实还原",
+          "scheme": "green"
+        },
+        {
+          "time": "v1.2",
+          "label": "图标组件",
+          "desc": "icon_grid + step_flow 组件上线",
+          "scheme": "orange"
+        },
+        {
+          "time": "v1.3",
+          "label": "图表版式",
+          "desc": "chart 类型：柱 / 折线 / 饼 / 环形",
+          "scheme": "green"
+        },
+        {
+          "time": "NOW",
+          "label": "风格样例",
+          "desc": "本册：全版式 × 图表 × 图标 Gallery",
+          "scheme": "blue"
+        }
       ],
       "conclusion": "节点圆用色系主色 + 白描边，时间在轴上方、标题与描述在轴下方"
     },
@@ -165,10 +389,26 @@
       "kicker": "LAYOUT · TEAM",
       "source": "Tencent Template Gallery",
       "members": [
-        { "name": "张三", "role": "产品负责人 · 版式体系设计", "scheme": "blue" },
-        { "name": "李四", "role": "视觉设计 · 色彩与图标语言", "scheme": "cyan" },
-        { "name": "王五", "role": "前端工程 · 渲染链路", "scheme": "green" },
-        { "name": "赵六", "role": "质量保障 · PDF 视觉抽查", "scheme": "orange" }
+        {
+          "name": "张三",
+          "role": "产品负责人 · 版式体系设计",
+          "scheme": "blue"
+        },
+        {
+          "name": "李四",
+          "role": "视觉设计 · 色彩与图标语言",
+          "scheme": "cyan"
+        },
+        {
+          "name": "王五",
+          "role": "前端工程 · 渲染链路",
+          "scheme": "green"
+        },
+        {
+          "name": "赵六",
+          "role": "质量保障 · PDF 视觉抽查",
+          "scheme": "orange"
+        }
       ]
     },
     {
@@ -222,14 +462,54 @@
           "cardH": 1.55,
           "h": 3.4,
           "items": [
-            { "icon": "✓", "label": "完成 / 达成", "desc": "淡蓝底方块 + 主蓝描边", "scheme": "blue" },
-            { "icon": "★", "label": "推荐 / 亮点", "desc": "淡青底方块 + 青色描边", "scheme": "cyan" },
-            { "icon": "◆", "label": "核心 / 要点", "desc": "淡绿底方块 + 绿色描边", "scheme": "green" },
-            { "icon": "▲", "label": "预警 / 风险", "desc": "淡橙底方块 + 橙色描边", "scheme": "orange" },
-            { "icon": "●", "label": "状态 / 节点", "desc": "方形容器 0.7in 直角造型", "scheme": "blue" },
-            { "icon": "✚", "label": "新增 / 增强", "desc": "白底卡片 + 细线边框", "scheme": "cyan" },
-            { "icon": "⊕", "label": "组合 / 联动", "desc": "图标主色 20pt 加粗居中", "scheme": "green" },
-            { "icon": "※", "label": "备注 / 说明", "desc": "字符选用雅黑内置字形，渲染稳定", "scheme": "orange" }
+            {
+              "icon": "✓",
+              "label": "完成 / 达成",
+              "desc": "淡蓝底方块 + 主蓝描边",
+              "scheme": "blue"
+            },
+            {
+              "icon": "★",
+              "label": "推荐 / 亮点",
+              "desc": "淡青底方块 + 青色描边",
+              "scheme": "cyan"
+            },
+            {
+              "icon": "◆",
+              "label": "核心 / 要点",
+              "desc": "淡绿底方块 + 绿色描边",
+              "scheme": "green"
+            },
+            {
+              "icon": "▲",
+              "label": "预警 / 风险",
+              "desc": "淡橙底方块 + 橙色描边",
+              "scheme": "orange"
+            },
+            {
+              "icon": "●",
+              "label": "状态 / 节点",
+              "desc": "方形容器 0.7in 直角造型",
+              "scheme": "blue"
+            },
+            {
+              "icon": "✚",
+              "label": "新增 / 增强",
+              "desc": "白底卡片 + 细线边框",
+              "scheme": "cyan"
+            },
+            {
+              "icon": "⊕",
+              "label": "组合 / 联动",
+              "desc": "图标主色 20pt 加粗居中",
+              "scheme": "green"
+            },
+            {
+              "icon": "※",
+              "label": "备注 / 说明",
+              "desc": "字符选用雅黑内置字形，渲染稳定",
+              "scheme": "orange"
+            }
           ]
         },
         {
@@ -250,7 +530,32 @@
           "h": 0.6,
           "text": "step_flow 组件：淡彩底步骤卡 + 主蓝序号块 + 色系主色标题 + 灰色描述，卡间 → 箭头连接，适合 3-5 步流程。"
         },
-        { "type": "step_flow", "h": 1.5, "items": [["需求输入", "选择版式与配色", "blue"], ["内容填充", "JSON block 组合", "cyan"], ["渲染生成", "render_template.js", "green"], ["视觉抽查", "PDF 栅格化核对", "orange"]] },
+        {
+          "type": "step_flow",
+          "h": 1.5,
+          "items": [
+            [
+              "需求输入",
+              "选择版式与配色",
+              "blue"
+            ],
+            [
+              "内容填充",
+              "JSON block 组合",
+              "cyan"
+            ],
+            [
+              "渲染生成",
+              "render_template.js",
+              "green"
+            ],
+            [
+              "视觉抽查",
+              "PDF 栅格化核对",
+              "orange"
+            ]
+          ]
+        },
         {
           "type": "bullets",
           "h": 1.6,
@@ -274,11 +579,36 @@
           "cardH": 1.4,
           "h": 1.7,
           "items": [
-            { "cmyk": "主蓝", "rgb": "R0 G82 B217", "hex": "#0052D9", "color": "0052D9" },
-            { "cmyk": "青", "rgb": "R102 G188 B215", "hex": "#66BCD7", "color": "66BCD7" },
-            { "cmyk": "绿", "rgb": "R166 G206 B88", "hex": "#A6CE58", "color": "A6CE58" },
-            { "cmyk": "橙", "rgb": "R238 G126 B71", "hex": "#EE7E47", "color": "EE7E47" },
-            { "cmyk": "灰", "rgb": "R215 G215 B214", "hex": "#D7D7D6", "color": "D7D7D6" }
+            {
+              "cmyk": "主蓝",
+              "rgb": "R0 G82 B217",
+              "hex": "#0052D9",
+              "color": "0052D9"
+            },
+            {
+              "cmyk": "青",
+              "rgb": "R102 G188 B215",
+              "hex": "#66BCD7",
+              "color": "66BCD7"
+            },
+            {
+              "cmyk": "绿",
+              "rgb": "R166 G206 B88",
+              "hex": "#A6CE58",
+              "color": "A6CE58"
+            },
+            {
+              "cmyk": "橙",
+              "rgb": "R238 G126 B71",
+              "hex": "#EE7E47",
+              "color": "EE7E47"
+            },
+            {
+              "cmyk": "灰",
+              "rgb": "R215 G215 B214",
+              "hex": "#D7D7D6",
+              "color": "D7D7D6"
+            }
           ]
         },
         {
@@ -301,6 +631,32 @@
           "text": "本页组合：color_grid + paragraph + bullets + callout，四种 block 在一页内的标准排布节奏"
         }
       ]
+    },
+    {
+      "type": "image_text",
+      "title": "Image + text",
+      "kicker": "Gallery",
+      "side": "right",
+      "text": "One image, one text column — the image fills its half at cover fit, cropped from a 16:10 source.",
+      "bullets": [
+        "Cover-fit fills the frame",
+        "Side switches left or right",
+        "Caption renders under the image"
+      ],
+      "image": {
+        "src": "../../../assets/sample-photo.png",
+        "fit": "cover",
+        "caption": "Placeholder photo, resolved relative to this JSON"
+      }
+    },
+    {
+      "type": "full_image",
+      "image": {
+        "src": "../../../assets/sample-photo.png",
+        "fit": "cover"
+      },
+      "title": "Full-bleed image",
+      "caption": "Overlay title and caption on an automatic scrim"
     },
     {
       "type": "closing",

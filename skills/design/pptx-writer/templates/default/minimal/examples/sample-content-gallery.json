@@ -34,10 +34,22 @@
       "type": "content",
       "title": "Content page · minimal two-column form",
       "blocks": [
-        { "header": "Whitespace is design", "text": "The visual tension of a minimal template comes from the ratio of whitespace, not the density of decoration" },
-        { "header": "Type scale is hierarchy", "text": "Oversized title → body → note: three type levels are enough to express any structure" },
-        { "header": "Red is focus", "text": "At most one red element per page; the reader's eye tracks it automatically" },
-        { "header": "Black and white are timeless", "text": "A black/white/gray palette never goes out of style and reads equally well on projectors and printouts" }
+        {
+          "header": "Whitespace is design",
+          "text": "The visual tension of a minimal template comes from the ratio of whitespace, not the density of decoration"
+        },
+        {
+          "header": "Type scale is hierarchy",
+          "text": "Oversized title → body → note: three type levels are enough to express any structure"
+        },
+        {
+          "header": "Red is focus",
+          "text": "At most one red element per page; the reader's eye tracks it automatically"
+        },
+        {
+          "header": "Black and white are timeless",
+          "text": "A black/white/gray palette never goes out of style and reads equally well on projectors and printouts"
+        }
       ],
       "note": "With blocks >= 4 the layout auto-switches to a two-column text grid — no card borders, purely typographic sections."
     },
@@ -55,8 +67,18 @@
       "right": {
         "chart": {
           "type": "line",
-          "labels": ["Q1", "Q2", "Q3", "Q4"],
-          "values": [24, 31, 39, 48]
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "values": [
+            24,
+            31,
+            39,
+            48
+          ]
         }
       }
     },
@@ -69,9 +91,21 @@
       "type": "data",
       "title": "Data page · big numbers in a row",
       "kpis": [
-        { "label": "Annual users", "value": "1.2M", "change": "+40%" },
-        { "label": "Paid conversion", "value": "6.2%", "change": "+1.8pp" },
-        { "label": "NPS", "value": "72", "change": "+11" }
+        {
+          "label": "Annual users",
+          "value": "1.2M",
+          "change": "+40%"
+        },
+        {
+          "label": "Paid conversion",
+          "value": "6.2%",
+          "change": "+1.8pp"
+        },
+        {
+          "label": "NPS",
+          "value": "72",
+          "change": "+11"
+        }
       ]
     },
     {
@@ -82,11 +116,49 @@
       },
       "right": {
         "kpis": [
-          { "value": "¥86M", "label": "Annual revenue", "change": "+35%" },
-          { "value": "218 days", "label": "Average payback period", "change": "-42 days" },
-          { "value": "4.9/5", "label": "App store rating", "change": "+0.3" }
+          {
+            "value": "¥86M",
+            "label": "Annual revenue",
+            "change": "+35%"
+          },
+          {
+            "value": "218 days",
+            "label": "Average payback period",
+            "change": "-42 days"
+          },
+          {
+            "value": "4.9/5",
+            "label": "App store rating",
+            "change": "+0.3"
+          }
         ]
       }
+    },
+    {
+      "type": "image_text",
+      "title": "Image + text",
+      "kicker": "Gallery",
+      "side": "right",
+      "text": "One image, one text column — the image fills its half at cover fit, cropped from a 16:10 source.",
+      "bullets": [
+        "Cover-fit fills the frame",
+        "Side switches left or right",
+        "Caption renders under the image"
+      ],
+      "image": {
+        "src": "../../../../assets/sample-photo.png",
+        "fit": "cover",
+        "caption": "Placeholder photo, resolved relative to this JSON"
+      }
+    },
+    {
+      "type": "full_image",
+      "image": {
+        "src": "../../../../assets/sample-photo.png",
+        "fit": "cover"
+      },
+      "title": "Full-bleed image",
+      "caption": "Overlay title and caption on an automatic scrim"
     },
     {
       "type": "closing",

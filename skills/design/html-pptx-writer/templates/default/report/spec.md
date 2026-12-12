@@ -43,6 +43,8 @@ Multi-color chart series (use in order): `0F766E, 14B8A6, 94A3B8, F59E0B, 64748B
 - **Data**: up to 4 KPI white cards in a row (value 27pt + label + delta) + full-width chart card below
 - **Comparison**: two white cards + tint rounded headers (current/previous period, A/B options)
 - **Closing**: deep teal full bleed + "End of Report" + sign-off
+- **Image + text (`image_text`)**: 50/50 split of the content area — image on `side` (default right), text/bullets on the other half; caption under the image; cover/contain fit; no text → full-width image. Coordinates: image box x0.5 (side left) / x5.175 (default right), y1.5, w4.325, h = 3.5 − caption reserve (0.3) − conclusion reserve (0.45); page title as on content pages (Calibri h2)
+- **Full image (`full_image`)**: full-bleed image page: image 0,0,10,5.625 at cover/contain (contain letterboxes on deep teal 134E4A); optional white overlay title/caption/Source on a bottom scrim (html gradient / stacked translucent bands, y≈2.36 / y≈4.05); no header, footer, or page number on this page
 
 ## 5. Charts
 
@@ -54,3 +56,7 @@ Native `addChart`: bar (gap 40%, outEnd labels), line (2.25pt line + circle symb
 - Default blue, beige backgrounds
 - KPI numbers below 20pt; screenshot charts
 - Uneven card gaps (always 0.3")
+
+## 7. Samples
+
+- `examples/sample-content-gallery.json` includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON).

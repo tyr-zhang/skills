@@ -44,7 +44,7 @@ Run `python scripts/list_templates.py` to see all templates.
 
 ### 3. Content structuring
 
-Convert source material into the unified content JSON — schema and field tables in `references/content-schema.md` (identical to pptx-writer's). Slide types: `cover | agenda | section | content | two_column | data | comparison | timeline | closing`; unknown types fall back to `content`.
+Convert source material into the unified content JSON — schema and field tables in `references/content-schema.md` (identical to pptx-writer's). Slide types: `cover | agenda | section | content | two_column | image_text | full_image | data | comparison | timeline | closing`; unknown types fall back to `content`.
 
 ### 4. Generation
 
@@ -98,4 +98,4 @@ Node.js (stdlib only — no npm packages, no browser automation, no chart librar
 
 - `references/content-schema.md` — content JSON data model (copied from pptx-writer, identical)
 - `references/html-authoring.md` — the page dialect, deck shell behavior, chart builders, theme.css guide
-- `templates/` — the same 9 templates as pptx-writer (meta.json/spec.md/examples byte-identical)
+- `templates/` — the same 9 templates as pptx-writer (templates/ tree byte-identical, including the inert gen_ppt.js copies)

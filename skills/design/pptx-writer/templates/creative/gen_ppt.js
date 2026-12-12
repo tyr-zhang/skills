@@ -13,6 +13,8 @@
 "use strict";
 
 const pptxgen = require("pptxgenjs");
+const fs = require("fs");
+const path = require("path");
 
 /* ============================================================
  * Theme — fully aligned with meta.json / spec.md
@@ -510,6 +512,116 @@ function bulletList(slide, x, y, w, h, items, opts = {}) {
     color: c.text, align: "left", valign: "top",
     paraSpaceAfter: 6,
     bullet: { code: "25CF" },
+  });
+}
+
+/* ============================================================
+ * Content image loading (image_text / full_image)
+ * ============================================================ */
+
+let CONTENT_DIR = null; // set by createPresentation; base for content-relative image paths
+
+const IMAGE_MIME = { png: "png", jpg: "jpeg", jpeg: "jpeg", gif: "gif", webp: "webp", bmp: "bmp" };
+
+// meta.json color_scheme has no background_dark token; the html engine derives
+// --c-bg-dark as background_dark || primary, so primary (FF6B6B) keeps exact bg parity
+const BG_DARK = c.primary;
+
+/**
+ * Read PNG/JPEG pixel dimensions from a Buffer. PptxGenJS does not measure image
+ * files itself (its sizing crop math uses the w/h we pass to addImage), so the
+ * natural dimensions are required for a correct cover crop.
+ */
+function readImageSize(buf) {
+  if (!buf || buf.length < 24) return null;
+  // PNG: 8-byte signature + IHDR chunk; width at bytes 16..19, height 20..23 (big-endian)
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+    return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  }
+  // JPEG: scan marker segments for SOF0/SOF1/SOF2; height at +5, width at +7
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    let off = 2;
+    while (off + 9 < buf.length) {
+      if (buf[off] !== 0xff) { off += 1; continue; }
+      const marker = buf[off + 1];
+      if (marker === 0xff || (marker >= 0xd0 && marker <= 0xd9) || marker === 0x01) { off += 2; continue; }
+      const len = buf.readUInt16BE(off + 2);
+      if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+        return { w: buf.readUInt16BE(off + 7), h: buf.readUInt16BE(off + 5) };
+      }
+      off += 2 + len;
+    }
+  }
+  return null;
+}
+
+/**
+ * Resolve a content image src to a loadable descriptor, or null with a warning.
+ * Accepted forms, in order: (a) data:image/...;base64,... URI, (b) absolute path,
+ * (c) path relative to the content JSON's directory (fall back to cwd).
+ */
+function loadImageAsset(src) {
+  if (!src) return null;
+  const s = String(src).trim();
+  const m = s.match(/^data:image\/([a-z0-9.+-]+);base64,(.*)$/i);
+  if (m) {
+    const buf = Buffer.from(m[2], "base64");
+    const size = readImageSize(buf);
+    if (!size) console.warn("gen_ppt: cannot read image dimensions from data URI; falling back to stretch");
+    return {
+      data: `${m[1].toLowerCase()};base64,${m[2]}`,
+      wIn: size ? size.w / 96 : null,
+      hIn: size ? size.h / 96 : null,
+    };
+  }
+  const dirs = [];
+  if (CONTENT_DIR) dirs.push(CONTENT_DIR);
+  dirs.push(process.cwd());
+  for (const dir of dirs) {
+    const p = path.resolve(dir, s);
+    if (fs.existsSync(p)) {
+      const size = readImageSize(fs.readFileSync(p));
+      if (!size) console.warn(`gen_ppt: cannot read image dimensions: ${p}; falling back to stretch`);
+      return { path: p, wIn: size ? size.w / 96 : null, hIn: size ? size.h / 96 : null };
+    }
+  }
+  console.warn(`gen_ppt: image not found: ${src}`);
+  return null;
+}
+
+/**
+ * Place an image in a box with cover/contain fit. PptxGenJS sizing crops against
+ * the w/h passed to addImage, so those MUST be the image's natural dimensions
+ * (at 96 dpi) while sizing carries the display box — otherwise "cover" degrades
+ * to a plain stretch.
+ */
+function addImageFit(pres, slide, img, box) {
+  if (!img) return false;
+  const defn = { x: box.x, y: box.y };
+  if (img.data) defn.data = img.data;
+  else defn.path = img.path;
+  if (img.wIn && img.hIn && box.w > 0 && box.h > 0) {
+    defn.w = img.wIn;
+    defn.h = img.hIn;
+    defn.sizing = { type: box.fit === "contain" ? "contain" : "cover", x: box.x, y: box.y, w: box.w, h: box.h };
+  } else {
+    defn.w = box.w;
+    defn.h = box.h;
+  }
+  slide.addImage(defn);
+  return true;
+}
+
+/** Muted placeholder box (large-radius rounded corners, creative motif) */
+function imagePlaceholder(pres, slide, box, src) {
+  slide.addShape("roundRect", {
+    x: box.x, y: box.y, w: box.w, h: box.h,
+    fill: { color: c.bgGrid }, line: { color: c.line, width: 1 },
+    rectRadius: 0.15,
+  });
+  slide.addText("image unavailable: " + path.basename(String(src || "")), {
+    x: box.x, y: box.y + box.h / 2 - 0.2, w: box.w, h: 0.4, margin: 0, align: "center",
+    fontFace: theme.fonts.body, fontSize: theme.sizes.caption, italic: true, color: c.textMuted,
   });
 }
 
@@ -1132,6 +1244,111 @@ function renderClosing(pres, slide, def) {
 }
 
 /* ============================================================
+ * Image slide builders (image_text / full_image)
+ * ============================================================ */
+
+/** 14. image_text — content page: one image column + one text column */
+function imageTextSlide(pres, slide, def) {
+  drawBg(slide);
+  drawContentHeader(slide, {
+    title: def.title, pageNo: def._pageNo, total: def._total, source: def.source,
+  });
+  const PW = 13.33;
+  const MX = theme.safe.xLeft;
+  const TOP = theme.safe.contentYTop;
+  const BOT = theme.safe.contentYBottom;
+  const GAP = 0.4;
+  const imgObj = typeof def.image === "string" ? { src: def.image } : def.image || {};
+  const caption = imgObj.caption || "";
+  const hasText = !!(def.text || (def.bullets && def.bullets.length));
+  const colW = hasText ? (PW - 2 * MX - GAP) / 2 : PW - 2 * MX;
+  // reserve caption row and conclusion clearance so they never collide
+  const imgH = BOT - TOP - (caption ? 0.34 : 0) - (def.conclusion ? 0.55 : 0);
+  const imgX = hasText ? (def.side === "left" ? MX : MX + colW + GAP) : MX;
+  const txtX = def.side === "left" ? MX + colW + GAP : MX;
+  const img = loadImageAsset(imgObj.src);
+  if (img) {
+    addImageFit(pres, slide, img, { x: imgX, y: TOP, w: colW, h: imgH, fit: imgObj.fit });
+  } else {
+    imagePlaceholder(pres, slide, { x: imgX, y: TOP, w: colW, h: imgH }, imgObj.src);
+  }
+  if (caption) {
+    slide.addText(caption, {
+      x: imgX, y: TOP + imgH + 0.06, w: colW, h: 0.26, margin: 0,
+      fontFace: theme.fonts.body, fontSize: theme.sizes.caption, italic: true, color: c.textMuted,
+    });
+  }
+  if (def.text) {
+    slide.addText(def.text, {
+      x: txtX, y: TOP, w: colW, h: 1.6, margin: 0, valign: "top",
+      fontFace: theme.fonts.body, fontSize: theme.sizes.body, color: c.text, lineSpacingMultiple: 1.25,
+    });
+  }
+  if (def.bullets && def.bullets.length) {
+    bulletList(slide, txtX, TOP + (def.text ? 1.9 : 0), colW, BOT - TOP - (def.text ? 1.9 : 0), def.bullets);
+  }
+  if (def.conclusion) {
+    drawConclusionBar(slide, def.conclusion); // conclusionY slot below contentYBottom; source renders via drawContentHeader footer
+  }
+  const notes = [def.title, def.text, ...(def.bullets || []), caption].filter(Boolean).join("\n");
+  if (notes) slide.addNotes(notes);
+}
+
+/** 15. full_image — full-bleed photo page; optional white overlay on a scrim */
+function fullImageSlide(pres, slide, def) {
+  slide.background = { color: BG_DARK };
+  const PW = 13.33;
+  const PH = 7.5;
+  const MX = theme.safe.xLeft;
+  const imgObj = typeof def.image === "string" ? { src: def.image } : def.image || {};
+  const img = loadImageAsset(imgObj.src);
+  if (img) {
+    addImageFit(pres, slide, img, { x: 0, y: 0, w: PW, h: PH, fit: imgObj.fit });
+  } else {
+    slide.addShape("rect", {
+      x: 0, y: 0, w: PW, h: PH, fill: { color: c.ink }, line: { type: "none" },
+    });
+    slide.addText("image unavailable: " + path.basename(String(imgObj.src || "")), {
+      x: PW / 2 - 2.5, y: PH / 2 - 0.2, w: 5, h: 0.4, margin: 0, align: "center",
+      fontFace: theme.fonts.body, fontSize: theme.sizes.caption, italic: true, color: "BFC6CA",
+    });
+  }
+  const title = def.title || "";
+  const caption = def.caption || "";
+  const source = def.source || "";
+  const hasOverlay = !!(title || caption || source);
+  if (hasOverlay) {
+    // pptxgenjs has no gradient fills: two stacked translucent bands stand in for the html scrim
+    slide.addShape("rect", {
+      x: 0, y: PH * 0.42, w: PW, h: PH * 0.3, fill: { color: "000000", transparency: 72 }, line: { type: "none" },
+    });
+    slide.addShape("rect", {
+      x: 0, y: PH * 0.72, w: PW, h: PH * 0.28, fill: { color: "000000", transparency: 42 }, line: { type: "none" },
+    });
+    if (title) {
+      slide.addText(title, {
+        x: MX, y: PH - 1.55, w: PW - 2 * MX, h: 0.75, margin: 0, valign: "top",
+        fontFace: theme.fonts.heading, fontSize: theme.sizes.h1, bold: true, color: "FFFFFF",
+      });
+    }
+    if (caption) {
+      slide.addText(caption, {
+        x: MX, y: PH - 0.76, w: PW - 2 * MX, h: 0.3, margin: 0,
+        fontFace: theme.fonts.body, fontSize: theme.sizes.body, color: "BFC6CA",
+      });
+    }
+    if (source) {
+      slide.addText("Source: " + source, {
+        x: MX, y: PH - 0.44, w: PW - 2 * MX, h: 0.26, margin: 0, italic: true,
+        fontFace: theme.fonts.body, fontSize: 9, color: "BFC6CA",
+      });
+    }
+  }
+  const notes = [title, caption].filter(Boolean).join("\n");
+  if (notes) slide.addNotes(notes);
+}
+
+/* ============================================================
  * Main entry
  * ============================================================ */
 const RENDERERS = {
@@ -1148,10 +1365,13 @@ const RENDERERS = {
   comparison: renderComparison,
   chart: renderChart,
   quote: renderQuote,
+  image_text: imageTextSlide,
+  full_image: fullImageSlide,
   closing: renderClosing,
 };
 
 async function createPresentation(content, options = {}) {
+  CONTENT_DIR = options.contentDir || process.cwd();
   const pres = new pptxgen();
   pres.layout = "LAYOUT_WIDE";
   pres.title = (content.meta && content.meta.title) || "POP! Creative Presentation";

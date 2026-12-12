@@ -37,7 +37,8 @@ from xml.etree import ElementTree as ET
 WORD_RE = re.compile(r"[a-z0-9¥$€%°+.×@]+", re.IGNORECASE)
 NEUTRALS = {"FFFFFF", "000000", "17191D"}
 GEOMETRY_KEYS = {"type", "scheme", "template", "h", "cols", "cardH", "col_x", "col_w", "aligns", "row_h", "chartType", "description",
-                 "bg", "hex", "rgb", "color", "cmyk"}  # color-data fields: fills on both engines, not display copy
+                 "bg", "hex", "rgb", "color", "cmyk",  # color-data fields: fills on both engines, not display copy
+                 "src", "fit", "side"}  # image locators/enums: not display copy (src may be a path or data URI)
 SCHEME_NAMES = {"cyan", "blue", "navy", "purple", "green", "yellow", "red", "orange", "gray", "cream", "slate"}
 OVERLAP = 0.90
 
@@ -124,11 +125,18 @@ def extract_pptx_profile(path):
                     rtype = r.get("Type") or ""
                     target = r.get("Target") or ""
                     if "notesSlide" in rtype:
-                        slide["notes"] = True
                         np = "ppt/notesSlides/" + target.split("/")[-1]
                         if np in z.namelist():
                             nroot = ET.fromstring(z.read(np))
-                            prof["all_words"] |= words(" ".join(x.text or "" for x in iter_local(nroot, "t")))
+                            all_t = [x.text or "" for x in iter_local(nroot, "t")]
+                            # pptxgenjs emits a notesSlide containing only the empty
+                            # body + slidenum field on every slide — only text outside
+                            # a:fld fields counts as real speaker notes
+                            fld_t = set()
+                            for fld in iter_local(nroot, "fld"):
+                                fld_t.update(x.text or "" for x in iter_local(fld, "t"))
+                            slide["notes"] = any(t.strip() and t not in fld_t for t in all_t)
+                            prof["all_words"] |= words(" ".join(all_t))
                     if "chart" in rtype:
                         cp = target.lstrip("/") if target.startswith("/") else "ppt/" + target.replace("../", "")
                         if cp in z.namelist():
@@ -252,7 +260,11 @@ def compare(pp, hp, meta, cw_per, cw_deck):
             if len(missing) / len(cw) > (1 - OVERLAP):
                 issues.append(f"slide {n}: html missing content words: {sorted(missing)[:10]}")
         if ps["notes"] != hs["notes"]:
-            issues.append(f"slide {n}: notes pptx={ps['notes']} html={hs['notes']}")
+            # INFO, not failure: the engines' notes policies intentionally differ —
+            # html derives notes from slide text on every slide, pptx builders only
+            # add notes where implemented. Placeholder-only notesSlides (pptxgenjs
+            # emits one per slide) count as no notes on the pptx side.
+            infos.append(f"slide {n}: notes pptx={ps['notes']} html={hs['notes']}")
         # informational: pptx-only chrome tokens on this slide
         chrome = ps["words"] - cw - hs["words"]
         if chrome and len(ps["words"]) > 3:

@@ -1,7 +1,7 @@
 {
   "id": "fusionbank",
   "name": "Fusion Bank Brand Template",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Unified brand PPT template for FusionBank (富融银行, VB style), built for banking solution decks — corporate, retail, technology, compliance and more. Visual signature = white background + four-color concentric-arc cover + orange vertical bar with NAVY titles + tinted cards (seven-color palette) + gray-grid END closing page. Derived from the fusionbank-pptx production module (validated on a 24-page deck).",
   "tags": [
     "bank",
@@ -17,8 +17,17 @@
     "light",
     "white"
   ],
-  "industry": ["finance", "banking", "fintech"],
-  "mood": ["professional", "trustworthy", "modern", "structured"],
+  "industry": [
+    "finance",
+    "banking",
+    "fintech"
+  ],
+  "mood": [
+    "professional",
+    "trustworthy",
+    "modern",
+    "structured"
+  ],
   "color_scheme": {
     "primary": "F7931E",
     "primary_deep": "FF6B00",
@@ -56,7 +65,10 @@
     "size_caption": 11
   },
   "layout": "LAYOUT_WIDE",
-  "page_size": { "width": 13.33, "height": 7.5 },
+  "page_size": {
+    "width": 13.33,
+    "height": 7.5
+  },
   "supported_slide_types": [
     "cover",
     "agenda",
@@ -71,6 +83,8 @@
     "comparison",
     "chart",
     "quote",
+    "image_text",
+    "full_image",
     "closing"
   ],
   "priority": 90,
@@ -81,6 +95,6 @@
     "logo_color": "F7931E"
   },
   "author": "Fusion Bank Design Team",
-  "updated": "2026-09-07",
+  "updated": "2026-12-12",
   "source": "Visual & color reference from VB数字人分享.pptx (2026.04): graphics F7931E/FF6B00/2151D1/4338CA/16A34A/E63E31/F59E0B, text 374151/4B5563/6B7280 (Tailwind gray ramp); card tints FFF7ED/DBEAFE/E0E7FF/DCFCE7/FEE2E2/FEF3C7/F8F9FA"
 }

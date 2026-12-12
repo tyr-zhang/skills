@@ -121,6 +121,11 @@
 - Subtitle (optional): 0.5in below END, **14pt gray**
 - Bottom: orange-to-red gradient thin line (3pt wide × 1.2in long, horizontally centered)
 
+### 4.6 Image pages (image_text / full_image)
+
+- `image_text`: 50/50 split of the content area — image on `side` (default right), text/bullets on the other half; caption under the image; cover/contain fit; no text → full-width image. Coordinates: image box x0.5 (side left) / x6.865 (default right), y1.1, w5.965, h = 5.0 − caption reserve (0.34) − conclusion reserve (0.55); unified header (orange vertical bar + NAVY title + logo + page number) still applies
+- `full_image`: full-bleed image page: image 0,0,13.33,7.5 at cover/contain (contain letterboxes on NAVY 1F2937, the `background_dark` color); optional white overlay title/caption/Source on a bottom scrim (html gradient / stacked translucent bands, y3.15 / y5.4); no header, footer, or page number on this page
+
 ## 5. Component Library
 
 | Component | Usage | Key parameters |
@@ -137,6 +142,7 @@
 | `conclusion_bar` | Conclusion bar | text, scheme |
 | `color_grid` | Color swatch grid (for color-system pages) | items: `[{label, color, hex}]`, cols: 3-7 |
 | `icon_grid` | Icon grid (circular containers + Unicode geometric glyphs) | items: `[{icon, label, desc, scheme}]`, cols: 2-4 |
+| `image` | Content image (image_text/full_image) | src: data-URI or path relative to content JSON; fit cover/contain; caption; scrim on overlay text; no colors from content |
 
 ## 6. Prohibitions
 
@@ -151,7 +157,7 @@
 ## 7. Samples
 
 - `examples/sample-content.json` (default): a 14-page "template spec showcase" — cover / agenda / 3 sections (layout system / color system / charts & components) / 8 content pages / closing remarks / closing page.
-- `examples/sample-content-gallery.json` (**page-style Gallery**): a 19-page "all layouts × charts × icons × components" quick-reference booklet. Covers two-column / three-column / data / **charts (bar/line/pie + doughnut)** / KPI / timeline / team / comparison / quote — 9 content layouts + an 8-item circular icon grid + a 4-step step flow + a card-grid × KPI × conclusion-bar combo page. **Comparison arrow is centered**: the badge circle center aligns with the two-column gap center 6.65 and the content-area vertical center 3.55, plus a 2pt white outline separating it from the card backgrounds.
+- `examples/sample-content-gallery.json` (**page-style Gallery**): a 19-page "all layouts × charts × icons × components" quick-reference booklet. Covers two-column / three-column / data / **charts (bar/line/pie + doughnut)** / KPI / timeline / team / comparison / quote — 9 content layouts + an 8-item circular icon grid + a 4-step step flow + a card-grid × KPI × conclusion-bar combo page. **Comparison arrow is centered**: the badge circle center aligns with the two-column gap center 6.65 and the content-area vertical center 3.55, plus a 2pt white outline separating it from the card backgrounds. The gallery includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON).
 
 ## 8. Relationship to the Original Skill
 

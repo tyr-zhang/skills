@@ -62,6 +62,10 @@ Latin fallback `Inter` / `Arial`.
 ### 4.4 Closing
 - Ink black full background + large bright-yellow triangle at bottom-left + teal circle top-right + **Thanks! 72pt bright yellow** + four-color dot string
 
+### 4.5 Image pages (image_text / full_image)
+- `image_text`: 50/50 split of the content area — image on `side` (default right), text/bullets on the other half; caption under the image; cover/contain fit; no text → full-width image. Coordinates: image box x0.5 (side left) / x6.865 (default right), y1.4, w5.965, h = 4.8 − caption reserve (0.34) − conclusion reserve (0.55); standard content header (corner collage + dot-prefix title) still applies
+- `full_image`: full-bleed image page: image 0,0,13.33,7.5 at cover/contain (contain letterboxes on coral FF6B6B — the primary, since meta has no background_dark); optional white overlay title/caption/Source on a bottom scrim (html gradient / stacked translucent bands, y3.15 / y5.4); no header, footer, or page number on this page
+
 ## 5. Charts
 
 - Native addChart: bar (barGapWidthPct 50, chunkier) / line (3pt smooth + large round points) / pie / doughnut (holeSize 55)
@@ -78,7 +82,7 @@ Latin fallback `Inter` / `Arial`.
 ## 7. Samples
 
 - `examples/sample-content.json`: a 20-page "template spec showcase" — cover / agenda / 2 sections (design principles / color system) / 15 content pages (covering charts / KPI / two-column / comparison / timeline / team / quote and all other layouts) / closing page.
-- `examples/sample-content-gallery.json` (**page-style gallery**): a 19-page "all layouts x charts x icons x components" quick-reference booklet. Covers 9 content layouts (two-column / three-column / data / charts (bar/line/pie-doughnut) / KPI / timeline / team / comparison / quote) + an eight-key circular icon grid + a 4-step flow + four clash colors + an ink-finish five-key palette.
+- `examples/sample-content-gallery.json` (**page-style gallery**): a 19-page "all layouts x charts x icons x components" quick-reference booklet. Covers 9 content layouts (two-column / three-column / data / charts (bar/line/pie-doughnut) / KPI / timeline / team / comparison / quote) + an eight-key circular icon grid + a 4-step flow + four clash colors + an ink-finish five-key palette. The gallery includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON).
 
 ## 8. Wiring In a Real Brand
 

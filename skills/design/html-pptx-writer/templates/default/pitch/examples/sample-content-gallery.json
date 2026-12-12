@@ -17,10 +17,22 @@
       "type": "agenda",
       "title": "Contents",
       "items": [
-        { "title": "Layout overview", "desc": "Cover / contents / section / content / two-column / data / comparison / closing" },
-        { "title": "Two content-page forms", "desc": "Bullets list form and numbered-circle card grid form" },
-        { "title": "Data page big numbers", "desc": "60pt oversized KPIs + chart combos" },
-        { "title": "Comparison and action pages", "desc": "VS circle badge comparison + orange CTA closing page" }
+        {
+          "title": "Layout overview",
+          "desc": "Cover / contents / section / content / two-column / data / comparison / closing"
+        },
+        {
+          "title": "Two content-page forms",
+          "desc": "Bullets list form and numbered-circle card grid form"
+        },
+        {
+          "title": "Data page big numbers",
+          "desc": "60pt oversized KPIs + chart combos"
+        },
+        {
+          "title": "Comparison and action pages",
+          "desc": "VS circle badge comparison + orange CTA closing page"
+        }
       ]
     },
     {
@@ -43,10 +55,22 @@
       "type": "content",
       "title": "Content page · numbered-circle card form",
       "blocks": [
-        { "header": "01 · Visual orchestration", "text": "Drag-and-drop data flow orchestration that business analysts can pick up" },
-        { "header": "02 · Second-level scaling", "text": "Container-based scheduling auto-scales 10x at traffic peaks" },
-        { "header": "03 · End-to-end tracing", "text": "Every call is traceable; fault localization drops from hours to minutes" },
-        { "header": "04 · Open ecosystem", "text": "30+ connectors out of the box, API-first design" }
+        {
+          "header": "01 · Visual orchestration",
+          "text": "Drag-and-drop data flow orchestration that business analysts can pick up"
+        },
+        {
+          "header": "02 · Second-level scaling",
+          "text": "Container-based scheduling auto-scales 10x at traffic peaks"
+        },
+        {
+          "header": "03 · End-to-end tracing",
+          "text": "Every call is traceable; fault localization drops from hours to minutes"
+        },
+        {
+          "header": "04 · Open ecosystem",
+          "text": "30+ connectors out of the box, API-first design"
+        }
       ],
       "note": "With blocks >= 4 the layout auto-switches to a two-column grid; cards are accented with numbered circles."
     },
@@ -64,8 +88,22 @@
       "right": {
         "chart": {
           "type": "bar",
-          "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-          "values": [120, 158, 205, 268, 342, 430]
+          "labels": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun"
+          ],
+          "values": [
+            120,
+            158,
+            205,
+            268,
+            342,
+            430
+          ]
         }
       }
     },
@@ -78,13 +116,35 @@
       "type": "data",
       "title": "Data page · oversized numbers + chart",
       "kpis": [
-        { "label": "Annual recurring revenue", "value": "¥24M", "change": "+210% YoY" },
-        { "label": "Enterprise customers", "value": "318", "change": "+145% YoY" }
+        {
+          "label": "Annual recurring revenue",
+          "value": "¥24M",
+          "change": "+210% YoY"
+        },
+        {
+          "label": "Enterprise customers",
+          "value": "318",
+          "change": "+145% YoY"
+        }
       ],
       "chart": {
         "type": "line",
-        "labels": ["Q1", "Q2", "Q3", "Q4", "Q1'26", "Q2'26"],
-        "values": [180, 320, 560, 890, 1350, 2400]
+        "labels": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q1'26",
+          "Q2'26"
+        ],
+        "values": [
+          180,
+          320,
+          560,
+          890,
+          1350,
+          2400
+        ]
       }
     },
     {
@@ -95,9 +155,21 @@
       },
       "right": {
         "kpis": [
-          { "value": "98%", "label": "Customer renewal rate", "change": "NDR 137%" },
-          { "value": "6.2x", "label": "LTV/CAC", "change": "8-month payback" },
-          { "value": "43%", "label": "Gross margin", "change": "Keeps improving with scale" }
+          {
+            "value": "98%",
+            "label": "Customer renewal rate",
+            "change": "NDR 137%"
+          },
+          {
+            "value": "6.2x",
+            "label": "LTV/CAC",
+            "change": "8-month payback"
+          },
+          {
+            "value": "43%",
+            "label": "Gross margin",
+            "change": "Keeps improving with scale"
+          }
         ]
       }
     },
@@ -122,6 +194,32 @@
           "30+ connectors integrated natively"
         ]
       }
+    },
+    {
+      "type": "image_text",
+      "title": "Image + text",
+      "kicker": "Gallery",
+      "side": "right",
+      "text": "One image, one text column — the image fills its half at cover fit, cropped from a 16:10 source.",
+      "bullets": [
+        "Cover-fit fills the frame",
+        "Side switches left or right",
+        "Caption renders under the image"
+      ],
+      "image": {
+        "src": "../../../../assets/sample-photo.png",
+        "fit": "cover",
+        "caption": "Placeholder photo, resolved relative to this JSON"
+      }
+    },
+    {
+      "type": "full_image",
+      "image": {
+        "src": "../../../../assets/sample-photo.png",
+        "fit": "cover"
+      },
+      "title": "Full-bleed image",
+      "caption": "Overlay title and caption on an automatic scrim"
     },
     {
       "type": "closing",

@@ -17,10 +17,22 @@
       "type": "agenda",
       "title": "Contents",
       "items": [
-        { "title": "Layout overview", "desc": "Cover / contents / section / content / two-column / data / timeline / closing" },
-        { "title": "Two content-page forms", "desc": "Bullets list form and blocks card grid form" },
-        { "title": "Two-column and data pages", "desc": "Text left, visual right / big KPI numbers / three chart types" },
-        { "title": "Timeline layout", "desc": "Horizontal numbered dots + connector line + step descriptions" }
+        {
+          "title": "Layout overview",
+          "desc": "Cover / contents / section / content / two-column / data / timeline / closing"
+        },
+        {
+          "title": "Two content-page forms",
+          "desc": "Bullets list form and blocks card grid form"
+        },
+        {
+          "title": "Two-column and data pages",
+          "desc": "Text left, visual right / big KPI numbers / three chart types"
+        },
+        {
+          "title": "Timeline layout",
+          "desc": "Horizontal numbered dots + connector line + step descriptions"
+        }
       ]
     },
     {
@@ -44,10 +56,22 @@
       "type": "content",
       "title": "Content page · card grid form",
       "blocks": [
-        { "header": "Card 1 · Corporate lending", "text": "Focused on advanced manufacturing and green credit; disbursement pace on plan and mix clearly improving" },
-        { "header": "Card 2 · Cross-border finance", "text": "Cross-border settlement volume up 35% year over year; 3 innovation pilots launched in the free trade zone" },
-        { "header": "Card 3 · Wealth management", "text": "Pension product line expanded; distribution scale moved up 2 places in industry rankings" },
-        { "header": "Card 4 · Risk management", "text": "Intelligent risk control platform rolled out bank-wide; approval turnaround cut 40%" }
+        {
+          "header": "Card 1 · Corporate lending",
+          "text": "Focused on advanced manufacturing and green credit; disbursement pace on plan and mix clearly improving"
+        },
+        {
+          "header": "Card 2 · Cross-border finance",
+          "text": "Cross-border settlement volume up 35% year over year; 3 innovation pilots launched in the free trade zone"
+        },
+        {
+          "header": "Card 3 · Wealth management",
+          "text": "Pension product line expanded; distribution scale moved up 2 places in industry rankings"
+        },
+        {
+          "header": "Card 4 · Risk management",
+          "text": "Intelligent risk control platform rolled out bank-wide; approval turnaround cut 40%"
+        }
       ],
       "note": "With blocks >= 4 the layout auto-switches to a two-column grid; light gray F7F9FC rounded cards + navy titles."
     },
@@ -65,8 +89,16 @@
       "right": {
         "chart": {
           "type": "doughnut",
-          "labels": ["Net interest income", "Fee-based business", "Other"],
-          "values": [58, 31, 11]
+          "labels": [
+            "Net interest income",
+            "Fee-based business",
+            "Other"
+          ],
+          "values": [
+            58,
+            31,
+            11
+          ]
         }
       }
     },
@@ -78,9 +110,21 @@
       },
       "right": {
         "kpis": [
-          { "value": "¥12.86B", "label": "Operating revenue", "change": "+12.4%" },
-          { "value": "18.42M", "label": "Customers", "change": "+6.8%" },
-          { "value": "1.21%", "label": "NPL ratio", "change": "-0.15pp" }
+          {
+            "value": "¥12.86B",
+            "label": "Operating revenue",
+            "change": "+12.4%"
+          },
+          {
+            "value": "18.42M",
+            "label": "Customers",
+            "change": "+6.8%"
+          },
+          {
+            "value": "1.21%",
+            "label": "NPL ratio",
+            "change": "-0.15pp"
+          }
         ]
       }
     },
@@ -93,39 +137,133 @@
       "type": "data",
       "title": "Data page · KPI + bar chart",
       "kpis": [
-        { "label": "Operating revenue", "value": "¥12.86B", "change": "+12.4%" },
-        { "label": "Net profit", "value": "¥3.82B", "change": "+9.1%" },
-        { "label": "Customers", "value": "18.42M", "change": "+6.8%" },
-        { "label": "NPL ratio", "value": "1.21%", "change": "-0.15pp" }
+        {
+          "label": "Operating revenue",
+          "value": "¥12.86B",
+          "change": "+12.4%"
+        },
+        {
+          "label": "Net profit",
+          "value": "¥3.82B",
+          "change": "+9.1%"
+        },
+        {
+          "label": "Customers",
+          "value": "18.42M",
+          "change": "+6.8%"
+        },
+        {
+          "label": "NPL ratio",
+          "value": "1.21%",
+          "change": "-0.15pp"
+        }
       ],
       "chart": {
         "type": "bar",
-        "labels": ["Q1", "Q2", "Q3", "Q4", "Q1'26", "Q2'26"],
-        "values": [52, 58, 61, 66, 63, 66]
+        "labels": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q1'26",
+          "Q2'26"
+        ],
+        "values": [
+          52,
+          58,
+          61,
+          66,
+          63,
+          66
+        ]
       }
     },
     {
       "type": "data",
       "title": "Data page · KPI + line chart",
       "kpis": [
-        { "label": "Retail AUM", "value": "¥512B", "change": "+14.2%" },
-        { "label": "Private-banking clients", "value": "42k", "change": "+18.0%" }
+        {
+          "label": "Retail AUM",
+          "value": "¥512B",
+          "change": "+14.2%"
+        },
+        {
+          "label": "Private-banking clients",
+          "value": "42k",
+          "change": "+18.0%"
+        }
       ],
       "chart": {
         "type": "line",
-        "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-        "values": [4200, 4350, 4510, 4680, 4890, 5120]
+        "labels": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun"
+        ],
+        "values": [
+          4200,
+          4350,
+          4510,
+          4680,
+          4890,
+          5120
+        ]
       }
     },
     {
       "type": "timeline",
       "title": "Timeline layout · horizontal milestones",
       "steps": [
-        { "date": "Q3", "title": "Faster corporate lending", "desc": "Complete 75% of the annual credit plan" },
-        { "date": "Q3", "title": "System upgrade", "desc": "Gradual cutover of the core system" },
-        { "date": "Q4", "title": "Retail peak season", "desc": "Wealth festival + credit-card installments" },
-        { "date": "Q4", "title": "Year-end review", "desc": "Budget execution and next-year planning" }
+        {
+          "date": "Q3",
+          "title": "Faster corporate lending",
+          "desc": "Complete 75% of the annual credit plan"
+        },
+        {
+          "date": "Q3",
+          "title": "System upgrade",
+          "desc": "Gradual cutover of the core system"
+        },
+        {
+          "date": "Q4",
+          "title": "Retail peak season",
+          "desc": "Wealth festival + credit-card installments"
+        },
+        {
+          "date": "Q4",
+          "title": "Year-end review",
+          "desc": "Budget execution and next-year planning"
+        }
       ]
+    },
+    {
+      "type": "image_text",
+      "title": "Image + text",
+      "kicker": "Gallery",
+      "side": "right",
+      "text": "One image, one text column — the image fills its half at cover fit, cropped from a 16:10 source.",
+      "bullets": [
+        "Cover-fit fills the frame",
+        "Side switches left or right",
+        "Caption renders under the image"
+      ],
+      "image": {
+        "src": "../../../../assets/sample-photo.png",
+        "fit": "cover",
+        "caption": "Placeholder photo, resolved relative to this JSON"
+      }
+    },
+    {
+      "type": "full_image",
+      "image": {
+        "src": "../../../../assets/sample-photo.png",
+        "fit": "contain"
+      },
+      "title": "Full-bleed image",
+      "caption": "Overlay title and caption on an automatic scrim"
     },
     {
       "type": "closing",

@@ -39,6 +39,8 @@ Fundraising pitch / product launch. Character: confident, high-contrast, big num
 - **Data**: up to 3 oversized numbers in a row (60pt) + orange deltas + optional chart
 - **Comparison**: left/right tint cards (left orange tint / right gray) + center orange VS circle
 - **Closing**: near-black full-bleed + white headline + orange contact (CTA)
+- **Image + text (`image_text`)**: 50/50 split of the content area — image on `side` (default right), text/bullets on the other half; caption under the image; cover/contain fit; no text → full-width image. Coordinates: image box x0.5 (side left) / x5.175 (default right), y1.5, w4.325, h = 3.5 − caption reserve (0.3) − conclusion reserve (0.45); page title as on content pages (Arial h2 primary)
+- **Full image (`full_image`)**: full-bleed image page: image 0,0,10,5.625 at cover/contain (contain letterboxes on near-black 111827); optional white overlay title/caption/Source on a bottom scrim (html gradient / stacked translucent bands, y≈2.36 / y≈4.05); no header, footer, or page number on this page
 
 ## 5. Charts
 
@@ -50,3 +52,7 @@ Native `addChart`: primary color FF6B35; line weight 3 with circle symbols size 
 - Default blue; low contrast; centered body text
 - "Core numbers" smaller than 30pt (pitch numbers must be big)
 - Screenshot charts
+
+## 7. Samples
+
+- `examples/sample-content-gallery.json` includes image_text and full_image pages using assets/sample-photo.png (resolved relative to the examples JSON).
