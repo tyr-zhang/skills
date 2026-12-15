@@ -62,14 +62,23 @@ When the user provides an outline/source material, first convert it into the uni
 }
 ```
 
-Supported `type` values: `cover` | `agenda` | `section` | `content` | `two_column` | `image_text` | `full_image` | `diagram` | `poster` | `data` | `timeline` | `comparison` | `closing` (the fields for each type are in references/content-schema.md). For a `type` outside the template's `supported_slide_types`, fall back by mapping it to `content`.
+Use only `type` values that the chosen template implements (`meta.json → supported_slide_types`). Which pages each template has, what each is for, and how much content each holds are in `references/page-selection.md`.
 
-**Plan layouts before writing the JSON** — the two example files in the template's `examples/` have distinct roles:
+**Choose each page from its content, not from the samples:**
 
-- `sample-content.json` = **narrative / density / style reference**: copy its copy length, section rhythm, and use of theme accents (its `scheme` hints, when the template defines scheme tokens) — not its layout sequence.
-- `sample-content-gallery.json` = **layout dictionary**: one instance of every supported type. Consult it when choosing what a page should look like.
+1. List the deck's pages from the source material. For each page, decide the point it makes and the shape of its material: argument, parallel points, figures, a series, an ordered sequence, a relationship between parts, a comparison, a table, an image.
+2. Look the shape up in the selection table in `references/page-selection.md`. Use that template page only when the material already has the shape the page is built for and fits its capacity.
+3. When no page matches, use `content` with the blocks that fit the material, or split the page by sub-topic.
 
-Mapping heuristics (source material → most expressive type): system/link relationships → `diagram` (layers/pipeline/flow); headline numbers → `data`/`kpi`; comparisons → `comparison`/`two_column`; usable imagery → `image_text`/`full_image`; evolution over time → `timeline`; single-page executive summary → `poster`. Hard rules: **every deck uses ≥3 distinct visual layouts; no more than 2 consecutive `content` pages**.
+Never add, drop, merge, or rewrite content to make it fit a page — including to make the deck more varied. Layout variety is a result of varied content, not a target.
+
+Structural pages are optional, not a skeleton to copy:
+
+- `agenda`: only for a deck of roughly ten pages or more with at least three real parts.
+- `section`: only before a part with ≥2 content pages, and keep agenda + section pages together fewer than the content pages.
+- `closing`: when the deck is presented to an audience, or the user or brand convention calls for one. A deck that is read rather than presented ends on its last content page.
+
+The two example files are references, not models; neither their page order nor their copy carries into a user deck. After choosing a page type, read its entry in `sample-content-gallery.json` for that template's field syntax. Use `sample-content.json` only to gauge typical copy length per page.
 
 ### 4. Generation
 
@@ -85,7 +94,7 @@ Unified contract for `gen_ppt.js`: export `createPresentation(content, options)`
 
 ### 5. Editing an existing deck or template
 
-Pick layouts first: `python scripts/thumbnail.py template.pptx template-thumbs` (**the second argument is required**; the default value `thumbnails` would overwrite other decks' grid images in the same directory). Pair with `markitdown` to map content sections onto template pages, and vary the layouts — do not pile all content onto title+bullets pages.
+Pick layouts first: `python scripts/thumbnail.py template.pptx template-thumbs` (**the second argument is required**; the default value `thumbnails` would overwrite other decks' grid images in the same directory). Pair with `markitdown` to map each content section onto the template page whose layout fits that section's content shape (figures, sequence, comparison, relationship, text). Do not pile everything onto title+bullets pages, and do not force a section onto a layout built for a different shape.
 
 ```bash
 python3 -c "import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall('unpacked')" deck.pptx
@@ -155,7 +164,7 @@ Paths are relative to this skill's directory.
 - Take template colors from `meta.json` → `color_scheme`; do not invent colors in generation code (except when overriding the theme).
 - `render_template.js` and each template's `gen_ppt.js` depend on `pptxgenjs`: first try `require('pptxgenjs')` directly; on failure set `NODE_PATH` to an existing node_modules or run a local `npm install pptxgenjs`.
 - When a template ships only `spec.md`, hand-written scripts must still go through full QA — a spec is a design spec, not a quality guarantee.
-- When `content.slides[].type` is not in the template's `supported_slide_types`, map it to `content`; do not error out.
+- When `content.slides[].type` is not in the template's `supported_slide_types`, the renderer prints a `WARNING` naming the slide and renders it as `content`; fix the page choice instead of leaving the warning (see Page-fit QA).
 - Any new template must first pass `python scripts/validate_template.py templates/<id>` (full checklist in `references/template-authoring.md`).
 
 ## Design Guide (fully custom path only)
@@ -219,6 +228,10 @@ python scripts/office/validate.py output.pptx --original src.pptx  # template-de
 
 pptxgenjs emits chart XML that PowerPoint refuses to open while every other tool accepts it — python-pptx can open it, LibreOffice can render it, the XSD passes it; only validate.py catches it. Every failure includes a fix; fix it in the generator, never hand-edit the packaged XML.
 
+### Page-fit QA
+
+Check the deck against its source material: every page's layout matches the shape of its own content; no content was added, dropped, merged, or truncated to fill a page; every agenda / section / closing page is justified by the deck's size and structure. Treat any render-time warning — an unsupported `type`, content beyond a page's capacity — as a defect: change the page choice or split the page, then re-render.
+
 ### Visual QA
 
 Convert to images and inspect page by page (below). Staring at generation code too long makes you "see what you expected" rather than "what actually rendered" — review the images with fresh eyes (a subagent works well). Focus: **text overflow/truncation (first priority; the most frequent defect and always user-visible)**, overlapping elements, footnotes colliding with content, spacing < 0.3", margins < 0.5", inconsistent alignment, low contrast, misplaced template decorations, leftover placeholder content.
@@ -240,6 +253,7 @@ After fixes, re-run all four commands — the PDF must be regenerated from the e
 
 ## References
 
+- `references/page-selection.md` — page selection: content shape → page table, page capacities, structural-page rules, and the pages each template family implements
 - `references/content-schema.md` — content JSON data model: complete field definitions and examples for every slide type
 - `references/template-authoring.md` — template authoring guide: full meta.json schema, spec.md writing conventions, gen_ppt.js contract, new-template checklist and quality gates
 - `references/template-design-guide.md` — brand template design guide: the complete methodology for decoding design DNA from source files (color calibration / layout motifs / component library / icons / charts / samples / QA), including the fusionbank + tencent dual case study

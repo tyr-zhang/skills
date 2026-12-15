@@ -83,6 +83,7 @@ A template may ship `templates/<id>/theme.css`; the engine appends it after the 
 2. Optionally add `theme.css` per the rules above.
 3. No `gen_ppt.js` needed — the shared engine renders it.
 4. Verify: render the sample end-to-end and QA in the browser; run pptx-writer's `validate_template.py` off meta.json if useful.
+5. Record the template's pages in `references/page-selection.md` (§3 capacities, §5 pages by template family) — keep that file identical to pptx-writer's copy.
 
 ## QA expectations
 

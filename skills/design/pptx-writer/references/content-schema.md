@@ -178,8 +178,21 @@ Engine chrome (not authorable): header band = top 16% of the canvas (template pr
 | contact | string | Contact information |
 | footer | string | Footer |
 
-### team / quote / kpi / three_column
-Reserved slide types. When a template does not implement them, they all fall back to the `content` layout — when generating content JSON, prefer the types declared in the template's `meta.json → supported_slide_types`. `image_text` and `full_image` are implemented by all 9 templates.
+### team / quote / kpi / three_column / chart
+Implemented by the brand-family templates only (`fusionbank`, `tencent`, `consulting`, `creative`, `dark-tech`); in the default family they fall back to `content`. Their fields follow the brand-family shapes, not the tables above — see "Template dialects" below. `image_text` and `full_image` are implemented by all 9 templates.
+
+## Template dialects
+
+The field tables above describe the **default family** (`default/executive`, `default/pitch`, `default/report`, `default/minimal`). The **brand family** (`fusionbank`, `tencent`, `consulting`, `creative`, `dark-tech`) implements 18 page types and uses different field shapes under some of the same type names:
+
+| Type | Default family | Brand family |
+|---|---|---|
+| `content` | `bullets`, or plain blocks `{header, text}` | typed blocks: `paragraph`, `bullets`, `kpi`, `callout`, `card_grid`, `step_flow`, `icon_grid`, `color_grid` |
+| `data` | `kpis[]` figure row + optional `chart` | a table: `headers[]` + `rows[][]` |
+| `timeline` | `steps[]` of `{date, title, desc}` | `items[]` of `{time, label, desc}` |
+| `agenda.items` | strings or `{title, desc}` | `{name, desc, page}` |
+
+The field shapes each engine accepts, which page fits which content, and how much content each page holds are in `references/page-selection.md`.
 
 ## chart object
 
@@ -199,5 +212,5 @@ Only a single series is supported. For multi-series needs, the model hand-writes
 - Colors never go into content — visuals are entirely determined by the template theme (guarantees brand consistency)
 - Text fields are final display copy; templates do not rewrite copy
 - `image.src` is a locator (data URI or path), resolved against the content JSON's directory at render time; `caption` is display copy
-- Any unknown `type` falls back to `content`, without raising an error
+- Any unknown `type` falls back to `content`, without raising an error; the renderer prints a warning naming the slide
 - The `change` field means "period-over-period / year-over-year change text"; the sign (+/-) is included

@@ -373,12 +373,6 @@
           "label": "图表版式",
           "desc": "chart 类型：柱 / 折线 / 饼 / 环形",
           "scheme": "green"
-        },
-        {
-          "time": "NOW",
-          "label": "风格样例",
-          "desc": "本册：全版式 × 图表 × 图标 Gallery",
-          "scheme": "blue"
         }
       ],
       "conclusion": "节点圆用色系主色 + 白描边，时间在轴上方、标题与描述在轴下方"

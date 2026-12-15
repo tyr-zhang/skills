@@ -51,6 +51,17 @@ function shadow() {
   return { type: "outer", angle: 90, offset: 2, opacity: 0.12, color: "1F2937", blur: 6 };
 }
 
+// Page capacity guard. A list longer than the page can hold is cut here — say so,
+// because a silent cut drops the author's content with no signal at all.
+function cap(list, n, what, def) {
+  const arr = list || [];
+  if (arr.length > n) {
+    const page = def && def._pageNo ? `slide ${def._pageNo} — ` : "";
+    console.warn(`page capacity: ${page}${what} has ${arr.length} items but this page holds ${n}; the extra ${arr.length - n} are not rendered. Split the page or choose another page type.`);
+  }
+  return arr.slice(0, n);
+}
+
 function bullets(items, opts) {
   return (items || []).map((t, i) => ({
     text: String(t),
@@ -366,7 +377,7 @@ function twoColumnSlide(pres, slide, def) {
   if (right.chart) {
     addChart(pres, slide, right.chart, { x: 5.1, y: 1.5, w: 4.3, h: 3.5 });
   } else if (right.kpis && right.kpis.length) {
-    right.kpis.slice(0, 3).forEach((k, i) => {
+    cap(right.kpis, 3, "two_column.right.kpis", def).forEach((k, i) => {
       const y = 1.6 + i * 1.1;
       slide.addText(k.value, {
         x: 5.1, y, w: 4.3, h: 0.55, margin: 0,
@@ -390,7 +401,7 @@ function dataSlide(pres, slide, def) {
     x: 0.5, y: 0.45, w: 9, h: 0.6, margin: 0,
     fontFace: theme.fonts.heading, fontSize: theme.sizes.h2, bold: true, color: theme.colors.primary,
   });
-  const kpis = (def.kpis || []).slice(0, 4);
+  const kpis = cap(def.kpis, 4, "data.kpis", def);
   const kw = kpis.length ? 9 / kpis.length : 0;
   kpis.forEach((k, i) => {
     const x = 0.5 + i * kw;
@@ -419,7 +430,7 @@ function timelineSlide(pres, slide, def) {
     x: 0.5, y: 0.45, w: 9, h: 0.6, margin: 0,
     fontFace: theme.fonts.heading, fontSize: theme.sizes.h2, bold: true, color: theme.colors.primary,
   });
-  const steps = (def.steps || []).slice(0, 5);
+  const steps = cap(def.steps, 5, "timeline.steps", def);
   const n = Math.max(steps.length, 1);
   const span = 8.4;
   const stepW = span / n;
@@ -1018,7 +1029,7 @@ function createPresentation(content, options) {
     const slide = pres.addSlide();
     num += 1;
     const builder = builders[def.type] || contentSlide; // unknown slide types fall back to content
-    builder(pres, slide, def, content);
+    builder(pres, slide, { ...def, _pageNo: num }, content); // _pageNo lets capacity warnings name the page
     if (def.type !== "cover" && def.type !== "closing" && def.type !== "full_image" && def.type !== "poster") {
       footerBar(slide, m.footer, false);
       pageNum(slide, num);

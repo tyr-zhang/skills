@@ -85,6 +85,7 @@ One-sentence positioning + temperament description.
 6. `node scripts/render_template.js --template <id> --content examples/sample-content.json --out /tmp/test.pptx`
 7. Run the full QA: markitdown for placeholders → office/validate.py → convert to images for visual inspection
 8. (Optional) `python scripts/select_template.py "description of this template's target scenario"` to confirm it ranks first
+9. Record the template's pages in `references/page-selection.md` (§3 capacities, §5 pages by template family) — in this skill and in html-pptx-writer, whose copy is identical
 
 ## 6. Versioning and compatibility
 

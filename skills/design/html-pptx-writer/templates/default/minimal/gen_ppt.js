@@ -41,6 +41,17 @@ const layouts = {
 
 // ---------------------------------------------------------------------------
 
+// Page capacity guard. A list longer than the page can hold is cut here — say so,
+// because a silent cut drops the author's content with no signal at all.
+function cap(list, n, what, def) {
+  const arr = list || [];
+  if (arr.length > n) {
+    const page = def && def._pageNo ? `slide ${def._pageNo} — ` : "";
+    console.warn(`page capacity: ${page}${what} has ${arr.length} items but this page holds ${n}; the extra ${arr.length - n} are not rendered. Split the page or choose another page type.`);
+  }
+  return arr.slice(0, n);
+}
+
 function bullets(items) {
   return (items || []).map((t, i) => ({
     text: String(t),
@@ -294,7 +305,7 @@ function twoColumnSlide(pres, slide, def) {
   if (right.chart) {
     addChart(pres, slide, right.chart, { x: 5.2, y: 1.5, w: 4.2, h: 3.5 });
   } else if (right.kpis && right.kpis.length) {
-    right.kpis.slice(0, 3).forEach((k, i) => {
+    cap(right.kpis, 3, "two_column.right.kpis", def).forEach((k, i) => {
       const y = 1.6 + i * 1.15;
       slide.addText(k.value, {
         x: 5.2, y, w: 4.2, h: 0.6, margin: 0,
@@ -318,7 +329,7 @@ function dataSlide(pres, slide, def) {
     x: 0.5, y: 0.5, w: 9, h: 0.6, margin: 0,
     fontFace: theme.fonts.heading, fontSize: theme.sizes.h2, bold: true, color: theme.colors.text,
   });
-  const kpis = (def.kpis || []).slice(0, 4);
+  const kpis = cap(def.kpis, 4, "data.kpis", def);
   const kw = kpis.length ? 9 / kpis.length : 0;
   kpis.forEach((k, i) => {
     const x = 0.5 + i * kw;
@@ -904,7 +915,7 @@ function createPresentation(content, options) {
     const slide = pres.addSlide();
     num += 1;
     const builder = builders[def.type] || contentSlide;
-    builder(pres, slide, def, content);
+    builder(pres, slide, { ...def, _pageNo: num }, content); // _pageNo lets capacity warnings name the page
     if (def.type !== "cover" && def.type !== "closing" && def.type !== "full_image" && def.type !== "poster") {
       slide.addText(String(num), {
         x: 9.3, y: 5.12, w: 0.3, h: 0.3, margin: 0, align: "right",

@@ -43,14 +43,23 @@ Run `python scripts/list_templates.py` to see all templates.
 
 ### 3. Content structuring
 
-Convert source material into the unified content JSON — schema and field tables in `references/content-schema.md` (identical to pptx-writer's). Slide types: `cover | agenda | section | content | two_column | image_text | full_image | diagram | poster | data | comparison | timeline | closing`; unknown types fall back to `content`.
+Convert source material into the unified content JSON — field tables in `references/content-schema.md` (identical to pptx-writer's). Use only `type` values that the chosen template implements (`meta.json → supported_slide_types`). Which pages each template has, what each is for, and how much content each holds are in `references/page-selection.md`.
 
-**Plan layouts before writing the JSON** — the two example files in the template's `examples/` have distinct roles:
+**Choose each page from its content, not from the samples:**
 
-- `sample-content.json` = **narrative / density / style reference**: copy its copy length, section rhythm, and use of theme accents (its `scheme` hints, when the template defines scheme tokens) — not its layout sequence.
-- `sample-content-gallery.json` = **layout dictionary**: one instance of every supported type. Consult it when choosing what a page should look like.
+1. List the deck's pages from the source material. For each page, decide the point it makes and the shape of its material: argument, parallel points, figures, a series, an ordered sequence, a relationship between parts, a comparison, a table, an image.
+2. Look the shape up in the selection table in `references/page-selection.md`. Use that template page only when the material already has the shape the page is built for and fits its capacity.
+3. When no page matches, use `content` with the blocks that fit the material, or split the page by sub-topic.
 
-Mapping heuristics (source material → most expressive type): system/link relationships → `diagram` (layers/pipeline/flow); headline numbers → `data`/`kpi`; comparisons → `comparison`/`two_column`; usable imagery → `image_text`/`full_image`; evolution over time → `timeline`; single-page executive summary → `poster`. Hard rules: **every deck uses ≥3 distinct visual layouts; no more than 2 consecutive `content` pages**.
+Never add, drop, merge, or rewrite content to make it fit a page — including to make the deck more varied. Layout variety is a result of varied content, not a target.
+
+Structural pages are optional, not a skeleton to copy:
+
+- `agenda`: only for a deck of roughly ten pages or more with at least three real parts.
+- `section`: only before a part with ≥2 content pages, and keep agenda + section pages together fewer than the content pages.
+- `closing`: when the deck is presented to an audience, or the user or brand convention calls for one. A deck that is read rather than presented ends on its last content page.
+
+The two example files are references, not models; neither their page order nor their copy carries into a user deck. After choosing a page type, read its entry in `sample-content-gallery.json` for that template's field syntax; where the HTML engine differs from a gallery entry, use the object forms listed in §5 of `references/page-selection.md`. Use `sample-content.json` only to gauge typical copy length per page.
 
 ### 4. Generation
 
@@ -68,6 +77,7 @@ Zero runtime dependencies: the renderer uses only the Node standard library. `pa
 
 ### 5. QA (mandatory)
 
+- **Page fit**: check the deck against its source material — every page's layout matches the shape of its own content; no content was added, dropped, merged, or truncated to fill a page; every agenda / section / closing page is justified by the deck's size and structure. Treat any render-time warning — an unsupported `type`, content beyond a page's capacity — as a defect: change the page choice or split the page, then re-render.
 - **Visual**: open `deck.html` in a browser and step through every page — check overflow, spacing, contrast, placeholder leftovers. This is the primary QA (the browser rendering IS the artifact).
 - **Content**: search the HTML for placeholder patterns (`TODO`, `lorem`, `[insert`), and confirm every slide's text against the source material.
 - **Notes**: each slide carries speaker notes in its `data-notes` attribute (visible in DevTools) — verify they match the page.
@@ -103,5 +113,6 @@ Node.js (stdlib only — no npm packages, no browser automation, no chart librar
 ## References
 
 - `references/content-schema.md` — content JSON data model (copied from pptx-writer, identical)
+- `references/page-selection.md` — page selection (identical to pptx-writer's): content shape → page table, page capacities, structural-page rules, the pages each template family implements, and the field forms the HTML engine accepts
 - `references/html-authoring.md` — the page dialect, deck shell behavior, chart builders, theme.css guide
 - `templates/` — the same 9 templates as pptx-writer (templates/ tree byte-identical, including the inert gen_ppt.js copies)

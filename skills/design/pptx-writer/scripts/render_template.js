@@ -157,9 +157,11 @@ function main() {
       const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
       const supported = meta.supported_slide_types || [];
       if (supported.length) {
-        const unsupported = content.slides.map((s) => s.type).filter((t) => !supported.includes(t));
+        const unsupported = content.slides
+          .map((s, i) => [i + 1, s.type])
+          .filter(([, t]) => !supported.includes(t));
         if (unsupported.length) {
-          console.warn(`Note: slide type(s) ${JSON.stringify([...new Set(unsupported)])} not in the template's supported_slide_types; falling back to the content layout (handled inside the template)`);
+          console.warn(`WARNING: slide(s) ${unsupported.map(([i, t]) => `#${i} ("${t}")`).join(", ")} use a type that template "${meta.id || args.template}" does not implement; each one renders as a plain content page and loses its intended layout. Use an implemented type (${supported.join(", ")}) or restructure the page — see references/page-selection.md.`);
         }
       }
     } catch (_) { /* invalid meta does not block rendering */ }

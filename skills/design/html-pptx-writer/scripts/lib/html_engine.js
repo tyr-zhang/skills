@@ -222,11 +222,13 @@ function baseCss(th) {
 .t-pagefoot { font-size: 12px; color: #${c.muted}; }
 .slide.dark .t-pagefoot { color: #${c.mutedDark}; }
 
-/* cards */
+/* cards — heads/text/kpi parts are FLAT SIBLINGS of the card shape (every element is
+   absolutely positioned by page coordinates), so a descendant selector never matches;
+   style them by their own class. These classes are only emitted inside cards. */
 .t-card { background: #${c.surface}; border-radius: 12px; padding: 22px 24px; }
 .slide.dark .t-card { background: rgba(255,255,255,0.05); }
-.t-card .t-card-head { font-family: ${th.fHead}; font-size: 17px; font-weight: 700; margin-bottom: 10px; }
-.t-card .t-card-text { font-size: ${Math.max(th.body - 1, 12)}px; line-height: 1.5; }
+.t-card-head { font-family: ${th.fHead}; font-size: 17px; font-weight: 700; }
+.t-card-text { font-size: ${Math.max(th.body - 1, 12)}px; line-height: 1.5; }
 
 /* bullets */
 .t-bullet-dot { border-radius: 50%; background: #${c.accent}; }
@@ -235,10 +237,10 @@ function baseCss(th) {
 /* kpi */
 .t-kpi { background: #${c.surface}; border-radius: 12px; padding: 20px 22px; }
 .slide.dark .t-kpi { background: rgba(255,255,255,0.06); }
-.t-kpi .k-label { font-size: 14px; color: #${c.muted}; margin-bottom: 8px; }
-.slide.dark .t-kpi .k-label { color: #${c.mutedDark}; }
-.t-kpi .k-value { font-family: ${th.fHead}; font-size: ${th.h2 * 1.3}px; font-weight: 700; line-height: 1.05; }
-.t-kpi .k-change { font-size: 13px; font-weight: 600; margin-top: 6px; }
+.k-label { font-size: 14px; color: #${c.muted}; }
+.slide.dark .k-label { color: #${c.mutedDark}; }
+.k-value { font-family: ${th.fHead}; font-size: ${th.h2 * 1.3}px; font-weight: 700; line-height: 1.05; }
+.k-change { font-size: 13px; font-weight: 600; }
 
 /* timeline */
 .tl-line { background: #${c.ghost}; }
@@ -258,7 +260,10 @@ function baseCss(th) {
 .slide.dark .t-cover-title { color: #${c.textDark}; }
 .t-cover-sub { font-size: ${th.h2 * 0.8}px; color: #${c.mutedDark}; }
 .slide:not(.dark) .t-cover-sub { color: #${c.muted}; }
-.t-ghost-num { font-family: ${th.fHead}; font-weight: 700; color: rgba(255,255,255,0.10); }
+/* ghost numerals follow the PAGE's own darkness (section class), not the theme flag:
+   a light cover image can flip sections to light while bgDark stays dark. */
+.slide.dark .t-ghost-num { font-family: ${th.fHead}; font-weight: 700; color: rgba(255,255,255,0.10); }
+.slide:not(.dark) .t-ghost-num { font-family: ${th.fHead}; font-weight: 700; color: ${hexRgba(th.c.primary, 0.28)}; }
 .t-foot { font-size: 13px; color: #${c.muted}; }
 .slide.dark .t-foot { color: #${c.mutedDark}; }
 
@@ -347,7 +352,22 @@ function baseCss(th) {
 
 function colorVars(th) {
   const order = ["primary", "primaryDeep", "secondary", "accent", "bgDark", "bgLight", "text", "textDark", "muted", "mutedDark", "surface", "ghost", "line"];
-  return order.map((n) => `--c-${n}: #${th.c[n]};`).join("");
+  // MUST be wrapped in a rule: bare declarations at stylesheet top level get
+  // swallowed by the CSS parser together with the NEXT rule's selector (the
+  // declarations merge into one invalid qualified rule up to the first "{"),
+  // silently dropping both the variables and the rule that follows.
+  return ":root{" + order.map((n) => `--c-${n}: #${th.c[n]};`).join("") + "}";
+}
+
+// Page capacity guard. A list longer than the page can hold is cut here — say so,
+// because a silent cut drops the author's content with no signal at all.
+function cap(list, n, what, ctx) {
+  const arr = list || [];
+  if (arr.length > n) {
+    const page = ctx && ctx.idx ? `slide ${ctx.idx} — ` : "";
+    console.warn(`page capacity: ${page}${what} has ${arr.length} items but this page holds ${n}; the extra ${arr.length - n} are not rendered. Split the page or choose another page type.`);
+  }
+  return arr.slice(0, n);
 }
 
 /* ---------- element helpers ---------- */
@@ -1074,8 +1094,12 @@ function renderAgenda(s, ctx) {
 }
 
 function renderSection(s, ctx, idx) {
-  const { th } = ctx;
-  const dark = th.darkCover;
+  const { th, meta, tplDir } = ctx;
+  // Follow the same lightness rule as renderClosing: when the deck's cover is a
+  // (light) brand image, chapter dividers must not fall back to background_dark —
+  // otherwise cover/section/closing render in mismatched styles.
+  const imageCover = !!(meta.brand_assets && meta.brand_assets.cover_bg && fs.existsSync(path.join(tplDir, meta.brand_assets.cover_bg)));
+  const dark = imageCover ? false : th.darkCover;
   const title = s.title || "";
   const sub = s.subtitle || "";
   let inner = textEl(CANVAS_W - M - 420, 120, 420, 300, "t-ghost-num t-head", esc(String(idx).padStart(2, "0")), `font-size:${Math.round(th.h1 * 4)}px;text-align:right`);
@@ -1170,9 +1194,12 @@ function renderTwoColumn(s, ctx) {
     inner += chartEl({ x: M + colW + 48, y: top, w: colW, h: colH }, R.chart, th);
     notes.push("Chart: " + (R.chart.title || R.chart.chartType || R.chart.type) + " — " + (R.chart.labels || []).join(", "));
   } else if ((R.kpis || []).length) {
+    // start below the right-column title when one is set (same rule as the left column)
+    const rTop = top + (R.title ? 54 : 0);
+    const kStep = (colH - 24 - (R.title ? 54 : 0)) / Math.max(R.kpis.length, 1);
     R.kpis.forEach((k, i) => {
-      const y = top + i * ((colH - 24) / Math.max(R.kpis.length, 1));
-      inner += shapeEl(M + colW + 48, y, colW, (colH - 24) / Math.max(R.kpis.length, 1) - 12, "t-kpi");
+      const y = rTop + i * kStep;
+      inner += shapeEl(M + colW + 48, y, colW, kStep - 12, "t-kpi");
       inner += textEl(M + colW + 72, y + 16, colW - 48, 24, "k-label", esc(k.label || ""));
       inner += textEl(M + colW + 72, y + 44, colW - 48, 46, "k-value", esc(k.value || ""));
       if (k.change) inner += textEl(M + colW + 72, y + 96, colW - 48, 22, "k-change", esc(k.change));
@@ -1180,8 +1207,8 @@ function renderTwoColumn(s, ctx) {
     });
   } else if ((R.bullets || []).length) {
     (R.bullets || []).forEach((b, i) => {
-      inner += shapeEl(M + colW + 76, top + 30 + i * 58, 10, 10, "t-bullet-dot");
-      inner += textEl(M + colW + 98, top + 22 + i * 58, colW - 84, 50, "t-bullet-text", esc(b));
+      inner += shapeEl(M + colW + 76, top + (R.title ? 62 : 30) + i * 58, 10, 10, "t-bullet-dot");
+      inner += textEl(M + colW + 98, top + (R.title ? 54 : 22) + i * 58, colW - 84, 50, "t-bullet-text", esc(b));
       notes.push(b);
     });
   }
@@ -1207,7 +1234,7 @@ function renderThreeColumn(s, ctx) {
   const colH = CANVAS_H - top - 56;
   const n = Math.max(cols.length, 3);
   const cw = (W - 24 * (Math.min(cols.length, 3) - 1)) / Math.min(cols.length, 3);
-  cols.slice(0, 3).forEach((c, i) => {
+  cap(cols, 3, "three_column.columns", ctx).forEach((c, i) => {
     const x = M + i * (cw + 24);
     inner += shapeEl(x, top, cw, colH, "t-card");
     inner += textEl(x + 24, top + 22, cw - 48, 32, "t-card-head", esc(c.title || c.header || ""), `color:#${th.c.accent}`);
@@ -1265,7 +1292,7 @@ function renderData(s, ctx) {
     return { html: `<section class="slide" data-notes="${esc(notes.join("\n"))}">${inner}</section>` };
   }
 
-  const kpis = (s.kpis || []).slice(0, 4);
+  const kpis = cap(s.kpis, 4, "data.kpis", ctx);
   const gap = 24;
   const kpiW = kpis.length ? (W - gap * (kpis.length - 1)) / kpis.length : 0;
   const kpiH = 150;
@@ -1297,7 +1324,7 @@ function renderKpi(s, ctx) {
   const { th } = ctx;
   let inner = kickerEl(ctx, s) + textEl(M, M, W, 44, "t-title t-head", esc(s.title || ""));
   const notes = [s.title || ""];
-  const items = (s.items || []).slice(0, 4);
+  const items = cap(s.items, 4, "kpi.items", ctx);
   const gap = 24;
   const kw = items.length ? (W - gap * (items.length - 1)) / items.length : 0;
   const top = M + 96;
@@ -1368,7 +1395,7 @@ function renderTeam(s, ctx) {
   const { th } = ctx;
   let inner = kickerEl(ctx, s) + textEl(M, M, W, 44, "t-title t-head", esc(s.title || ""));
   const notes = [s.title || ""];
-  const members = (s.members || []).slice(0, 4);
+  const members = cap(s.members, 4, "team.members", ctx);
   const gap = 24;
   const mw = members.length ? (W - gap * (members.length - 1)) / members.length : 0;
   const top = M + 96;
@@ -1440,7 +1467,7 @@ function renderTimeline(s, ctx) {
   let inner = textEl(M, M, W, 44, "t-title t-head", esc(s.title || ""));
   const notes = [s.title || ""];
   const rawSteps = s.steps || s.items || [];
-  const steps = rawSteps.slice(0, 5).map((st) => ({
+  const steps = cap(rawSteps, 5, "timeline.steps", ctx).map((st) => ({
     date: st.date || st.time || "",
     title: st.title || st.label || "",
     desc: st.desc || "",
@@ -1671,7 +1698,8 @@ function renderDeck(content, meta, tplDir, contentDir) {
   let sectionIdx = 0;
   const sections = content.slides.map((s, idx) => {
     let fn = RENDERERS[s.type];
-    if (!fn || !supported.includes(s.type)) fn = RENDERERS.content; // unknown type → content, never error
+    // unknown type → content, never error (the entry point has already warned about it)
+    if (!fn || !supported.includes(s.type)) fn = RENDERERS.content;
     if (s.type === "section") sectionIdx += 1;
     ctx.idx = idx + 1;
     ctx.total = content.slides.length;

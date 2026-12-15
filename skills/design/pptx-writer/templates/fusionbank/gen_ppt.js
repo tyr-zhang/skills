@@ -1799,7 +1799,9 @@ async function createPresentation(content, options = {}) {
   pres.author = (content.meta && content.meta.author) || "Fusion Bank";
   pres.company = "Fusion Bank";
 
-  const slides = (content.slides || []).filter((s) => RENDERERS[s.type]);
+  // A type this template does not implement renders as a plain content page (same rule in
+// every template and in the HTML engine) — it must never be dropped silently.
+  const slides = (content.slides || []).map((s) => (RENDERERS[s.type] ? s : { ...s, type: "content" }));
   const total = slides.length;
 
   for (let i = 0; i < slides.length; i++) {
